@@ -1,0 +1,7 @@
+# GF-MARINE-02 — Movimentação e ferramentas
+
+Adaptação de Controller.ts, HookAndTools.ts, Architecture.ts e data/recipes.ts do Maré Perdida. Jogador local no convés e mundial na água; movimentos com aceleração, colisões de módulos e paredes, portas orientadas, corrida, nado, mergulho, retorno à jangada e consumo de oxigênio. O alterna pilotagem; gancho com trajetória e linha visual, captura limitada e entrega sem perder excedentes; vara fabricável com espera de cinco segundos, churrasqueira e rede coletora. Controles de toque e teclado; exportação offline atualizada.
+
+Evidência: 10 verificações diretas novas e 9 adicionais (incluindo regressões, gancho, rede e sintaxe de exportação) passaram. Testes Node acrescentados, mas a suíte completa, o navegador WebGL, o ZIP real e benchmarks ainda não foram executados. A pesca tem temporização simplificada; a mira do gancho escolhe o detrito mais próximo. Paredes e portas apenas no convés térreo, sem escadas, pisos superiores, ferramentas com durabilidade ou sistema completo de baús. Ilhas, chunks, fauna, saves e P2P ainda pendentes. Nenhuma alteração no Maré Perdida original. PR #80 ainda em desenvolvimento.
+
+Próximo: GF-MARINE-03, ilhas e chunks com streaming, LOD, recursos, vegetação e animais; manter pendências de arquitetura e ferramentas registradas.

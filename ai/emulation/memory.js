@@ -35,7 +35,7 @@ function patch(path,before,after){
  const a=lines(before),b=lines(after);if(before===after)return {changed:false,diff:'',added:0,removed:0};
  // One contiguous hunk: common prefix/suffix; retain 3 lines of context.
  const x=a.rows,y=b.rows;
- let p=0;while(p<x.length&&p<y.length&&x[p]===y[p]&&(p!==x.length-1||p!==y.length-1||a.end===b.end))p++;
+ let p=0;while(p<x.length&&p<y.length&&x[p]===y[p]&&((p<x.length-1||a.end)===(p<y.length-1||b.end)))p++;
  let s=0;while(s<x.length-p&&s<y.length-p&&x[x.length-1-s]===y[y.length-1-s]&&(s!==0||a.end===b.end))s++;
  // A final line lacking a newline cannot be used as identical context if its newline differs.
  const left=Math.max(0,p-3),right=Math.min(s,3),xe=x.length-s,ye=y.length-s;

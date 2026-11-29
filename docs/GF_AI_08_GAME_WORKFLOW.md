@@ -1,0 +1,4 @@
+# GF-AI-08 — Bot no fluxo principal
+O painel de ações rápidas passa a executar o ciclo real dos agentes antes de encaminhar uma operação ao Studio. Criação usa o pedido (ou GDD até 4000 caracteres, sem truncamento); melhoria, expansão e correção usam contexto de texto limitado do projeto. O relatório explicita omissões, disponibilidade neural, candidatos e falhas parciais. O botão Continuar no Studio requer nova análise se o pedido ou o contexto selecionado mudar.
+O bot não aplica seus candidatos JSON/ESM diretamente: criação usa o gerador existente; melhoria/expansão usam proposta com aprovação; correção abre o QA. Isso é integração de fluxo e diagnóstico, não geração livre, teste completo ou aprendizado novo. Arquivos omitidos não são analisados; o relatório não garante fidelidade do projeto. A escolha do botão é explícita, não delegada à rede neural.
+Testes: node --test tests/game-bot-workflow.test.js. A suíte existente continua no CI.

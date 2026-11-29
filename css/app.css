@@ -290,7 +290,7 @@ body{background:radial-gradient(ellipse at 50% 0%,#17263b 0%,#0a1120 54%) fixed}
   .top .brand{min-width:0}
   .top .top-actions{flex:0 0 auto}
   .mobile-steps{
-    display:grid;width:100%;grid-template-columns:repeat(4,minmax(0,1fr));
+    display:grid;width:100%;grid-template-columns:repeat(5,minmax(0,1fr));
     gap:5px;
   }
   .mobile-steps a{
@@ -308,7 +308,7 @@ body{background:radial-gradient(ellipse at 50% 0%,#17263b 0%,#0a1120 54%) fixed}
     color:#b9ffe9;text-decoration:none;
   }
   .step-continue:hover{text-decoration:none;background:#27534a;color:white}
-  #idea-step,#create-step,#preview-step,#files-step{scroll-margin-top:132px}
+  #idea-step,#create-step,#preview-step,#files-step,#ai-workspace{scroll-margin-top:132px}
   .center-panel .preview-box{overflow:hidden}
 }
 @media (max-width:400px){

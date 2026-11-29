@@ -11,7 +11,7 @@ function create({onState=()=>{},onStatus=()=>{},onReady=()=>{},core=root.GameFor
  if(reliable&&m.type==='reject'){status('Configurações diferentes: use o mesmo HTML.');return}if(reliable&&m.type==='welcome'&&role==='guest'&&m.v===1){ready=true;lastRx=clock();onReady(role);status('Conectado • convidado');return}
  if(!ready)return;
  if(role==='host'&&m.type==='input'&&!reliable&&Number.isFinite(m.x)&&Number.isFinite(m.z)&&Math.abs(m.x)<=1&&Math.abs(m.z)<=1&&core.acceptInput(gate,m.seq)){input={x:m.x,z:m.z};lastRx=clock()}
- if(role==='host'&&m.type==='action'&&reliable&&['pass','shoot','switch'].includes(m.action)){if(events.length<16)events.push(m.action)}
+ if(role==='host'&&m.type==='action'&&reliable&&clock()-lastRx<=1500&&['pass','shoot','switch'].includes(m.action)){if(events.length<16)events.push(m.action)}
  if(role==='guest'&&m.type==='state'&&!reliable&&Number.isFinite(m.t)&&Number.isSafeInteger(m.seq)&&m.data&&core.observe(metric,m.seq,clock(),m.t)){lastRx=clock();onState(m.data)}
  }
  function attach(c){if(c.label==='gf-control-1')control=c;else if(c.label==='gf-stream-1')stream=c;else{c.close();return}c.onopen=setReady;c.onmessage=e=>{if(typeof e.data!=='string'||e.data.length>50000)return;try{receive(JSON.parse(e.data),c===control)}catch{}};c.onclose=()=>{ready=false;input={x:0,z:0};events=[];status('Canal fechado; faça novo convite.')}}

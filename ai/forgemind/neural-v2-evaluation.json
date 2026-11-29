@@ -1,0 +1,1038 @@
+{
+  "version": 1,
+  "selection": "validation top-1, fewer false routes, accepted correct, fewer epochs; policy requires >=10 accepted and >=90% precision on validation",
+  "candidates": [
+    {
+      "config": {
+        "id": "balanced-30",
+        "epochs": 30,
+        "rate": 0.1,
+        "seed": 20261129
+      },
+      "validation": {
+        "total": 100,
+        "correct": 20,
+        "accepted": 26,
+        "acceptedCorrect": 2,
+        "falseRoutes": 24,
+        "confusion": {
+          "programmer": {
+            "programmer": 0,
+            "graphics": 0,
+            "performance": 7,
+            "physics": 0,
+            "npc": 0,
+            "network": 0,
+            "gameplay": 0,
+            "emulation": 0,
+            "quality": 0,
+            "other": 3
+          },
+          "graphics": {
+            "programmer": 0,
+            "graphics": 0,
+            "performance": 10,
+            "physics": 0,
+            "npc": 0,
+            "network": 0,
+            "gameplay": 0,
+            "emulation": 0,
+            "quality": 0,
+            "other": 0
+          },
+          "performance": {
+            "programmer": 0,
+            "graphics": 0,
+            "performance": 0,
+            "physics": 0,
+            "npc": 0,
+            "network": 0,
+            "gameplay": 0,
+            "emulation": 1,
+            "quality": 9,
+            "other": 0
+          },
+          "physics": {
+            "programmer": 0,
+            "graphics": 6,
+            "performance": 0,
+            "physics": 0,
+            "npc": 0,
+            "network": 0,
+            "gameplay": 4,
+            "emulation": 0,
+            "quality": 0,
+            "other": 0
+          },
+          "npc": {
+            "programmer": 0,
+            "graphics": 0,
+            "performance": 0,
+            "physics": 0,
+            "npc": 10,
+            "network": 0,
+            "gameplay": 0,
+            "emulation": 0,
+            "quality": 0,
+            "other": 0
+          },
+          "network": {
+            "programmer": 0,
+            "graphics": 0,
+            "performance": 0,
+            "physics": 0,
+            "npc": 10,
+            "network": 0,
+            "gameplay": 0,
+            "emulation": 0,
+            "quality": 0,
+            "other": 0
+          },
+          "gameplay": {
+            "programmer": 0,
+            "graphics": 0,
+            "performance": 0,
+            "physics": 0,
+            "npc": 0,
+            "network": 0,
+            "gameplay": 10,
+            "emulation": 0,
+            "quality": 0,
+            "other": 0
+          },
+          "emulation": {
+            "programmer": 10,
+            "graphics": 0,
+            "performance": 0,
+            "physics": 0,
+            "npc": 0,
+            "network": 0,
+            "gameplay": 0,
+            "emulation": 0,
+            "quality": 0,
+            "other": 0
+          },
+          "quality": {
+            "programmer": 0,
+            "graphics": 0,
+            "performance": 10,
+            "physics": 0,
+            "npc": 0,
+            "network": 0,
+            "gameplay": 0,
+            "emulation": 0,
+            "quality": 0,
+            "other": 0
+          },
+          "other": {
+            "programmer": 0,
+            "graphics": 0,
+            "performance": 0,
+            "physics": 0,
+            "npc": 10,
+            "network": 0,
+            "gameplay": 0,
+            "emulation": 0,
+            "quality": 0,
+            "other": 0
+          }
+        }
+      }
+    },
+    {
+      "config": {
+        "id": "balanced-12",
+        "epochs": 12,
+        "rate": 0.1,
+        "seed": 20261129
+      },
+      "validation": {
+        "total": 100,
+        "correct": 19,
+        "accepted": 20,
+        "acceptedCorrect": 2,
+        "falseRoutes": 18,
+        "confusion": {
+          "programmer": {
+            "programmer": 0,
+            "graphics": 0,
+            "performance": 8,
+            "physics": 0,
+            "npc": 0,
+            "network": 0,
+            "gameplay": 0,
+            "emulation": 0,
+            "quality": 0,
+            "other": 2
+          },
+          "graphics": {
+            "programmer": 0,
+            "graphics": 0,
+            "performance": 10,
+            "physics": 0,
+            "npc": 0,
+            "network": 0,
+            "gameplay": 0,
+            "emulation": 0,
+            "quality": 0,
+            "other": 0
+          },
+          "performance": {
+            "programmer": 0,
+            "graphics": 0,
+            "performance": 0,
+            "physics": 0,
+            "npc": 0,
+            "network": 0,
+            "gameplay": 0,
+            "emulation": 2,
+            "quality": 8,
+            "other": 0
+          },
+          "physics": {
+            "programmer": 0,
+            "graphics": 4,
+            "performance": 0,
+            "physics": 0,
+            "npc": 0,
+            "network": 0,
+            "gameplay": 6,
+            "emulation": 0,
+            "quality": 0,
+            "other": 0
+          },
+          "npc": {
+            "programmer": 0,
+            "graphics": 0,
+            "performance": 0,
+            "physics": 0,
+            "npc": 10,
+            "network": 0,
+            "gameplay": 0,
+            "emulation": 0,
+            "quality": 0,
+            "other": 0
+          },
+          "network": {
+            "programmer": 0,
+            "graphics": 0,
+            "performance": 0,
+            "physics": 0,
+            "npc": 10,
+            "network": 0,
+            "gameplay": 0,
+            "emulation": 0,
+            "quality": 0,
+            "other": 0
+          },
+          "gameplay": {
+            "programmer": 0,
+            "graphics": 0,
+            "performance": 1,
+            "physics": 0,
+            "npc": 0,
+            "network": 0,
+            "gameplay": 9,
+            "emulation": 0,
+            "quality": 0,
+            "other": 0
+          },
+          "emulation": {
+            "programmer": 8,
+            "graphics": 0,
+            "performance": 0,
+            "physics": 0,
+            "npc": 2,
+            "network": 0,
+            "gameplay": 0,
+            "emulation": 0,
+            "quality": 0,
+            "other": 0
+          },
+          "quality": {
+            "programmer": 0,
+            "graphics": 0,
+            "performance": 10,
+            "physics": 0,
+            "npc": 0,
+            "network": 0,
+            "gameplay": 0,
+            "emulation": 0,
+            "quality": 0,
+            "other": 0
+          },
+          "other": {
+            "programmer": 0,
+            "graphics": 0,
+            "performance": 0,
+            "physics": 0,
+            "npc": 10,
+            "network": 0,
+            "gameplay": 0,
+            "emulation": 0,
+            "quality": 0,
+            "other": 0
+          }
+        }
+      }
+    },
+    {
+      "config": {
+        "id": "balanced-60",
+        "epochs": 60,
+        "rate": 0.06,
+        "seed": 20261129
+      },
+      "validation": {
+        "total": 100,
+        "correct": 19,
+        "accepted": 32,
+        "acceptedCorrect": 2,
+        "falseRoutes": 30,
+        "confusion": {
+          "programmer": {
+            "programmer": 0,
+            "graphics": 0,
+            "performance": 8,
+            "physics": 0,
+            "npc": 0,
+            "network": 0,
+            "gameplay": 0,
+            "emulation": 0,
+            "quality": 0,
+            "other": 2
+          },
+          "graphics": {
+            "programmer": 0,
+            "graphics": 0,
+            "performance": 10,
+            "physics": 0,
+            "npc": 0,
+            "network": 0,
+            "gameplay": 0,
+            "emulation": 0,
+            "quality": 0,
+            "other": 0
+          },
+          "performance": {
+            "programmer": 0,
+            "graphics": 0,
+            "performance": 0,
+            "physics": 0,
+            "npc": 0,
+            "network": 0,
+            "gameplay": 0,
+            "emulation": 1,
+            "quality": 9,
+            "other": 0
+          },
+          "physics": {
+            "programmer": 0,
+            "graphics": 5,
+            "performance": 0,
+            "physics": 0,
+            "npc": 0,
+            "network": 0,
+            "gameplay": 5,
+            "emulation": 0,
+            "quality": 0,
+            "other": 0
+          },
+          "npc": {
+            "programmer": 0,
+            "graphics": 0,
+            "performance": 0,
+            "physics": 0,
+            "npc": 10,
+            "network": 0,
+            "gameplay": 0,
+            "emulation": 0,
+            "quality": 0,
+            "other": 0
+          },
+          "network": {
+            "programmer": 0,
+            "graphics": 0,
+            "performance": 0,
+            "physics": 0,
+            "npc": 10,
+            "network": 0,
+            "gameplay": 0,
+            "emulation": 0,
+            "quality": 0,
+            "other": 0
+          },
+          "gameplay": {
+            "programmer": 0,
+            "graphics": 0,
+            "performance": 1,
+            "physics": 0,
+            "npc": 0,
+            "network": 0,
+            "gameplay": 9,
+            "emulation": 0,
+            "quality": 0,
+            "other": 0
+          },
+          "emulation": {
+            "programmer": 10,
+            "graphics": 0,
+            "performance": 0,
+            "physics": 0,
+            "npc": 0,
+            "network": 0,
+            "gameplay": 0,
+            "emulation": 0,
+            "quality": 0,
+            "other": 0
+          },
+          "quality": {
+            "programmer": 0,
+            "graphics": 0,
+            "performance": 10,
+            "physics": 0,
+            "npc": 0,
+            "network": 0,
+            "gameplay": 0,
+            "emulation": 0,
+            "quality": 0,
+            "other": 0
+          },
+          "other": {
+            "programmer": 0,
+            "graphics": 0,
+            "performance": 0,
+            "physics": 0,
+            "npc": 10,
+            "network": 0,
+            "gameplay": 0,
+            "emulation": 0,
+            "quality": 0,
+            "other": 0
+          }
+        }
+      }
+    }
+  ],
+  "chosen": {
+    "id": "balanced-30",
+    "epochs": 30,
+    "rate": 0.1,
+    "seed": 20261129
+  },
+  "validationPolicies": [
+    {
+      "policy": {
+        "score": 0.65,
+        "margin": 0.2,
+        "known": 2
+      },
+      "metrics": {
+        "total": 100,
+        "correct": 20,
+        "accepted": 26,
+        "acceptedCorrect": 2,
+        "falseRoutes": 24,
+        "groups": 10,
+        "familyMacroAccuracy": 0.2,
+        "perClass": {
+          "programmer": {
+            "total": 10,
+            "correct": 0,
+            "accepted": 0,
+            "acceptedCorrect": 0
+          },
+          "graphics": {
+            "total": 10,
+            "correct": 0,
+            "accepted": 1,
+            "acceptedCorrect": 0
+          },
+          "performance": {
+            "total": 10,
+            "correct": 0,
+            "accepted": 0,
+            "acceptedCorrect": 0
+          },
+          "physics": {
+            "total": 10,
+            "correct": 0,
+            "accepted": 0,
+            "acceptedCorrect": 0
+          },
+          "npc": {
+            "total": 10,
+            "correct": 10,
+            "accepted": 2,
+            "acceptedCorrect": 2
+          },
+          "network": {
+            "total": 10,
+            "correct": 0,
+            "accepted": 10,
+            "acceptedCorrect": 0
+          },
+          "gameplay": {
+            "total": 10,
+            "correct": 10,
+            "accepted": 0,
+            "acceptedCorrect": 0
+          },
+          "emulation": {
+            "total": 10,
+            "correct": 0,
+            "accepted": 7,
+            "acceptedCorrect": 0
+          },
+          "quality": {
+            "total": 10,
+            "correct": 0,
+            "accepted": 0,
+            "acceptedCorrect": 0
+          },
+          "other": {
+            "total": 10,
+            "correct": 0,
+            "accepted": 6,
+            "acceptedCorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "policy": {
+        "score": 0.8,
+        "margin": 0.3,
+        "known": 2
+      },
+      "metrics": {
+        "total": 100,
+        "correct": 20,
+        "accepted": 15,
+        "acceptedCorrect": 1,
+        "falseRoutes": 14,
+        "groups": 10,
+        "familyMacroAccuracy": 0.2,
+        "perClass": {
+          "programmer": {
+            "total": 10,
+            "correct": 0,
+            "accepted": 0,
+            "acceptedCorrect": 0
+          },
+          "graphics": {
+            "total": 10,
+            "correct": 0,
+            "accepted": 0,
+            "acceptedCorrect": 0
+          },
+          "performance": {
+            "total": 10,
+            "correct": 0,
+            "accepted": 0,
+            "acceptedCorrect": 0
+          },
+          "physics": {
+            "total": 10,
+            "correct": 0,
+            "accepted": 0,
+            "acceptedCorrect": 0
+          },
+          "npc": {
+            "total": 10,
+            "correct": 10,
+            "accepted": 1,
+            "acceptedCorrect": 1
+          },
+          "network": {
+            "total": 10,
+            "correct": 0,
+            "accepted": 10,
+            "acceptedCorrect": 0
+          },
+          "gameplay": {
+            "total": 10,
+            "correct": 10,
+            "accepted": 0,
+            "acceptedCorrect": 0
+          },
+          "emulation": {
+            "total": 10,
+            "correct": 0,
+            "accepted": 2,
+            "acceptedCorrect": 0
+          },
+          "quality": {
+            "total": 10,
+            "correct": 0,
+            "accepted": 0,
+            "acceptedCorrect": 0
+          },
+          "other": {
+            "total": 10,
+            "correct": 0,
+            "accepted": 2,
+            "acceptedCorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "policy": {
+        "score": 0.9,
+        "margin": 0.45,
+        "known": 3
+      },
+      "metrics": {
+        "total": 100,
+        "correct": 20,
+        "accepted": 10,
+        "acceptedCorrect": 0,
+        "falseRoutes": 10,
+        "groups": 10,
+        "familyMacroAccuracy": 0.2,
+        "perClass": {
+          "programmer": {
+            "total": 10,
+            "correct": 0,
+            "accepted": 0,
+            "acceptedCorrect": 0
+          },
+          "graphics": {
+            "total": 10,
+            "correct": 0,
+            "accepted": 0,
+            "acceptedCorrect": 0
+          },
+          "performance": {
+            "total": 10,
+            "correct": 0,
+            "accepted": 0,
+            "acceptedCorrect": 0
+          },
+          "physics": {
+            "total": 10,
+            "correct": 0,
+            "accepted": 0,
+            "acceptedCorrect": 0
+          },
+          "npc": {
+            "total": 10,
+            "correct": 10,
+            "accepted": 0,
+            "acceptedCorrect": 0
+          },
+          "network": {
+            "total": 10,
+            "correct": 0,
+            "accepted": 10,
+            "acceptedCorrect": 0
+          },
+          "gameplay": {
+            "total": 10,
+            "correct": 10,
+            "accepted": 0,
+            "acceptedCorrect": 0
+          },
+          "emulation": {
+            "total": 10,
+            "correct": 0,
+            "accepted": 0,
+            "acceptedCorrect": 0
+          },
+          "quality": {
+            "total": 10,
+            "correct": 0,
+            "accepted": 0,
+            "acceptedCorrect": 0
+          },
+          "other": {
+            "total": 10,
+            "correct": 0,
+            "accepted": 0,
+            "acceptedCorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "policy": {
+        "score": 0.97,
+        "margin": 0.6,
+        "known": 3
+      },
+      "metrics": {
+        "total": 100,
+        "correct": 20,
+        "accepted": 10,
+        "acceptedCorrect": 0,
+        "falseRoutes": 10,
+        "groups": 10,
+        "familyMacroAccuracy": 0.2,
+        "perClass": {
+          "programmer": {
+            "total": 10,
+            "correct": 0,
+            "accepted": 0,
+            "acceptedCorrect": 0
+          },
+          "graphics": {
+            "total": 10,
+            "correct": 0,
+            "accepted": 0,
+            "acceptedCorrect": 0
+          },
+          "performance": {
+            "total": 10,
+            "correct": 0,
+            "accepted": 0,
+            "acceptedCorrect": 0
+          },
+          "physics": {
+            "total": 10,
+            "correct": 0,
+            "accepted": 0,
+            "acceptedCorrect": 0
+          },
+          "npc": {
+            "total": 10,
+            "correct": 10,
+            "accepted": 0,
+            "acceptedCorrect": 0
+          },
+          "network": {
+            "total": 10,
+            "correct": 0,
+            "accepted": 10,
+            "acceptedCorrect": 0
+          },
+          "gameplay": {
+            "total": 10,
+            "correct": 10,
+            "accepted": 0,
+            "acceptedCorrect": 0
+          },
+          "emulation": {
+            "total": 10,
+            "correct": 0,
+            "accepted": 0,
+            "acceptedCorrect": 0
+          },
+          "quality": {
+            "total": 10,
+            "correct": 0,
+            "accepted": 0,
+            "acceptedCorrect": 0
+          },
+          "other": {
+            "total": 10,
+            "correct": 0,
+            "accepted": 0,
+            "acceptedCorrect": 0
+          }
+        }
+      }
+    }
+  ],
+  "policy": null,
+  "train": {
+    "total": 700,
+    "correct": 700,
+    "accepted": 630,
+    "acceptedCorrect": 630,
+    "falseRoutes": 0,
+    "confusion": {
+      "programmer": {
+        "programmer": 70,
+        "graphics": 0,
+        "performance": 0,
+        "physics": 0,
+        "npc": 0,
+        "network": 0,
+        "gameplay": 0,
+        "emulation": 0,
+        "quality": 0,
+        "other": 0
+      },
+      "graphics": {
+        "programmer": 0,
+        "graphics": 70,
+        "performance": 0,
+        "physics": 0,
+        "npc": 0,
+        "network": 0,
+        "gameplay": 0,
+        "emulation": 0,
+        "quality": 0,
+        "other": 0
+      },
+      "performance": {
+        "programmer": 0,
+        "graphics": 0,
+        "performance": 70,
+        "physics": 0,
+        "npc": 0,
+        "network": 0,
+        "gameplay": 0,
+        "emulation": 0,
+        "quality": 0,
+        "other": 0
+      },
+      "physics": {
+        "programmer": 0,
+        "graphics": 0,
+        "performance": 0,
+        "physics": 70,
+        "npc": 0,
+        "network": 0,
+        "gameplay": 0,
+        "emulation": 0,
+        "quality": 0,
+        "other": 0
+      },
+      "npc": {
+        "programmer": 0,
+        "graphics": 0,
+        "performance": 0,
+        "physics": 0,
+        "npc": 70,
+        "network": 0,
+        "gameplay": 0,
+        "emulation": 0,
+        "quality": 0,
+        "other": 0
+      },
+      "network": {
+        "programmer": 0,
+        "graphics": 0,
+        "performance": 0,
+        "physics": 0,
+        "npc": 0,
+        "network": 70,
+        "gameplay": 0,
+        "emulation": 0,
+        "quality": 0,
+        "other": 0
+      },
+      "gameplay": {
+        "programmer": 0,
+        "graphics": 0,
+        "performance": 0,
+        "physics": 0,
+        "npc": 0,
+        "network": 0,
+        "gameplay": 70,
+        "emulation": 0,
+        "quality": 0,
+        "other": 0
+      },
+      "emulation": {
+        "programmer": 0,
+        "graphics": 0,
+        "performance": 0,
+        "physics": 0,
+        "npc": 0,
+        "network": 0,
+        "gameplay": 0,
+        "emulation": 70,
+        "quality": 0,
+        "other": 0
+      },
+      "quality": {
+        "programmer": 0,
+        "graphics": 0,
+        "performance": 0,
+        "physics": 0,
+        "npc": 0,
+        "network": 0,
+        "gameplay": 0,
+        "emulation": 0,
+        "quality": 70,
+        "other": 0
+      },
+      "other": {
+        "programmer": 0,
+        "graphics": 0,
+        "performance": 0,
+        "physics": 0,
+        "npc": 0,
+        "network": 0,
+        "gameplay": 0,
+        "emulation": 0,
+        "quality": 0,
+        "other": 70
+      }
+    }
+  },
+  "validation": {
+    "total": 100,
+    "correct": 20,
+    "accepted": 0,
+    "acceptedCorrect": 0,
+    "falseRoutes": 0,
+    "groups": 10,
+    "familyMacroAccuracy": 0.2,
+    "perClass": {
+      "programmer": {
+        "total": 10,
+        "correct": 0,
+        "accepted": 0,
+        "acceptedCorrect": 0
+      },
+      "graphics": {
+        "total": 10,
+        "correct": 0,
+        "accepted": 0,
+        "acceptedCorrect": 0
+      },
+      "performance": {
+        "total": 10,
+        "correct": 0,
+        "accepted": 0,
+        "acceptedCorrect": 0
+      },
+      "physics": {
+        "total": 10,
+        "correct": 0,
+        "accepted": 0,
+        "acceptedCorrect": 0
+      },
+      "npc": {
+        "total": 10,
+        "correct": 10,
+        "accepted": 0,
+        "acceptedCorrect": 0
+      },
+      "network": {
+        "total": 10,
+        "correct": 0,
+        "accepted": 0,
+        "acceptedCorrect": 0
+      },
+      "gameplay": {
+        "total": 10,
+        "correct": 10,
+        "accepted": 0,
+        "acceptedCorrect": 0
+      },
+      "emulation": {
+        "total": 10,
+        "correct": 0,
+        "accepted": 0,
+        "acceptedCorrect": 0
+      },
+      "quality": {
+        "total": 10,
+        "correct": 0,
+        "accepted": 0,
+        "acceptedCorrect": 0
+      },
+      "other": {
+        "total": 10,
+        "correct": 0,
+        "accepted": 0,
+        "acceptedCorrect": 0
+      }
+    }
+  },
+  "test": {
+    "total": 200,
+    "correct": 22,
+    "accepted": 0,
+    "acceptedCorrect": 0,
+    "falseRoutes": 0,
+    "groups": 20,
+    "familyMacroAccuracy": 0.11000000000000001,
+    "perClass": {
+      "programmer": {
+        "total": 20,
+        "correct": 0,
+        "accepted": 0,
+        "acceptedCorrect": 0
+      },
+      "graphics": {
+        "total": 20,
+        "correct": 0,
+        "accepted": 0,
+        "acceptedCorrect": 0
+      },
+      "performance": {
+        "total": 20,
+        "correct": 0,
+        "accepted": 0,
+        "acceptedCorrect": 0
+      },
+      "physics": {
+        "total": 20,
+        "correct": 0,
+        "accepted": 0,
+        "acceptedCorrect": 0
+      },
+      "npc": {
+        "total": 20,
+        "correct": 0,
+        "accepted": 0,
+        "acceptedCorrect": 0
+      },
+      "network": {
+        "total": 20,
+        "correct": 10,
+        "accepted": 0,
+        "acceptedCorrect": 0
+      },
+      "gameplay": {
+        "total": 20,
+        "correct": 0,
+        "accepted": 0,
+        "acceptedCorrect": 0
+      },
+      "emulation": {
+        "total": 20,
+        "correct": 10,
+        "accepted": 0,
+        "acceptedCorrect": 0
+      },
+      "quality": {
+        "total": 20,
+        "correct": 2,
+        "accepted": 0,
+        "acceptedCorrect": 0
+      },
+      "other": {
+        "total": 20,
+        "correct": 0,
+        "accepted": 0,
+        "acceptedCorrect": 0
+      }
+    }
+  },
+  "audit": {
+    "total": 8,
+    "correct": 5,
+    "accepted": 0,
+    "acceptedCorrect": 0,
+    "falseRoutes": 0,
+    "groups": 4,
+    "familyMacroAccuracy": 0.625,
+    "perClass": {
+      "gameplay": {
+        "total": 4,
+        "correct": 2,
+        "accepted": 0,
+        "acceptedCorrect": 0
+      },
+      "physics": {
+        "total": 2,
+        "correct": 1,
+        "accepted": 0,
+        "acceptedCorrect": 0
+      },
+      "quality": {
+        "total": 2,
+        "correct": 2,
+        "accepted": 0,
+        "acceptedCorrect": 0
+      }
+    }
+  }
+}

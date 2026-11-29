@@ -4,6 +4,7 @@
   const $=id=>document.getElementById(id);
   const state={files:{},spec:null,selected:null,mode:'offline',generation:0};
   const allowed=GameForgeProject.allowedFiles;
+  GameForgeForgePerformance.mount($('forge09-panel'),()=>({instruction:$('instruction').value.trim(),spec:state.spec,files:state.files,projectId:assetProjectId,generation:state.generation}),measureForgePerformance,stageForgeMechanic);
   GameForgeForgeMechanics.mount($('forge08-panel'),()=>({instruction:$('instruction').value.trim(),spec:state.spec,files:state.files}),stageForgeMechanic);
   GameForgeForgeEvidence.mount($('forge07-panel'));
   const forgeQaEvidence=new WeakMap();let forgePreviewSnapshot=null;
@@ -806,6 +807,16 @@ ${$('gdd').value.slice(task.start,task.end).slice(0,1400)}${task.notes?'\n\nNota
     }catch(e){feedback('Falha na melhoria: '+(e.name==='AbortError'?'API excedeu tempo limite':e.message),true);log('[Evolução] '+e.message);}
     finally{$('improve').disabled=!!stagedImprovement||!state.files['game.js'];status(state.files['game.js']?'Prévia disponível':'Pronto para criar');}
   }
+  async function measureForgePerformance(onUpdate){
+    if(stagedImprovement||qaState.candidate||projectOperations||gf15Running||gf16Running||gf17Running)throw Error('Conclua as operações e propostas pendentes.');
+    if(!GameForgeForgeEvidence.same(forgeRuntimeSnapshot(),forgePreviewSnapshot))throw Error('Atualize a prévia antes de medir.');
+    return projectOperation(async()=>{
+      const snapshot=forgeRuntimeSnapshot(),stamp=previewAssetSequence,frame=$('preview'),viewport=()=>frame.clientWidth+'x'+frame.clientHeight,initial=viewport();
+      const valid=()=>stamp===previewAssetSequence&&initial===viewport()&&GameForgeForgeEvidence.same(snapshot,forgeRuntimeSnapshot());
+      const metrics=await GameForgeForgePerformance.measure(frame,{transport:GameForgeVisualQA.transport,valid,onUpdate});
+      return {metrics,projectId:assetProjectId,generation:state.generation,source:state.files['game.js'],viewport:initial,revision:GameForgeForgeEvidence.revision(snapshot)};
+    });
+  }
   function stageForgeMechanic(result,input,baseline){
     if(stagedImprovement||qaState.candidate||projectOperations||gf15Running||gf16Running||gf17Running)throw Error('Conclua as operações e propostas pendentes.');
     if(state.files['game.js']!==baseline||$('instruction').value.trim()!==input.instruction)throw Error('Projeto ou instrução mudou.');
@@ -833,7 +844,7 @@ ${$('gdd').value.slice(task.start,task.end).slice(0,1400)}${task.notes?'\n\nNota
       feedback('A instrução mudou. Descarte a proposta e gere outra para evitar conflito.',true);return;
     }
     if(qaState.candidate){feedback('Resolva primeiro a correção candidata do QA.',true);return;}
-    if(pending.forgeRepair&&(state.files['game.js']!==pending.baseline||projectOperations||gf15Running||gf16Running||gf17Running)){feedback('O código mudou ou há uma operação em andamento. Descarte a proposta e tente novamente.',true);return;}
+    if(pending.forgeRepair&&(state.files['game.js']!==pending.baseline||projectOperations>1||gf15Running||gf16Running||gf17Running)){feedback('O código mudou ou há uma operação em andamento. Descarte a proposta e tente novamente.',true);return;}
     $('dev-candidate-accept').disabled=true;
     try{
       const files=GameForgeStudioOrchestrator.apply(state.files,pending.candidate,{approved:true});

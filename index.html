@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="./css/app.css">
   <link rel="stylesheet" href="./css/visual-composer.css">
 <link rel="stylesheet" href="./ai/emulation/studio.css">
+<link rel="stylesheet" href="./css/quick-workflow.css">
 </head>
 <body>
   <header class="top">
@@ -152,7 +153,7 @@ Derrote o chefe.
     <section class="panel center-panel" id="create-step" aria-label="Configuração e jogo">
       <div class="toolbar"><div class="toolbar-left"><span class="eyebrow">PASSO 2 · CRIAR</span><h2>Crie e teste</h2></div><span id="status" class="status">Pronto para criar</span></div>
       <div class="setup">
-        <div class="mode-row"><label class="mode"><input type="radio" name="mode" value="offline" checked><span><strong>⚙️ Sem IA</strong><small>Rápido · gratuito · funciona offline</small></span></label><label class="mode"><input type="radio" name="mode" value="ai"><span><strong>✦ Com IA</strong><small>GPT, Claude ou Gemini · via API</small></span></label></div>
+        <div class="mode-row"><label class="mode"><input type="radio" name="mode" value="offline" checked><span><strong>⚙️ Assistente local</strong><small>Gratuito · regras e ferramentas locais</small></span></label><label class="mode"><input type="radio" name="mode" value="ai"><span><strong>✦ IA externa</strong><small>Pedidos livres de código · via servidor</small></span></label></div>
         <div id="ai-settings" class="ai-settings hidden">
           <div class="split"><div><label for="model">Modelo de IA</label><input id="model" value="openai/gpt-6" placeholder="openai/modelo ou anthropic/modelo"></div><div><label for="api-url">Servidor de IA</label><input id="api-url" placeholder="http://127.0.0.1:8765"></div></div>
           <label for="api-token">Token de acesso do servidor (opcional no modo local)</label><input id="api-token" type="password" autocomplete="off" placeholder="Não é a chave da OpenAI / Claude / Gemini">
@@ -160,6 +161,7 @@ Derrote o chefe.
           <p class="hint">Quando ativado, o backend lê até 2 arquivos selecionados (limite de tamanho) e envia trechos ao provedor de IA para orientar o código. Não executa arquivos do GitHub. Sem internet, usa apenas os resumos locais.</p>
           <p class="hint">As chaves dos provedores ficam no servidor, nunca no HTML. No GitHub Pages, a IA exige uma API HTTPS externa configurada.</p>
         </div>
+        <section class="gf-quick" aria-label="Ações rápidas do projeto"><div class="gf-quick-head"><div><span class="eyebrow">SEU ASSISTENTE</span><h3>O que vamos fazer?</h3></div><span id="gf-quick-project" class="tag" role="status">Nenhum jogo criado</span></div><div class="gf-quick-actions"><button type="button" id="gf-quick-create" class="primary">Criar jogo</button><button type="button" id="gf-quick-improve" class="outline" disabled>Melhorar jogo</button><button type="button" id="gf-quick-fix" class="outline" disabled>Corrigir problema</button><button type="button" id="gf-quick-expand" class="outline" disabled>Ampliar jogo</button></div><p class="hint" id="gf-quick-help" role="status">Escreva a ideia no campo abaixo ou carregue um GDD.</p><div id="gf-quick-presets" class="gf-quick-presets" hidden></div><div class="gf-quick-next" id="gf-quick-next" hidden><button type="button" id="gf-quick-prepare" class="primary">Preparar alteração</button><button type="button" id="gf-quick-test" class="outline">Testar jogo</button><button type="button" id="gf-quick-undo" class="outline" disabled>Desfazer</button><button type="button" id="gf-quick-save" class="outline">Backup</button></div><p class="hint">O modo local faz alterações suportadas pelo motor. Pedidos livres de código exigem backend de IA ou revisão manual. Nenhuma proposta é aplicada sem aprovação.</p></section>
         <label for="instruction">O que você quer no jogo? <span class="label-optional">(opcional)</span></label>
         <textarea id="instruction" rows="3" placeholder="Ex.: Crie um chefe na última fase, melhore a dificuldade e adicione inventário e ataques especiais."></textarea>
         <button id="idea-to-gdd" type="button" class="small outline">Usar esta ideia como novo GDD</button>
@@ -448,5 +450,6 @@ Modo: campeonato</textarea><button class="outline small" id="gf-football-generat
   <script src="./js/football-prototype.js"></script>
   <script src="./js/football-prototype-lab.js"></script>
 <script src="./ai/emulation/studio-integration.js"></script>
+<script src="./js/quick-workflow.js"></script>
 </body>
 </html>

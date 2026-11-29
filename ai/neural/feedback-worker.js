@@ -1,0 +1,1 @@
+'use strict';importScripts('network.js','feedback-core.js');self.onmessage=e=>{try{const {base,data,fresh,rows}=e.data;const result=GameForgeFeedback.fineTune(base,data,fresh,rows,GameForgeNeural);self.postMessage({ok:true,result});}catch(err){self.postMessage({ok:false,error:err.message});}};

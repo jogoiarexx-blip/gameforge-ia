@@ -1,0 +1,18 @@
+# GF-AGENT-01 — execução autônoma limitada
+
+Agentes reais de software (funções especializadas, sem LLM independente): interpretação multiárea com rede neural e regras; proteção conservadora de restrições; grafo textual de dependências; análise C/C++/Python/Assembly; diagnóstico de logs, comparação de traces quando fornecidos; recuperação de referências e memória; reparo sintático JSON em cópia; QA. Cada etapa registra executado, ignorado ou erro; falhas isoladas não bloqueiam as demais. Não executa código de usuário, não aplica arquivos e não faz push. Não é sandbox de execução geral. O CLI usa Node --check para JS/CJS/MJS, sem executar os scripts; .js tratado como CommonJS, use .mjs para ESM. O navegador não tem essa verificação. Não há teste de gameplay, não há nova rede treinada neste checkpoint. Feedback existente continua disponível; a memória local guarda resumos explicitamente e busca histórico por palavras, sem alteração de pesos. O agente de emulação lê casos anteriormente registrados no laboratório. 
+
+## Rodar
+
+Abra ai/agents/ via Pages ou execute `node ai/agents/cli.cjs ai/agents/example.json`. O CLI recebe um manifesto JSON com command, files (mapa caminho → conteúdo), log, architecture e opcional trace {expected,actual,through} e memory (registros compatíveis). Saída JSON em stdout. Verifique `node --test tests/autonomous-agents.test.js`. Correção limitada a BOM e vírgula final fora de strings, somente se JSON original falha e candidato passa. Não garante semântica. Restrições explícitas bloqueiam qualquer reparo. Não usar dados secretos. 
+
+Experimento local de núcleo: 8/8 verificações isoladas; o adaptador simulado de emulação tinha interface incorreta, portanto esse experimento não validou o módulo integrado. CI real separado. Reparo exige JSON explícito e respeita arquivos nomeados, negation e instruções somente análise.
+## Reparo de imports ESM
+
+Em solicitações explícitas de correção de imports, o executor também pode acrescentar extensão .mjs a um import relativo de uma linha em arquivo .mjs, quando o destino único existe no workspace e o grafo confirma a redução de dependências não resolvidas. Não altera arquivos originais; ambiguidades, comentários de bloco e templates são recusados. No CLI, exige que a sintaxe antes e depois passe. No navegador, valida somente o grafo textual. Não garante resolução em runtime nem comportamento.
+
+Verificação integrada posterior com módulos reais (rede, grafo, código nativo, emulação, trace e memória) passou em entrada sintética, com catálogo e CLI de sintaxe não exercitados nessa execução. A rotina de import foi exercitada com grafo real: 1 dependência ausente → 0; ambiguidade e restrição bloqueadas.
+
+## GF-AGENT-02
+
+Ciclo em cópia de memória: executar agentes, revisar separadamente o diff/parse/grafo, aceitar apenas alterações estreitas, repetir análise até não haver reparos suportados ou limite (5 rodadas, máximo 8). Falhas interrompem o ciclo; nenhuma escrita ou execução do projeto. Se o limite for atingido, a última análise pode anteceder a última edição. 8 verificações sintéticas executadas com núcleo e grafo reais. Sem promessa de correção de bugs de gameplay.

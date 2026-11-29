@@ -1,0 +1,349 @@
+{
+  "examples": [
+    {
+      "text": "o tanque deve desviar dos obstáculos antes de atacar",
+      "label": "gameplay"
+    },
+    {
+      "text": "a arma fica invisível quando muda a animação",
+      "label": "graphics"
+    },
+    {
+      "text": "o consumo de memória cresce a cada minuto de partida",
+      "label": "performance"
+    },
+    {
+      "text": "o armazenamento de progresso falha quando fecho a aba",
+      "label": "save"
+    },
+    {
+      "text": "o pacote de entrada remoto chega fora de ordem",
+      "label": "network"
+    },
+    {
+      "text": "o guest PPC espera um evento que nunca chega",
+      "label": "emulation"
+    },
+    {
+      "text": "a build acusa símbolo externo não resolvido",
+      "label": "code"
+    },
+    {
+      "text": "qual a melhor hora para plantar tomates",
+      "label": "other"
+    }
+  ],
+  "result": {
+    "before": {
+      "holdout": {
+        "n": 32,
+        "correct": 29,
+        "accepted": 24,
+        "acceptedCorrect": 22,
+        "wrongRoutes": 2,
+        "per": {
+          "gameplay": {
+            "n": 4,
+            "correct": 2,
+            "wrongRoutes": 1
+          },
+          "graphics": {
+            "n": 4,
+            "correct": 4,
+            "wrongRoutes": 0
+          },
+          "performance": {
+            "n": 4,
+            "correct": 4,
+            "wrongRoutes": 0
+          },
+          "save": {
+            "n": 4,
+            "correct": 4,
+            "wrongRoutes": 0
+          },
+          "network": {
+            "n": 4,
+            "correct": 3,
+            "wrongRoutes": 1
+          },
+          "emulation": {
+            "n": 4,
+            "correct": 4,
+            "wrongRoutes": 0
+          },
+          "code": {
+            "n": 4,
+            "correct": 4,
+            "wrongRoutes": 0
+          },
+          "other": {
+            "n": 4,
+            "correct": 4,
+            "wrongRoutes": 0
+          }
+        }
+      },
+      "fresh": {
+        "n": 24,
+        "correct": 14,
+        "accepted": 15,
+        "acceptedCorrect": 9,
+        "wrongRoutes": 6,
+        "per": {
+          "gameplay": {
+            "n": 3,
+            "correct": 2,
+            "wrongRoutes": 0
+          },
+          "graphics": {
+            "n": 3,
+            "correct": 1,
+            "wrongRoutes": 0
+          },
+          "performance": {
+            "n": 3,
+            "correct": 0,
+            "wrongRoutes": 2
+          },
+          "save": {
+            "n": 3,
+            "correct": 3,
+            "wrongRoutes": 0
+          },
+          "network": {
+            "n": 3,
+            "correct": 2,
+            "wrongRoutes": 1
+          },
+          "emulation": {
+            "n": 3,
+            "correct": 1,
+            "wrongRoutes": 2
+          },
+          "code": {
+            "n": 3,
+            "correct": 2,
+            "wrongRoutes": 1
+          },
+          "other": {
+            "n": 3,
+            "correct": 3,
+            "wrongRoutes": 0
+          }
+        }
+      }
+    },
+    "after": {
+      "holdout": {
+        "n": 32,
+        "correct": 27,
+        "accepted": 24,
+        "acceptedCorrect": 22,
+        "wrongRoutes": 2,
+        "per": {
+          "gameplay": {
+            "n": 4,
+            "correct": 1,
+            "wrongRoutes": 1
+          },
+          "graphics": {
+            "n": 4,
+            "correct": 4,
+            "wrongRoutes": 0
+          },
+          "performance": {
+            "n": 4,
+            "correct": 4,
+            "wrongRoutes": 0
+          },
+          "save": {
+            "n": 4,
+            "correct": 4,
+            "wrongRoutes": 0
+          },
+          "network": {
+            "n": 4,
+            "correct": 3,
+            "wrongRoutes": 1
+          },
+          "emulation": {
+            "n": 4,
+            "correct": 4,
+            "wrongRoutes": 0
+          },
+          "code": {
+            "n": 4,
+            "correct": 4,
+            "wrongRoutes": 0
+          },
+          "other": {
+            "n": 4,
+            "correct": 3,
+            "wrongRoutes": 0
+          }
+        }
+      },
+      "fresh": {
+        "n": 24,
+        "correct": 14,
+        "accepted": 15,
+        "acceptedCorrect": 9,
+        "wrongRoutes": 6,
+        "per": {
+          "gameplay": {
+            "n": 3,
+            "correct": 2,
+            "wrongRoutes": 0
+          },
+          "graphics": {
+            "n": 3,
+            "correct": 1,
+            "wrongRoutes": 0
+          },
+          "performance": {
+            "n": 3,
+            "correct": 0,
+            "wrongRoutes": 2
+          },
+          "save": {
+            "n": 3,
+            "correct": 3,
+            "wrongRoutes": 0
+          },
+          "network": {
+            "n": 3,
+            "correct": 2,
+            "wrongRoutes": 1
+          },
+          "emulation": {
+            "n": 3,
+            "correct": 1,
+            "wrongRoutes": 2
+          },
+          "code": {
+            "n": 3,
+            "correct": 2,
+            "wrongRoutes": 1
+          },
+          "other": {
+            "n": 3,
+            "correct": 3,
+            "wrongRoutes": 0
+          }
+        }
+      }
+    },
+    "feedbackFit": {
+      "before": {
+        "n": 8,
+        "correct": 2,
+        "accepted": 3,
+        "acceptedCorrect": 1,
+        "wrongRoutes": 2,
+        "per": {
+          "gameplay": {
+            "n": 1,
+            "correct": 0,
+            "wrongRoutes": 1
+          },
+          "graphics": {
+            "n": 1,
+            "correct": 0,
+            "wrongRoutes": 0
+          },
+          "performance": {
+            "n": 1,
+            "correct": 0,
+            "wrongRoutes": 0
+          },
+          "save": {
+            "n": 1,
+            "correct": 1,
+            "wrongRoutes": 0
+          },
+          "network": {
+            "n": 1,
+            "correct": 0,
+            "wrongRoutes": 0
+          },
+          "emulation": {
+            "n": 1,
+            "correct": 0,
+            "wrongRoutes": 1
+          },
+          "code": {
+            "n": 1,
+            "correct": 0,
+            "wrongRoutes": 0
+          },
+          "other": {
+            "n": 1,
+            "correct": 1,
+            "wrongRoutes": 0
+          }
+        }
+      },
+      "after": {
+        "n": 8,
+        "correct": 8,
+        "accepted": 7,
+        "acceptedCorrect": 7,
+        "wrongRoutes": 0,
+        "per": {
+          "gameplay": {
+            "n": 1,
+            "correct": 1,
+            "wrongRoutes": 0
+          },
+          "graphics": {
+            "n": 1,
+            "correct": 1,
+            "wrongRoutes": 0
+          },
+          "performance": {
+            "n": 1,
+            "correct": 1,
+            "wrongRoutes": 0
+          },
+          "save": {
+            "n": 1,
+            "correct": 1,
+            "wrongRoutes": 0
+          },
+          "network": {
+            "n": 1,
+            "correct": 1,
+            "wrongRoutes": 0
+          },
+          "emulation": {
+            "n": 1,
+            "correct": 1,
+            "wrongRoutes": 0
+          },
+          "code": {
+            "n": 1,
+            "correct": 1,
+            "wrongRoutes": 0
+          },
+          "other": {
+            "n": 1,
+            "correct": 1,
+            "wrongRoutes": 0
+          }
+        }
+      }
+    },
+    "gate": {
+      "eligible": false,
+      "reasons": [
+        "holdout: queda de acertos",
+        "holdout: regressão em gameplay",
+        "holdout: regressão em other"
+      ]
+    },
+    "examples": 8,
+    "epochs": 24,
+    "seed": 271828
+  }
+}

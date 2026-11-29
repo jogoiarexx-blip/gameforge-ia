@@ -1,0 +1,8 @@
+{
+  "command": "Corrigir sintaxe JSON e investigar mailbox SPU",
+  "files": {
+    "level.json": "{\"waves\":[1,2,],\"title\":\"texto,]\",}",
+    "main.js": "import './missing.js';"
+  },
+  "log": "SPU mailbox timeout"
+}

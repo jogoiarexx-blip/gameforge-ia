@@ -1,0 +1,6 @@
+{
+  "project": "Fixture C",
+  "architecture": "generic",
+  "scope": "code",
+  "symptom": "JSON configuração inválida vírgula final"
+}

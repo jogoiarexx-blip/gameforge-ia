@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "project": "Fixture A",
+    "architecture": "generic",
+    "scope": "code",
+    "strategy": "json-syntax",
+    "symptom": "JSON configuração inválida vírgula final",
+    "lesson": "Remover somente a vírgula final e validar valor esperado."
+  },
+  "spec": {
+    "tests": [
+      {
+        "id": "lives",
+        "type": "json",
+        "path": "settings.json",
+        "key": [
+          "lives"
+        ],
+        "expected": 3
+      },
+      {
+        "id": "guard",
+        "type": "text",
+        "path": "main.js",
+        "needle": "function boot",
+        "present": true
+      }
+    ]
+  },
+  "files": {
+    "settings.json": "{\"lives\":3,}",
+    "main.js": "function boot(){}"
+  },
+  "candidates": [
+    {
+      "path": "settings.json",
+      "after": "{\"lives\":3}"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# FORGE-AI-07 — Aprendizado com evidências do QA
+
+Ative **ForgeMind · Aprendizado com QA** para registrar resultados de melhorias aprovadas nesta sessão. O fluxo de aprovação aguarda o carregamento da prévia e associa o QA a um snapshot de fontes e identidade do projeto. Só usa como referência um QA observado na sessão com o mesmo snapshot anterior. Se código/projeto/prévia mudar, a evidência não é atribuída à melhoria. A comparação exige o mesmo cenário e gênero. Novos tipos ou aumento de alertas são marcados como possível regressão; ausência deles não confirma que o bug foi resolvido. O fluxo anterior de rollback por aumento de alertas permanece, agora limitado a referência compatível.
+
+Armazena até 100 registros no navegador, sem logs brutos, código ou imagens; o texto do pedido e título são guardados. Revisões compactas são identificadores não criptográficos; a checagem em sessão usa igualdade exata das fontes relevantes, título, gênero, geração e ID do projeto. Assets modernos são referenciados pelo manifesto, não re-hasheados pelo módulo. O Core recupera histórico relacionado por palavras-chave. Não promove registros automaticamente a soluções aprovadas, não retreina modelos, não comprova regressão específica de gameplay. Exportação e exclusão são locais. Ativação não é persistida; nenhum registro novo sem opt-in.
+
+Testes: node --test tests/forgemind-evidence.test.js. Validar o fluxo completo de QA, mudança durante o teste e restauração em navegador. Próximo: geração de mecânicas reutilizáveis com contratos e testes.

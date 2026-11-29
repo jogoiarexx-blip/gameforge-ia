@@ -1,0 +1,328 @@
+{
+  "version": 1,
+  "source": "synthetic pilot",
+  "train": [
+    {
+      "label": "programmer",
+      "text": "ReferenceError função não definida ao iniciar"
+    },
+    {
+      "label": "programmer",
+      "text": "TypeError propriedade undefined em objeto"
+    },
+    {
+      "label": "programmer",
+      "text": "SyntaxError unexpected token no JavaScript"
+    },
+    {
+      "label": "programmer",
+      "text": "import falha 404 módulo caminho errado"
+    },
+    {
+      "label": "programmer",
+      "text": "variável escopo função código duplicado"
+    },
+    {
+      "label": "programmer",
+      "text": "JSON parse inválido na inicialização"
+    },
+    {
+      "label": "graphics",
+      "text": "shader textura verde material WebGL"
+    },
+    {
+      "label": "graphics",
+      "text": "sombras luz iluminação Three.js"
+    },
+    {
+      "label": "graphics",
+      "text": "modelo GLB animação t pose"
+    },
+    {
+      "label": "graphics",
+      "text": "textura albedo espaço de cor sRGB"
+    },
+    {
+      "label": "graphics",
+      "text": "HUD resolução interface CSS"
+    },
+    {
+      "label": "graphics",
+      "text": "render material transparência luz ambiente"
+    },
+    {
+      "label": "performance",
+      "text": "FPS baixo draw calls muitos objetos"
+    },
+    {
+      "label": "performance",
+      "text": "CPU GPU desempenho lag travando"
+    },
+    {
+      "label": "performance",
+      "text": "otimizar memória alocações garbage collector"
+    },
+    {
+      "label": "performance",
+      "text": "LOD reduzir triângulos renderização"
+    },
+    {
+      "label": "performance",
+      "text": "frame time profiler gargalo desempenho"
+    },
+    {
+      "label": "performance",
+      "text": "mobile FPS resolução pixel ratio"
+    },
+    {
+      "label": "physics",
+      "text": "colisão personagem atravessa parede"
+    },
+    {
+      "label": "physics",
+      "text": "hitbox collider chão gravidade"
+    },
+    {
+      "label": "physics",
+      "text": "física tunneling velocidade alta"
+    },
+    {
+      "label": "physics",
+      "text": "colisão veículo quina massa impulso"
+    },
+    {
+      "label": "physics",
+      "text": "passo fixo física delta movimento"
+    },
+    {
+      "label": "physics",
+      "text": "corpo rígido penetração obstáculos"
+    },
+    {
+      "label": "npc",
+      "text": "inimigo patrulha perseguição ataque"
+    },
+    {
+      "label": "npc",
+      "text": "NPC pathfinding não encontra caminho"
+    },
+    {
+      "label": "npc",
+      "text": "chefe boss transição estados"
+    },
+    {
+      "label": "npc",
+      "text": "pedestres navegação obstáculos"
+    },
+    {
+      "label": "npc",
+      "text": "inimigos IA distância decisão"
+    },
+    {
+      "label": "npc",
+      "text": "NPC máquina de estados combate"
+    },
+    {
+      "label": "network",
+      "text": "P2P WebRTC reconexão multiplayer"
+    },
+    {
+      "label": "network",
+      "text": "snapshot desync sincronização cliente"
+    },
+    {
+      "label": "network",
+      "text": "latência jitter perda pacotes"
+    },
+    {
+      "label": "network",
+      "text": "servidor autoridade mensagens rede"
+    },
+    {
+      "label": "network",
+      "text": "multiplayer dois clientes conexão"
+    },
+    {
+      "label": "network",
+      "text": "sequência pacotes duplicados interpolação"
+    },
+    {
+      "label": "gameplay",
+      "text": "criar missão campanha fase objetivo"
+    },
+    {
+      "label": "gameplay",
+      "text": "inventário crafting receitas mochila"
+    },
+    {
+      "label": "gameplay",
+      "text": "futebol passe posse bola"
+    },
+    {
+      "label": "gameplay",
+      "text": "corrida voltas checkpoint"
+    },
+    {
+      "label": "gameplay",
+      "text": "save progresso inventário restaurar"
+    },
+    {
+      "label": "gameplay",
+      "text": "controle gamepad movimentação jogador"
+    },
+    {
+      "label": "emulation",
+      "text": "RPCS3 SPU mailbox deadlock"
+    },
+    {
+      "label": "emulation",
+      "text": "recomp PS3 PPU opcode HLE"
+    },
+    {
+      "label": "emulation",
+      "text": "decomp Ghidra MIPS PS1"
+    },
+    {
+      "label": "emulation",
+      "text": "RSX render target emulador"
+    },
+    {
+      "label": "emulation",
+      "text": "SNES 65c816 instrução CPU"
+    },
+    {
+      "label": "emulation",
+      "text": "emulação SPURS sincronização boot"
+    },
+    {
+      "label": "quality",
+      "text": "teste regressão resultado esperado observado"
+    },
+    {
+      "label": "quality",
+      "text": "QA cenário reproduzir bug teste"
+    },
+    {
+      "label": "quality",
+      "text": "benchmark antes depois validar"
+    },
+    {
+      "label": "quality",
+      "text": "teste unitário cobertura caso limite"
+    },
+    {
+      "label": "quality",
+      "text": "teste integração falha reproduzível"
+    },
+    {
+      "label": "quality",
+      "text": "validar revisão evidência regressão"
+    },
+    {
+      "label": "other",
+      "text": "receita de bolo de chocolate"
+    },
+    {
+      "label": "other",
+      "text": "horário de ônibus cidade"
+    },
+    {
+      "label": "other",
+      "text": "qual filme assistir hoje"
+    },
+    {
+      "label": "other",
+      "text": "preço de bicicleta elétrica"
+    },
+    {
+      "label": "other",
+      "text": "escrever mensagem de aniversário"
+    },
+    {
+      "label": "other",
+      "text": "previsão de chuva amanhã"
+    }
+  ],
+  "test": [
+    {
+      "label": "programmer",
+      "text": "função undefined depois de importar módulo"
+    },
+    {
+      "label": "programmer",
+      "text": "erro JavaScript propriedade null no menu"
+    },
+    {
+      "label": "graphics",
+      "text": "modelo GLB sem animação"
+    },
+    {
+      "label": "graphics",
+      "text": "textura shader com cor errada"
+    },
+    {
+      "label": "performance",
+      "text": "FPS cai muitos draw calls"
+    },
+    {
+      "label": "performance",
+      "text": "otimizar CPU com LOD e memória"
+    },
+    {
+      "label": "physics",
+      "text": "collider atravessa chão"
+    },
+    {
+      "label": "physics",
+      "text": "colisão em velocidade alta"
+    },
+    {
+      "label": "npc",
+      "text": "NPC patrulha e ataque"
+    },
+    {
+      "label": "npc",
+      "text": "inimigo pathfinding atravessa obstáculos"
+    },
+    {
+      "label": "network",
+      "text": "multiplayer perda de pacotes"
+    },
+    {
+      "label": "network",
+      "text": "P2P latência e reconexão"
+    },
+    {
+      "label": "gameplay",
+      "text": "crafting inventário de itens"
+    },
+    {
+      "label": "gameplay",
+      "text": "criar campanha com missões"
+    },
+    {
+      "label": "emulation",
+      "text": "SPU PPU mailbox PS3"
+    },
+    {
+      "label": "emulation",
+      "text": "recomp MIPS opcode desconhecido"
+    },
+    {
+      "label": "quality",
+      "text": "teste regressão cenário reproduzível"
+    },
+    {
+      "label": "quality",
+      "text": "QA validar resultado esperado"
+    },
+    {
+      "label": "other",
+      "text": "receita de pão caseiro"
+    },
+    {
+      "label": "other",
+      "text": "horário de ônibus amanhã"
+    }
+  ]
+}

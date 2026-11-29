@@ -1,18 +1,18 @@
 {
   "train": {
-    "n": 96,
-    "correct": 96,
+    "n": 176,
+    "correct": 176,
     "accuracy": 1,
-    "accepted": 84,
-    "acceptedCorrect": 84,
+    "accepted": 154,
+    "acceptedCorrect": 154,
     "errors": []
   },
   "holdout": {
     "n": 32,
-    "correct": 23,
-    "accuracy": 0.71875,
-    "accepted": 18,
-    "acceptedCorrect": 17,
+    "correct": 29,
+    "accuracy": 0.90625,
+    "accepted": 24,
+    "acceptedCorrect": 22,
     "errors": [
       {
         "text": "quero mais inimigos e ondas",
@@ -25,43 +25,198 @@
         "predicted": "other"
       },
       {
-        "text": "adicione habilidades para o personagem",
+        "text": "o P2P desconecta durante partida",
+        "expected": "network",
+        "predicted": "performance"
+      }
+    ]
+  },
+  "fresh": {
+    "n": 24,
+    "correct": 14,
+    "accuracy": 0.5833333333333334,
+    "accepted": 15,
+    "acceptedCorrect": 9,
+    "errors": [
+      {
+        "text": "faça o protagonista subir escadas e atravessar portas",
         "expected": "gameplay",
         "predicted": "other"
       },
       {
-        "text": "a interface visual precisa de um menu",
+        "text": "quero um painel de placar mais bonito",
         "expected": "graphics",
+        "predicted": "code"
+      },
+      {
+        "text": "o boneco continua rígido durante a caminhada",
+        "expected": "graphics",
+        "predicted": "network"
+      },
+      {
+        "text": "a taxa de quadros despenca quando aparecem muitos objetos",
+        "expected": "performance",
+        "predicted": "graphics"
+      },
+      {
+        "text": "o processador fica saturado ao renderizar",
+        "expected": "performance",
+        "predicted": "graphics"
+      },
+      {
+        "text": "preciso baixar o custo de cada frame",
+        "expected": "performance",
         "predicted": "other"
       },
       {
-        "text": "o save não guarda a vida",
-        "expected": "save",
-        "predicted": "other"
-      },
-      {
-        "text": "o P2P desconecta durante partida",
+        "text": "o convidado não consegue entrar na sala",
         "expected": "network",
-        "predicted": "performance"
+        "predicted": "code"
       },
       {
-        "text": "melhore a latência da rede",
-        "expected": "network",
-        "predicted": "other"
-      },
-      {
-        "text": "o recomp trava antes do menu",
+        "text": "o interpretador ARM diverge do estado da máquina original",
         "expected": "emulation",
-        "predicted": "other"
+        "predicted": "network"
       },
       {
-        "text": "o import do módulo falhou",
+        "text": "a instrução do processador virtual produz flags incorretas",
+        "expected": "emulation",
+        "predicted": "graphics"
+      },
+      {
+        "text": "o compilador reclama de uma variável não declarada",
         "expected": "code",
-        "predicted": "other"
+        "predicted": "emulation"
       }
     ]
   },
+  "baseline": {
+    "holdout": {
+      "n": 32,
+      "correct": 23,
+      "accuracy": 0.71875,
+      "accepted": 18,
+      "acceptedCorrect": 17,
+      "errors": [
+        {
+          "text": "quero mais inimigos e ondas",
+          "expected": "gameplay",
+          "predicted": "graphics"
+        },
+        {
+          "text": "melhore o combate do jogador",
+          "expected": "gameplay",
+          "predicted": "other"
+        },
+        {
+          "text": "adicione habilidades para o personagem",
+          "expected": "gameplay",
+          "predicted": "other"
+        },
+        {
+          "text": "a interface visual precisa de um menu",
+          "expected": "graphics",
+          "predicted": "other"
+        },
+        {
+          "text": "o save não guarda a vida",
+          "expected": "save",
+          "predicted": "other"
+        },
+        {
+          "text": "o P2P desconecta durante partida",
+          "expected": "network",
+          "predicted": "performance"
+        },
+        {
+          "text": "melhore a latência da rede",
+          "expected": "network",
+          "predicted": "other"
+        },
+        {
+          "text": "o recomp trava antes do menu",
+          "expected": "emulation",
+          "predicted": "other"
+        },
+        {
+          "text": "o import do módulo falhou",
+          "expected": "code",
+          "predicted": "other"
+        }
+      ]
+    },
+    "fresh": {
+      "n": 24,
+      "correct": 12,
+      "accuracy": 0.5,
+      "accepted": 8,
+      "acceptedCorrect": 6,
+      "errors": [
+        {
+          "text": "os NPCs deveriam perseguir o herói apenas quando avistarem ele",
+          "expected": "gameplay",
+          "predicted": "other"
+        },
+        {
+          "text": "faça o protagonista subir escadas e atravessar portas",
+          "expected": "gameplay",
+          "predicted": "graphics"
+        },
+        {
+          "text": "quero um painel de placar mais bonito",
+          "expected": "graphics",
+          "predicted": "emulation"
+        },
+        {
+          "text": "o boneco continua rígido durante a caminhada",
+          "expected": "graphics",
+          "predicted": "other"
+        },
+        {
+          "text": "a taxa de quadros despenca quando aparecem muitos objetos",
+          "expected": "performance",
+          "predicted": "other"
+        },
+        {
+          "text": "o processador fica saturado ao renderizar",
+          "expected": "performance",
+          "predicted": "other"
+        },
+        {
+          "text": "preciso baixar o custo de cada frame",
+          "expected": "performance",
+          "predicted": "other"
+        },
+        {
+          "text": "o convidado não consegue entrar na sala",
+          "expected": "network",
+          "predicted": "code"
+        },
+        {
+          "text": "o interpretador ARM diverge do estado da máquina original",
+          "expected": "emulation",
+          "predicted": "save"
+        },
+        {
+          "text": "o compilador reclama de uma variável não declarada",
+          "expected": "code",
+          "predicted": "other"
+        },
+        {
+          "text": "há um ciclo entre módulos importados",
+          "expected": "code",
+          "predicted": "gameplay"
+        },
+        {
+          "text": "uma exceção interrompe a inicialização do script",
+          "expected": "code",
+          "predicted": "other"
+        }
+      ]
+    }
+  },
   "seed": 19371,
   "epochs": 120,
-  "parameters": 7868
+  "parameters": 7868,
+  "sourceExamples": 28
 }

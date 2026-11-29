@@ -1,0 +1,42 @@
+{
+  "gameplay": [
+    "os NPCs deveriam perseguir o herói apenas quando avistarem ele",
+    "quero batalhas com diferentes padrões de ataque",
+    "faça o protagonista subir escadas e atravessar portas"
+  ],
+  "graphics": [
+    "a malha aparece sem material e sem iluminação",
+    "quero um painel de placar mais bonito",
+    "o boneco continua rígido durante a caminhada"
+  ],
+  "performance": [
+    "a taxa de quadros despenca quando aparecem muitos objetos",
+    "o processador fica saturado ao renderizar",
+    "preciso baixar o custo de cada frame"
+  ],
+  "save": [
+    "depois de reabrir a campanha os itens desaparecem",
+    "a restauração do arquivo de progresso falhou",
+    "guarde o estado da fase ao sair"
+  ],
+  "network": [
+    "a sessão entre os peers cai depois de perder pacotes",
+    "os clientes recebem posições diferentes no online",
+    "o convidado não consegue entrar na sala"
+  ],
+  "emulation": [
+    "o guest fica preso esperando um job da SPU",
+    "o interpretador ARM diverge do estado da máquina original",
+    "a instrução do processador virtual produz flags incorretas"
+  ],
+  "code": [
+    "o compilador reclama de uma variável não declarada",
+    "há um ciclo entre módulos importados",
+    "uma exceção interrompe a inicialização do script"
+  ],
+  "other": [
+    "me ajude a escolher uma sobremesa",
+    "qual é o nome da capital da Argentina",
+    "escreva uma carta para minha avó"
+  ]
+}

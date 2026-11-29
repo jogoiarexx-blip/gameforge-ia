@@ -12,7 +12,17 @@
       "melhorar física da bola e passes",
       "criar habilidades e evolução do jogador",
       "adicionar patrulha para inimigos",
-      "ajustar dificuldade do chefe"
+      "ajustar dificuldade do chefe",
+      "construção com múltiplos andares subida física e módulos",
+      "portas interativas dois interiores e escada física",
+      "física da bola e risco de passe compartilhados",
+      "grafo de trânsito e polígonos de quarteirão",
+      "controle de personagem com colisões físicas",
+      "balanceamento de armas e habilidades",
+      "eventos de missão e objetivos de campanha",
+      "inimigos patrulham e perseguem",
+      "mecânica de exploração de interiores",
+      "mudar regras da partida"
     ],
     [
       "quero mais inimigos e ondas",
@@ -34,7 +44,17 @@
       "melhorar HUD e menus",
       "personagem com animação em pose T",
       "corrigir cores do renderizador",
-      "adicionar luzes nos faróis"
+      "adicionar luzes nos faróis",
+      "menu principal opções gráficas áudio e controles",
+      "carros detalhados cenários com camadas e gradientes",
+      "inimigos animados por partes sprites vetoriais reutilizáveis",
+      "cenas cinematográficas com atores e gestos",
+      "interface HUD com botões e ícones",
+      "animação esquelética de personagem GLB",
+      "renderizar materiais e ajustar paleta de cores",
+      "iluminação ambiente e textura de chão",
+      "melhorar aparência de menus",
+      "configurar câmera e pós processamento"
     ],
     [
       "as sombras do cenário estão ruins",
@@ -56,7 +76,17 @@
       "melhorar desempenho no celular",
       "reduzir travadas durante carregamento",
       "usar cache para melhorar FPS",
-      "medir custo de cada função com profiler"
+      "medir custo de cada função com profiler",
+      "vetorização de runtime AVX2 FMA e benchmark",
+      "medição de tempos 3D e apresentação",
+      "distinguir guest flips de throughput de render",
+      "perfis adaptativos low medium high por desempenho",
+      "profiling de CPU com gargalo de renderização",
+      "otimizar FPS sem perder qualidade",
+      "reduzir tempo de quadro e stutter",
+      "usar instancing para menos draw calls",
+      "limitar objetos distantes com LOD",
+      "benchmark de desempenho em GPU antiga"
     ],
     [
       "o jogo perde FPS em placas antigas",
@@ -78,7 +108,17 @@
       "guardar posição do jogador",
       "corrigir checkpoint intermediário",
       "validar dados de salvamento",
-      "recuperar estado da missão salva"
+      "recuperar estado da missão salva",
+      "recuperar backup válido recusar save corrompido",
+      "recuperar save urbano por backup sem alterar formato",
+      "autosave no meio de fase 3D",
+      "checkpoint regional restauração e fallback local",
+      "persistência de estado no armazenamento local",
+      "restaurar inventário depois de reiniciar",
+      "salvamento no meio da missão",
+      "arquivo corrompido e recuperação de backup",
+      "migração de save entre versões",
+      "não perder itens ao carregar"
     ],
     [
       "o save não guarda a vida",
@@ -100,7 +140,17 @@
       "sincronizar inventário online",
       "criar lobby e sala multiplayer",
       "validar autoridade do host",
-      "corrigir conexão entre dois jogadores"
+      "corrigir conexão entre dois jogadores",
+      "P2P reconexão banda deltas TURN opcional",
+      "recuperação ICE preservando sessão e reenvio de início",
+      "validação autoritativa de coleta fabricação e construção online",
+      "comandos confiáveis e réplicas de inventário e detritos",
+      "conexão WebRTC cai e precisa reconectar",
+      "pacotes atrasados e perda de sincronização",
+      "host autoritativo valida mensagens",
+      "replicar estado entre peers",
+      "abrir sala online com convite",
+      "resolver desync no coop"
     ],
     [
       "o P2P desconecta durante partida",
@@ -122,7 +172,17 @@
       "corrigir semáforo no recomp",
       "comparar trace de execução do original",
       "investigar interpretação de opcode",
-      "analisar fila de jobs SPU"
+      "analisar fila de jobs SPU",
+      "resolver SPURS JobQueue sincronização e NIDs",
+      "SPU round toward zero single precisão",
+      "rastrear thread principal guest e contadores por thread",
+      "diagnosticar UiAttract e switches de boot",
+      "depurar execução de guest e host",
+      "validar instruções PPU SPU contra emulador",
+      "comparar trace de registradores e memória",
+      "resolver opcode sem implementação no recompilador",
+      "tradução de instruções MIPS32",
+      "analisar DMA RSX e mailbox"
     ],
     [
       "o recomp trava antes do menu",
@@ -144,7 +204,17 @@
       "separar módulos do código",
       "corrigir falha de compilação",
       "identificar erro no stack trace",
-      "resolver módulo não encontrado"
+      "resolver módulo não encontrado",
+      "preservar newline nos limites de patch",
+      "corrigir sintaxe de comando de teste CI",
+      "corrigir literal de viewport Chromium no teste",
+      "atualizar ordem de scripts e dependências",
+      "erro de compilação em C++",
+      "dependência ausente no arquivo de código",
+      "stack trace de exceção JavaScript",
+      "bug de variável sem declaração",
+      "corrigir importação de módulo e sintaxe",
+      "refatoração de funções e testes unitários"
     ],
     [
       "está dando ReferenceError no código",
@@ -166,7 +236,17 @@
       "bom dia tudo bem",
       "qual é a previsão do tempo",
       "explique o sistema solar",
-      "quanto custa uma passagem"
+      "quanto custa uma passagem",
+      "qual capital do país",
+      "escreva um poema de amor",
+      "como preparar café",
+      "qual o resultado da loteria",
+      "me ajude a escolher roupa",
+      "quanto custa uma passagem de avião",
+      "qual livro de romance ler",
+      "qual a previsão de chuva",
+      "como fazer arroz",
+      "escreva felicitações para casamento"
     ],
     [
       "me diga uma receita de pão",

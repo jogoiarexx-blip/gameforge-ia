@@ -1,0 +1,170 @@
+[
+  {
+    "label": "gameplay",
+    "text": "construção com múltiplos andares subida física e módulos",
+    "source": "https://github.com/jogoiarexx-blip/mare-perdida/commit/0822dfa3863c18da8faea0bab0437d11b2aadab0",
+    "evidence": "Paráfrase manual do título do commit; diff e execução não verificados."
+  },
+  {
+    "label": "gameplay",
+    "text": "portas interativas dois interiores e escada física",
+    "source": "https://github.com/jogoiarexx-blip/Driver-2-Three-js/commit/8c9ac35515fc3873cc5e2034df8e415ce6999cf4",
+    "evidence": "Paráfrase manual do título do commit; diff e execução não verificados."
+  },
+  {
+    "label": "gameplay",
+    "text": "física da bola e risco de passe compartilhados",
+    "source": "https://github.com/jogoiarexx-blip/Futebol-raiz-2002/commit/43ec8894f3fa4109bf0b34cfefb5fbaa1dcfe37e",
+    "evidence": "Paráfrase manual do título do commit; diff e execução não verificados."
+  },
+  {
+    "label": "gameplay",
+    "text": "grafo de trânsito e polígonos de quarteirão",
+    "source": "https://github.com/jogoiarexx-blip/Driver-2-Three-js/commit/1c5e8d389c5276f4183c85d22e265fa4213d680a",
+    "evidence": "Paráfrase manual do título do commit; diff e execução não verificados."
+  },
+  {
+    "label": "graphics",
+    "text": "menu principal opções gráficas áudio e controles",
+    "source": "https://github.com/jogoiarexx-blip/mare-perdida/commit/f85fcda94fbdb7dda36517c5b52a163dbbcd12b6",
+    "evidence": "Paráfrase manual do título do commit; diff e execução não verificados."
+  },
+  {
+    "label": "graphics",
+    "text": "carros detalhados cenários com camadas e gradientes",
+    "source": "https://github.com/jogoiarexx-blip/gameforge-ia/commit/8c38781de5d8e0239113a03ededcc1d305478a17",
+    "evidence": "Paráfrase manual do título do commit; diff e execução não verificados."
+  },
+  {
+    "label": "graphics",
+    "text": "inimigos animados por partes sprites vetoriais reutilizáveis",
+    "source": "https://github.com/jogoiarexx-blip/gameforge-ia/commit/498724cc9667b9fc0ddad2ab498e80ac981759fc",
+    "evidence": "Paráfrase manual do título do commit; diff e execução não verificados."
+  },
+  {
+    "label": "graphics",
+    "text": "cenas cinematográficas com atores e gestos",
+    "source": "https://github.com/jogoiarexx-blip/Driver-2-Three-js/commit/d82d95333b09b002f854fbbdc85e237222559f80",
+    "evidence": "Paráfrase manual do título do commit; diff e execução não verificados."
+  },
+  {
+    "label": "performance",
+    "text": "vetorização de runtime AVX2 FMA e benchmark",
+    "source": "https://github.com/jogoiarexx-blip/Infamous-Festival-blood-recomp/commit/5f3b62fb4032711f79f209d238a733160059f928",
+    "evidence": "Paráfrase manual do título do commit; diff e execução não verificados."
+  },
+  {
+    "label": "performance",
+    "text": "medição de tempos 3D e apresentação",
+    "source": "https://github.com/jogoiarexx-blip/Infamous-Festival-blood-recomp/commit/e115db4edf1e11ea2e3ebfe467da7795c8eb38bb",
+    "evidence": "Paráfrase manual do título do commit; diff e execução não verificados."
+  },
+  {
+    "label": "performance",
+    "text": "distinguir guest flips de throughput de render",
+    "source": "https://github.com/jogoiarexx-blip/Infamous-Festival-blood-recomp/commit/7617ac9cb9b903b7a31bd11656d48dc21d31cb79",
+    "evidence": "Paráfrase manual do título do commit; diff e execução não verificados."
+  },
+  {
+    "label": "performance",
+    "text": "perfis adaptativos low medium high por desempenho",
+    "source": "https://github.com/jogoiarexx-blip/gameforge-ia/commit/4ecb976187f4703f899ebe2f671f2f93ff718773",
+    "evidence": "Paráfrase manual do título do commit; diff e execução não verificados."
+  },
+  {
+    "label": "save",
+    "text": "recuperar backup válido recusar save corrompido",
+    "source": "https://github.com/jogoiarexx-blip/gameforge-ia/commit/c0e8054ef790c7e0a0c8ef40ea14cd2e05040781",
+    "evidence": "Paráfrase manual do título do commit; diff e execução não verificados."
+  },
+  {
+    "label": "save",
+    "text": "recuperar save urbano por backup sem alterar formato",
+    "source": "https://github.com/jogoiarexx-blip/gameforge-ia/commit/71320b932bad6160c626af47774a42a79f663062",
+    "evidence": "Paráfrase manual do título do commit; diff e execução não verificados."
+  },
+  {
+    "label": "save",
+    "text": "autosave no meio de fase 3D",
+    "source": "https://github.com/jogoiarexx-blip/gameforge-ia/commit/560999de5bb011d012caa252c6c63fac1c4cebc5",
+    "evidence": "Paráfrase manual do título do commit; diff e execução não verificados."
+  },
+  {
+    "label": "save",
+    "text": "checkpoint regional restauração e fallback local",
+    "source": "https://github.com/jogoiarexx-blip/gameforge-ia/commit/35ff69317fa0f173f70af6df5bd6a308cd5faa82",
+    "evidence": "Paráfrase manual do título do commit; diff e execução não verificados."
+  },
+  {
+    "label": "network",
+    "text": "P2P reconexão banda deltas TURN opcional",
+    "source": "https://github.com/jogoiarexx-blip/mare-perdida/commit/a28970d8773b4ae34006909deb83c609c3405c5c",
+    "evidence": "Paráfrase manual do título do commit; diff e execução não verificados."
+  },
+  {
+    "label": "network",
+    "text": "recuperação ICE preservando sessão e reenvio de início",
+    "source": "https://github.com/jogoiarexx-blip/Futebol-raiz-2002/commit/985387e25624a17742a8ec1f3161997fc4bf81c8",
+    "evidence": "Paráfrase manual do título do commit; diff e execução não verificados."
+  },
+  {
+    "label": "network",
+    "text": "validação autoritativa de coleta fabricação e construção online",
+    "source": "https://github.com/jogoiarexx-blip/mare-perdida/commit/936fcb8886af02a23cb930a4fa60c1fc7650fd0a",
+    "evidence": "Paráfrase manual do título do commit; diff e execução não verificados."
+  },
+  {
+    "label": "network",
+    "text": "comandos confiáveis e réplicas de inventário e detritos",
+    "source": "https://github.com/jogoiarexx-blip/mare-perdida/commit/46731b2006d572f2ff215a5c6f0e12a35a3dcd83",
+    "evidence": "Paráfrase manual do título do commit; diff e execução não verificados."
+  },
+  {
+    "label": "emulation",
+    "text": "resolver SPURS JobQueue sincronização e NIDs",
+    "source": "https://github.com/jogoiarexx-blip/Twisted-Metal-ps3-recomp/commit/0d92c1f2b994cad9fee2b971aaf5f44189059f5d",
+    "evidence": "Paráfrase manual do título do commit; diff e execução não verificados."
+  },
+  {
+    "label": "emulation",
+    "text": "SPU round toward zero single precisão",
+    "source": "https://github.com/jogoiarexx-blip/Infamous-Festival-blood-recomp/commit/22a6c0f68833c72d0445c52fb6bff4ec3e76bdf3",
+    "evidence": "Paráfrase manual do título do commit; diff e execução não verificados."
+  },
+  {
+    "label": "emulation",
+    "text": "rastrear thread principal guest e contadores por thread",
+    "source": "https://github.com/jogoiarexx-blip/Twisted-Metal-ps3-recomp/commit/a5715919c5dbd669d5f150f51905248ae4f70b29",
+    "evidence": "Paráfrase manual do título do commit; diff e execução não verificados."
+  },
+  {
+    "label": "emulation",
+    "text": "diagnosticar UiAttract e switches de boot",
+    "source": "https://github.com/jogoiarexx-blip/Twisted-Metal-ps3-recomp/commit/aec3a8991999f2b7c7287b2e49a085a1307d4d1a",
+    "evidence": "Paráfrase manual do título do commit; diff e execução não verificados."
+  },
+  {
+    "label": "code",
+    "text": "preservar newline nos limites de patch",
+    "source": "https://github.com/jogoiarexx-blip/gameforge-ia/commit/2b316be77e40acfecb2a857f1aab806dc4e47554",
+    "evidence": "Paráfrase manual do título do commit; diff e execução não verificados."
+  },
+  {
+    "label": "code",
+    "text": "corrigir sintaxe de comando de teste CI",
+    "source": "https://github.com/jogoiarexx-blip/Infamous-Festival-blood-recomp/commit/913a50e653c8d510aad68fa65eac74d82f21cb09",
+    "evidence": "Paráfrase manual do título do commit; diff e execução não verificados."
+  },
+  {
+    "label": "code",
+    "text": "corrigir literal de viewport Chromium no teste",
+    "source": "https://github.com/jogoiarexx-blip/gameforge-ia/commit/be26b63b48bb7691a1d8736f3019fdeab8df96de",
+    "evidence": "Paráfrase manual do título do commit; diff e execução não verificados."
+  },
+  {
+    "label": "code",
+    "text": "atualizar ordem de scripts e dependências",
+    "source": "https://github.com/jogoiarexx-blip/Futebol-raiz-2002/commit/660f5ccedebc3a8066dbbcfec4b49f5a66490799",
+    "evidence": "Paráfrase manual do título do commit; diff e execução não verificados."
+  }
+]

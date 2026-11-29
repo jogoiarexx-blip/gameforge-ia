@@ -6,4 +6,4 @@ Agentes reais de software (funções especializadas, sem LLM independente): inte
 
 Abra ai/agents/ via Pages ou execute `node ai/agents/cli.cjs ai/agents/example.json`. O CLI recebe um manifesto JSON com command, files (mapa caminho → conteúdo), log, architecture e opcional trace {expected,actual,through} e memory (registros compatíveis). Saída JSON em stdout. Verifique `node --test tests/autonomous-agents.test.js`. Correção limitada a BOM e vírgula final fora de strings, somente se JSON original falha e candidato passa. Não garante semântica. Restrições explícitas bloqueiam qualquer reparo. Não usar dados secretos. 
 
-Experimento local de núcleo: 8/8 verificações executadas com adaptadores de teste; CI real separado.
+Experimento local de núcleo: 8/8 verificações isoladas; o adaptador simulado de emulação tinha interface incorreta, portanto esse experimento não validou o módulo integrado. CI real separado. Reparo exige JSON explícito e respeita arquivos nomeados, negation e instruções somente análise.

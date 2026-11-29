@@ -1,0 +1,3 @@
+'use strict';
+async function hybrid(input,ad){const local=await ad.deterministic(input);if(local.validationBlocked||local.status==="partial")return {status:"blocked",deterministic:local,model:null};if(local.candidates.length)return {status:"deterministic-review",deterministic:local,model:null};if(!input.allowModel)return {status:"deterministic-only",deterministic:local,model:null};const selected=Object.fromEntries(Object.entries(input.files).filter(([p])=>input.contextPaths.includes(p)));const model=await ad.propose({command:input.command,files:selected,allowedPaths:input.allowedPaths,checks:input.checks},input.model);return {status:"model-review",deterministic:local,model};}
+module.exports={hybrid};

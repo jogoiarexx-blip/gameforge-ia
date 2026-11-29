@@ -11,3 +11,7 @@ Validar: node --test tests/emulation-lab.test.js e npm test. Não confundir hip�
 ## GF-EMU-03
 
 Análise heurística C/C++, Python e Assembly; grafo textual de chamadas e imports; pendências com prioridade e proposta de teste; lacunas em intervalos executáveis; primeira divergência entre checkpoints com horizonte explícito. Fontes de cinco arquivos realmente lidos em quatro repositórios, com SHA e link em code-lab.js. Não é parser AST, desassemblador, compilador ou gerador automático de diffs. Teste: `node --test tests/emulation-code-lab.test.js`.
+
+## GF-EMU-04
+
+Memória explícita local (localStorage, máximo 150 tentativas) com status hipótese/resultado positivo ou negativo relatado, evidência obrigatória para resultados, busca por sintomas, cautela entre arquiteturas, backup JSON com mesclagem e conflitos rejeitados. Gerador de diff para versões LF de um arquivo existente e sugestão restrita de literal unsigned; nenhuma aplicação, compilação ou verificação automática. Benchmark pareado de FPS apresentado ou frame-time com mínimo de três pares e hardware identificado; os dados são fornecidos pelo usuário. Sem upload ou treino de pesos. Teste: `node --test tests/emulation-memory.test.js`.

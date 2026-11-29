@@ -13,3 +13,7 @@ Atenção: no teste novo, 9/15 encaminhamentos foram corretos, contra 6/8 no bas
 ## GF-NN-03
 
 Feedback explícito local (150 exemplos, mínimo 8 em 3 categorias), deduplicação normalizada e bloqueio de exemplos dos conjuntos fixos. Fine-tuning de 24 épocas sobre modelo oficial com replay dos 176 exemplos originais, CPU em Web Worker, cancelamento, comparação por categoria e erros de encaminhamento, ativação local manual somente sem regressão, rollback e exportação explícita dos exemplos. O teste conhecido é proteção contra regressão, não validação independente. A demonstração usa 8 exemplos sintéticos, não feedback real. Não há autoaprendizado a partir de código executado, upload ou sincronização GitHub. Modelo oficial não é sobrescrito.
+
+## GF-AGENT-01
+
+Executor de agentes em `../agents/`, integrado à rede, memória e laboratório. Consulte o README da pasta; não é um LLM nem execução irrestrita.

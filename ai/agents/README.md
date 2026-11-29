@@ -1,0 +1,9 @@
+# GF-AGENT-01 — execução autônoma limitada
+
+Agentes reais de software (funções especializadas, sem LLM independente): interpretação multiárea com rede neural e regras; proteção conservadora de restrições; grafo textual de dependências; análise C/C++/Python/Assembly; diagnóstico de logs, comparação de traces quando fornecidos; recuperação de referências e memória; reparo sintático JSON em cópia; QA. Cada etapa registra executado, ignorado ou erro; falhas isoladas não bloqueiam as demais. Não executa código de usuário, não aplica arquivos e não faz push. Não é sandbox de execução geral. O CLI usa Node --check para JS/CJS/MJS, sem executar os scripts; .js tratado como CommonJS, use .mjs para ESM. O navegador não tem essa verificação. Não há teste de gameplay, não há nova rede treinada neste checkpoint. Feedback existente continua disponível; a memória local guarda resumos explicitamente e busca histórico por palavras, sem alteração de pesos. O agente de emulação lê casos anteriormente registrados no laboratório. 
+
+## Rodar
+
+Abra ai/agents/ via Pages ou execute `node ai/agents/cli.cjs ai/agents/example.json`. O CLI recebe um manifesto JSON com command, files (mapa caminho → conteúdo), log, architecture e opcional trace {expected,actual,through} e memory (registros compatíveis). Saída JSON em stdout. Verifique `node --test tests/autonomous-agents.test.js`. Correção limitada a BOM e vírgula final fora de strings, somente se JSON original falha e candidato passa. Não garante semântica. Restrições explícitas bloqueiam qualquer reparo. Não usar dados secretos. 
+
+Experimento local de núcleo: 8/8 verificações executadas com adaptadores de teste; CI real separado.

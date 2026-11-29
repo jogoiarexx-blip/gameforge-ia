@@ -12,3 +12,7 @@ Experimento local de núcleo: 8/8 verificações isoladas; o adaptador simulado 
 Em solicitações explícitas de correção de imports, o executor também pode acrescentar extensão .mjs a um import relativo de uma linha em arquivo .mjs, quando o destino único existe no workspace e o grafo confirma a redução de dependências não resolvidas. Não altera arquivos originais; ambiguidades, comentários de bloco e templates são recusados. No CLI, exige que a sintaxe antes e depois passe. No navegador, valida somente o grafo textual. Não garante resolução em runtime nem comportamento.
 
 Verificação integrada posterior com módulos reais (rede, grafo, código nativo, emulação, trace e memória) passou em entrada sintética, com catálogo e CLI de sintaxe não exercitados nessa execução. A rotina de import foi exercitada com grafo real: 1 dependência ausente → 0; ambiguidade e restrição bloqueadas.
+
+## GF-AGENT-02
+
+Ciclo em cópia de memória: executar agentes, revisar separadamente o diff/parse/grafo, aceitar apenas alterações estreitas, repetir análise até não haver reparos suportados ou limite (5 rodadas, máximo 8). Falhas interrompem o ciclo; nenhuma escrita ou execução do projeto. Se o limite for atingido, a última análise pode anteceder a última edição. 8 verificações sintéticas executadas com núcleo e grafo reais. Sem promessa de correção de bugs de gameplay.

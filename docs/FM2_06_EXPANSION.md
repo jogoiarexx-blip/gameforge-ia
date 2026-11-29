@@ -1,0 +1,7 @@
+# FM2-06 — Correções, continuidade e detalhe visual
+
+18 grafias de APIs nativas (6 existentes + 12 novas), no diagnóstico e preparação de correções. Candidatos lexicais exigem confirmação de que o objeto é nativo, aprovação e QA. Não conserta referências arbitrárias nem APIs obsoletas de bibliotecas sem contrato. JSON/imports no módulo paralelo ai/agents da main não são duplicados aqui.
+
+Novo painel de evolução: acrescenta de 1 a 5 fases por proposta (até 30 no runtime 3D reconhecido), copiando configuração simples de uma fase selecionada e mantendo as fases originais. Preserva campos de tema, layout, inimigos, objetivo, chefe, voltas e objetos declarados. Bloqueia contratos avançados não analisados (NPCs, eventos, etc.). Cenários continuam procedurais do motor; não cria narrativas ou mapas inéditos à mão. Documentos GDD e JSON exportados anteriormente podem precisar regeneração manual. Saves podem ficar incompatíveis; faça backup.
+
+Perfil alto + cinco substituições exatas de construtores procedurais (cabeça, rodas, tronco e duas copas). Segmentos maiores apenas no perfil alto e não software; dimensões e colliders não mudam. Não subdivide GLB ou aumenta polígonos de todos os modelos. Pode reduzir FPS; compare telemetria antes/depois. Proposta via stageForgeMechanic e QA existente. Quatro testes unitários acrescentados, execução visual pendente. Main evoluiu em paralelo, não alterada.

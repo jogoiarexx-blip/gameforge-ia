@@ -1,0 +1,906 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "repo": "Neo-nes",
+      "path": "README.md",
+      "blob": "6ec03c96742dd24da9f59ee818fae3080a063b36",
+      "url": "https://github.com/jogoiarexx-blip/Neo-nes/blob/main/README.md"
+    },
+    {
+      "repo": "Neo-multi-emulador",
+      "path": "README.md",
+      "blob": "f6cc8aefe70ec5ef2dcedbdc6fd46dcb2dd6bc9f",
+      "url": "https://github.com/jogoiarexx-blip/Neo-multi-emulador/blob/main/README.md"
+    },
+    {
+      "repo": "Twisted-Metal-ps3-recomp",
+      "path": "FIRST_PLAYABLE_STATUS.md",
+      "blob": "1075758fdb2ea9ad45eb0d236b998f13e22965eb",
+      "url": "https://github.com/jogoiarexx-blip/Twisted-Metal-ps3-recomp/blob/main/FIRST_PLAYABLE_STATUS.md"
+    },
+    {
+      "repo": "Infamous-Festival-blood-recomp",
+      "path": "CODEX_DESEMPENHO_RECOMP.md",
+      "blob": "4e671a792a1a15b75f0a5d240d02d326719dc883",
+      "url": "https://github.com/jogoiarexx-blip/Infamous-Festival-blood-recomp/blob/main/CODEX_DESEMPENHO_RECOMP.md"
+    },
+    {
+      "repo": "Forja65-Portar-jogo-snes",
+      "path": "tools/compare-frame-traces.py",
+      "blob": "40f12e6a5064259460964f3164fa436cd003be31",
+      "url": "https://github.com/jogoiarexx-blip/Forja65-Portar-jogo-snes/blob/main/tools/compare-frame-traces.py"
+    },
+    {
+      "repo": "Recomp-vcs",
+      "path": "docs/PROGRESS.md",
+      "blob": "66a399ed9c25057313fb99d7bc9b60ee7c3f2ee6",
+      "url": "https://github.com/jogoiarexx-blip/Recomp-vcs/blob/main/docs/PROGRESS.md"
+    },
+    {
+      "repo": "Snes-Nova",
+      "path": "README.md",
+      "blob": "a7b13a566c019c6984480efdf9df1b6f723dfb85",
+      "url": "https://github.com/jogoiarexx-blip/Snes-Nova/blob/main/README.md"
+    },
+    {
+      "repo": "Crash-Native-Windows.",
+      "path": "README.md",
+      "blob": "3488966c3ca91cc67747fd27ab07a191aba96422",
+      "url": "https://github.com/jogoiarexx-blip/Crash-Native-Windows./blob/main/README.md"
+    }
+  ],
+  "seeds": [
+    {
+      "id": "train-0",
+      "repo": "Neo-nes",
+      "source": 0,
+      "line": 27,
+      "label": "cpu",
+      "text": "contador de interrupção Namco 163 de quinze bits",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-1",
+      "repo": "Neo-nes",
+      "source": 0,
+      "line": 41,
+      "label": "cpu",
+      "text": "interrupção VRC7 por ciclo ou linha de varredura",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-2",
+      "repo": "Neo-nes",
+      "source": 0,
+      "line": 85,
+      "label": "cpu",
+      "text": "estado de motor de disco e interrupção de transferência separados",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-3",
+      "repo": "Neo-nes",
+      "source": 0,
+      "line": 86,
+      "label": "cpu",
+      "text": "temporização de transferência FDS em ciclos de processador",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-4",
+      "repo": "Neo-nes",
+      "source": 0,
+      "line": 87,
+      "label": "cpu",
+      "text": "leitura e escrita reconhecem interrupção de disco",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-5",
+      "repo": "Neo-nes",
+      "source": 0,
+      "line": 89,
+      "label": "cpu",
+      "text": "contadores de transferência e timer para diagnóstico",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-6",
+      "repo": "Neo-nes",
+      "source": 0,
+      "line": 72,
+      "label": "repair",
+      "text": "restaurar estado salvo dos dois mapeadores",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-7",
+      "repo": "Neo-nes",
+      "source": 0,
+      "line": 109,
+      "label": "performance",
+      "text": "reduzir escrita IndexedDB com páginas alteradas de 256 bytes",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-8",
+      "repo": "Neo-multi-emulador",
+      "source": 1,
+      "line": 20,
+      "label": "cpu",
+      "text": "PC arquitetural ARM THUMB em B e BL",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-9",
+      "repo": "Neo-multi-emulador",
+      "source": 1,
+      "line": 20,
+      "label": "cpu",
+      "text": "IntrWait VBlankIntrWait e reconhecimento de interrupções HLE",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-10",
+      "repo": "Neo-multi-emulador",
+      "source": 1,
+      "line": 20,
+      "label": "gpu",
+      "text": "sprites OBJ affine flip prioridades de imagem",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-11",
+      "repo": "Neo-multi-emulador",
+      "source": 1,
+      "line": 20,
+      "label": "gpu",
+      "text": "escritas Palette VRAM OAM e aparência dos sprites",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-12",
+      "repo": "Neo-multi-emulador",
+      "source": 1,
+      "line": 20,
+      "label": "cpu",
+      "text": "leituras desalinhadas de memória GBA",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-13",
+      "repo": "Neo-multi-emulador",
+      "source": 1,
+      "line": 21,
+      "label": "repair",
+      "text": "smoke test de cento e vinte quadros não prova jogo completo",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-14",
+      "repo": "Neo-multi-emulador",
+      "source": 1,
+      "line": 25,
+      "label": "repair",
+      "text": "regressão de núcleos independentes no npm test",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-15",
+      "repo": "Neo-multi-emulador",
+      "source": 1,
+      "line": 26,
+      "label": "repair",
+      "text": "distinguir dependência externa ausente de defeito interno",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-16",
+      "repo": "Neo-multi-emulador",
+      "source": 1,
+      "line": 16,
+      "label": "recomp",
+      "text": "core experimental com pipeline e boot parcial",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-17",
+      "repo": "Neo-multi-emulador",
+      "source": 1,
+      "line": 42,
+      "label": "repair",
+      "text": "substituir núcleo isolado sem misturar engines",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-18",
+      "repo": "Twisted-Metal-ps3-recomp",
+      "source": 2,
+      "line": 13,
+      "label": "recomp",
+      "text": "boot nativo PRX TLS e bancos FIOS",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-19",
+      "repo": "Twisted-Metal-ps3-recomp",
+      "source": 2,
+      "line": 13,
+      "label": "cpu",
+      "text": "workloads SPURS e imagens SPU inicializadas",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-20",
+      "repo": "Twisted-Metal-ps3-recomp",
+      "source": 2,
+      "line": 16,
+      "label": "gpu",
+      "text": "passagem DRAW_INDEX_ARRAY sem geometria tridimensional",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-21",
+      "repo": "Twisted-Metal-ps3-recomp",
+      "source": 2,
+      "line": 16,
+      "label": "gpu",
+      "text": "pipeline D3D12 escala imagem e pós efeitos",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-22",
+      "repo": "Twisted-Metal-ps3-recomp",
+      "source": 2,
+      "line": 27,
+      "label": "gpu",
+      "text": "borramento vertical e interpolação de fragmentos",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-23",
+      "repo": "Twisted-Metal-ps3-recomp",
+      "source": 2,
+      "line": 30,
+      "label": "repair",
+      "text": "restaurar lerp com patch isolado de decompilador gráfico",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-24",
+      "repo": "Twisted-Metal-ps3-recomp",
+      "source": 2,
+      "line": 21,
+      "label": "performance",
+      "text": "logging verboso diminui cadência do menu",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-25",
+      "repo": "Twisted-Metal-ps3-recomp",
+      "source": 2,
+      "line": 32,
+      "label": "performance",
+      "text": "contenção em lock de arquivo pelo stderr redirecionado",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-26",
+      "repo": "Twisted-Metal-ps3-recomp",
+      "source": 2,
+      "line": 33,
+      "label": "performance",
+      "text": "comparar execução com logging desativado",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-27",
+      "repo": "Twisted-Metal-ps3-recomp",
+      "source": 2,
+      "line": 35,
+      "label": "recomp",
+      "text": "identificar função recompilada responsável pelo pass de cena",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-28",
+      "repo": "Infamous-Festival-blood-recomp",
+      "source": 3,
+      "line": 15,
+      "label": "performance",
+      "text": "pedidos de flip não equivalem a quadros apresentados",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-29",
+      "repo": "Infamous-Festival-blood-recomp",
+      "source": 3,
+      "line": 24,
+      "label": "performance",
+      "text": "sonda altera tempo medido e mapa de símbolos impreciso",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-30",
+      "repo": "Infamous-Festival-blood-recomp",
+      "source": 3,
+      "line": 26,
+      "label": "performance",
+      "text": "acumulados de jobs não revelam dependência crítica",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-31",
+      "repo": "Infamous-Festival-blood-recomp",
+      "source": 3,
+      "line": 30,
+      "label": "recomp",
+      "text": "Ghidra confirma máquina de estados da thread principal",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-32",
+      "repo": "Infamous-Festival-blood-recomp",
+      "source": 3,
+      "line": 32,
+      "label": "cpu",
+      "text": "contador de conclusão de cadeia de jobs mantém estado dois",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-33",
+      "repo": "Infamous-Festival-blood-recomp",
+      "source": 3,
+      "line": 34,
+      "label": "performance",
+      "text": "pausa periódica na espera piora transição e foi descartada",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-34",
+      "repo": "Infamous-Festival-blood-recomp",
+      "source": 3,
+      "line": 40,
+      "label": "gpu",
+      "text": "cache persistente de shaders com checksum e chave versionada",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-35",
+      "repo": "Infamous-Festival-blood-recomp",
+      "source": 3,
+      "line": 41,
+      "label": "repair",
+      "text": "bytecode corrompido deve disparar recompilação em teste",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-36",
+      "repo": "Infamous-Festival-blood-recomp",
+      "source": 3,
+      "line": 42,
+      "label": "repair",
+      "text": "build aprovada não comprova estabilidade da campanha",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-37",
+      "repo": "Infamous-Festival-blood-recomp",
+      "source": 3,
+      "line": 47,
+      "label": "cpu",
+      "text": "preservar ordem e semântica PPU SPURS em notificação",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-38",
+      "repo": "Infamous-Festival-blood-recomp",
+      "source": 3,
+      "line": 48,
+      "label": "performance",
+      "text": "medir latência GPU fences sem rastreamento amplo",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-39",
+      "repo": "Infamous-Festival-blood-recomp",
+      "source": 3,
+      "line": 62,
+      "label": "recomp",
+      "text": "símbolo NID registrado sem implementação impede ligação",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-40",
+      "repo": "Infamous-Festival-blood-recomp",
+      "source": 3,
+      "line": 64,
+      "label": "cpu",
+      "text": "thread em slot cinco de grupo com capacidade um",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-41",
+      "repo": "Infamous-Festival-blood-recomp",
+      "source": 3,
+      "line": 68,
+      "label": "performance",
+      "text": "separar espera de sincronização do custo de simulação",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-42",
+      "repo": "Infamous-Festival-blood-recomp",
+      "source": 3,
+      "line": 70,
+      "label": "repair",
+      "text": "validar git apply check e compilação limpa",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-43",
+      "repo": "Infamous-Festival-blood-recomp",
+      "source": 3,
+      "line": 79,
+      "label": "performance",
+      "text": "compatibilidade de processadores sem AVX2 FMA",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-44",
+      "repo": "Infamous-Festival-blood-recomp",
+      "source": 3,
+      "line": 85,
+      "label": "cpu",
+      "text": "identificar escritor do estado sem forçar contador",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-45",
+      "repo": "Infamous-Festival-blood-recomp",
+      "source": 3,
+      "line": 112,
+      "label": "performance",
+      "text": "amostragem nativa atribui tempo exclusivo a funções quentes",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-46",
+      "repo": "Infamous-Festival-blood-recomp",
+      "source": 3,
+      "line": 114,
+      "label": "cpu",
+      "text": "arredondamento para zero mantém trilha exata em denormais",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-47",
+      "repo": "Infamous-Festival-blood-recomp",
+      "source": 3,
+      "line": 116,
+      "label": "cpu",
+      "text": "restaurar modo de arredondamento após execução SPU",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-48",
+      "repo": "Infamous-Festival-blood-recomp",
+      "source": 3,
+      "line": 122,
+      "label": "cpu",
+      "text": "MXCSR FTZ DAZ e comportamento de NaN",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-49",
+      "repo": "Infamous-Festival-blood-recomp",
+      "source": 3,
+      "line": 18,
+      "label": "repair",
+      "text": "reparar sintaxe local preservando backup do arquivo gerado",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-50",
+      "repo": "Forja65-Portar-jogo-snes",
+      "source": 4,
+      "line": 20,
+      "label": "repair",
+      "text": "rejeitar CSV sem cabeçalho frame",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-51",
+      "repo": "Forja65-Portar-jogo-snes",
+      "source": 4,
+      "line": 28,
+      "label": "repair",
+      "text": "rejeitar checkpoint duplicado ou fora de ordem",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-52",
+      "repo": "Forja65-Portar-jogo-snes",
+      "source": 4,
+      "line": 45,
+      "label": "repair",
+      "text": "duas capturas devem atingir horizonte solicitado",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-53",
+      "repo": "Forja65-Portar-jogo-snes",
+      "source": 4,
+      "line": 52,
+      "label": "repair",
+      "text": "sem checkpoints em comum não há comparação válida",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-54",
+      "repo": "Forja65-Portar-jogo-snes",
+      "source": 4,
+      "line": 57,
+      "label": "repair",
+      "text": "rejeitar campo de comparação ausente",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-55",
+      "repo": "Forja65-Portar-jogo-snes",
+      "source": 4,
+      "line": 25,
+      "label": "repair",
+      "text": "validar valor numérico do quadro",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "train-other-0",
+      "repo": "synthetic-train",
+      "label": "other",
+      "text": "organizar reunião administrativa",
+      "kind": "synthetic-negative"
+    },
+    {
+      "id": "train-other-1",
+      "repo": "synthetic-train",
+      "label": "other",
+      "text": "escrever convite de aniversário",
+      "kind": "synthetic-negative"
+    },
+    {
+      "id": "train-other-2",
+      "repo": "synthetic-train",
+      "label": "other",
+      "text": "montar lista de compras de mercado",
+      "kind": "synthetic-negative"
+    },
+    {
+      "id": "train-other-3",
+      "repo": "synthetic-train",
+      "label": "other",
+      "text": "fazer banner de pagamento",
+      "kind": "synthetic-negative"
+    },
+    {
+      "id": "train-other-4",
+      "repo": "synthetic-train",
+      "label": "other",
+      "text": "criar roteiro de férias",
+      "kind": "synthetic-negative"
+    },
+    {
+      "id": "train-other-5",
+      "repo": "synthetic-train",
+      "label": "other",
+      "text": "desenhar menu de restaurante",
+      "kind": "synthetic-negative"
+    },
+    {
+      "id": "train-other-6",
+      "repo": "synthetic-train",
+      "label": "other",
+      "text": "editar fotografia de paisagem",
+      "kind": "synthetic-negative"
+    },
+    {
+      "id": "train-other-7",
+      "repo": "synthetic-train",
+      "label": "other",
+      "text": "escrever apresentação de empresa",
+      "kind": "synthetic-negative"
+    },
+    {
+      "id": "train-other-8",
+      "repo": "synthetic-train",
+      "label": "other",
+      "text": "montar tabela de despesas",
+      "kind": "synthetic-negative"
+    },
+    {
+      "id": "train-other-9",
+      "repo": "synthetic-train",
+      "label": "other",
+      "text": "escolher presente de casamento",
+      "kind": "synthetic-negative"
+    },
+    {
+      "id": "train-other-10",
+      "repo": "synthetic-train",
+      "label": "other",
+      "text": "planejar festa de escola",
+      "kind": "synthetic-negative"
+    },
+    {
+      "id": "train-other-11",
+      "repo": "synthetic-train",
+      "label": "other",
+      "text": "criar história infantil",
+      "kind": "synthetic-negative"
+    }
+  ],
+  "holdout": [
+    {
+      "id": "holdout-0",
+      "repo": "Recomp-vcs",
+      "source": 5,
+      "line": 15,
+      "label": "recomp",
+      "text": "imports cdvdman e stubs SDK para CDSTREAM",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "holdout-1",
+      "repo": "Recomp-vcs",
+      "source": 5,
+      "line": 20,
+      "label": "performance",
+      "text": "VU1 throughput e taxa de VBlank com GS descartado",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "holdout-2",
+      "repo": "Recomp-vcs",
+      "source": 5,
+      "line": 21,
+      "label": "performance",
+      "text": "agrupar tempo IOP para reduzir custo",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "holdout-3",
+      "repo": "Recomp-vcs",
+      "source": 5,
+      "line": 27,
+      "label": "gpu",
+      "text": "VIF1 entrega próximo DMAtag ao GIF como imagem",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "holdout-4",
+      "repo": "Recomp-vcs",
+      "source": 5,
+      "line": 28,
+      "label": "gpu",
+      "text": "CLUT e textura deslocadas por oito bytes",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "holdout-5",
+      "repo": "Recomp-vcs",
+      "source": 5,
+      "line": 45,
+      "label": "performance",
+      "text": "custo de swizzle T4 e cópia de cadeia DMA",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "holdout-6",
+      "repo": "Recomp-vcs",
+      "source": 5,
+      "line": 54,
+      "label": "cpu",
+      "text": "SPU2 vozes ADPCM ADSR loops e IRQ",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "holdout-7",
+      "repo": "Recomp-vcs",
+      "source": 5,
+      "line": 70,
+      "label": "gpu",
+      "text": "preenchimento de profundidade no Z buffer",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "holdout-8",
+      "repo": "Recomp-vcs",
+      "source": 5,
+      "line": 71,
+      "label": "gpu",
+      "text": "veículos e HUD piscam quando cadeia DMA é cortada",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "holdout-9",
+      "repo": "Recomp-vcs",
+      "source": 5,
+      "line": 111,
+      "label": "repair",
+      "text": "regressão de cenas missões e direção contra baseline",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "holdout-10",
+      "repo": "Recomp-vcs",
+      "source": 5,
+      "line": 122,
+      "label": "performance",
+      "text": "tempo de frame em ruas movimentadas e custo de submit",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "holdout-11",
+      "repo": "Recomp-vcs",
+      "source": 5,
+      "line": 140,
+      "label": "gpu",
+      "text": "pacotes recortados no VU1 em vez de clipping GPU",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "holdout-12",
+      "repo": "Snes-Nova",
+      "source": 6,
+      "line": 37,
+      "label": "cpu",
+      "text": "interpretar mapper região SRAM e checksum do cartucho",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "holdout-13",
+      "repo": "Snes-Nova",
+      "source": 6,
+      "line": 75,
+      "label": "performance",
+      "text": "detectar SIMD WASM e mover hashing para workers",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "holdout-14",
+      "repo": "Snes-Nova",
+      "source": 6,
+      "line": 83,
+      "label": "gpu",
+      "text": "espelhar framebuffer para canvas com gamma e scanlines",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "holdout-15",
+      "repo": "Snes-Nova",
+      "source": 6,
+      "line": 93,
+      "label": "performance",
+      "text": "degradação sustentada de cadência sem sensor térmico",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "holdout-16",
+      "repo": "Snes-Nova",
+      "source": 6,
+      "line": 106,
+      "label": "performance",
+      "text": "cadência do navegador não mede FPS interno",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "holdout-17",
+      "repo": "Snes-Nova",
+      "source": 6,
+      "line": 111,
+      "label": "repair",
+      "text": "marcar contadores indisponíveis sem hook instrumentado",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "holdout-18",
+      "repo": "Crash-Native-Windows.",
+      "source": 7,
+      "line": 14,
+      "label": "recomp",
+      "text": "executável híbrido ainda sem build Windows validada",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "holdout-19",
+      "repo": "Crash-Native-Windows.",
+      "source": 7,
+      "line": 25,
+      "label": "performance",
+      "text": "limitar ritmo da janela gerada a 59,73 FPS",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "holdout-20",
+      "repo": "Crash-Native-Windows.",
+      "source": 7,
+      "line": 27,
+      "label": "repair",
+      "text": "testes Linux passam mas janela Win32 não testada",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "holdout-21",
+      "repo": "Crash-Native-Windows.",
+      "source": 7,
+      "line": 41,
+      "label": "recomp",
+      "text": "integrador publicado com compilação híbrida pendente",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "holdout-22",
+      "repo": "Crash-Native-Windows.",
+      "source": 7,
+      "line": 62,
+      "label": "repair",
+      "text": "consultar etapa vermelha de build MSVC",
+      "kind": "author-paraphrase-of-inspected-source"
+    },
+    {
+      "id": "holdout-other-0",
+      "repo": "synthetic-holdout",
+      "label": "other",
+      "text": "preparar receita de pão",
+      "kind": "synthetic-negative"
+    },
+    {
+      "id": "holdout-other-1",
+      "repo": "synthetic-holdout",
+      "label": "other",
+      "text": "escrever carta de agradecimento",
+      "kind": "synthetic-negative"
+    },
+    {
+      "id": "holdout-other-2",
+      "repo": "synthetic-holdout",
+      "label": "other",
+      "text": "planejar viagem de ônibus",
+      "kind": "synthetic-negative"
+    },
+    {
+      "id": "holdout-other-3",
+      "repo": "synthetic-holdout",
+      "label": "other",
+      "text": "organizar documentos de aposentadoria",
+      "kind": "synthetic-negative"
+    },
+    {
+      "id": "holdout-other-4",
+      "repo": "synthetic-holdout",
+      "label": "other",
+      "text": "escolher roupa de casamento",
+      "kind": "synthetic-negative"
+    },
+    {
+      "id": "holdout-other-5",
+      "repo": "synthetic-holdout",
+      "label": "other",
+      "text": "fazer convite de formatura",
+      "kind": "synthetic-negative"
+    }
+  ],
+  "variants": [
+    "{x}",
+    "investigar {x}",
+    "analisar {x}",
+    "diagnóstico de {x}",
+    "verificar {x}",
+    "como testar {x}",
+    "evidência necessária para {x}",
+    "investigation: {x}",
+    "problema técnico: {x}"
+  ],
+  "limitations": "Paráfrases autorais de documentos inspecionados; variantes de frase não são observações independentes. Holdout de três repositórios excluídos do treino candidato; negativos sintéticos. Não são logs brutos, nem comprovação de correções."
+}

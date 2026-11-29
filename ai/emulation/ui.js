@@ -37,3 +37,7 @@ for(const id of ['agent-project','agent-architecture','agent-goal','agent-log','
 
 run('neural-run','neural-result',()=>globalThis.GameForgeEmulationNeural.classify(globalThis.GameForgeEmulationWeights,$('neural-input').value));
 run('neural-export','neural-result',()=>{downloadLocal('emulation-neural-weights.json',JSON.stringify(globalThis.GameForgeEmulationWeights),'application/json');return 'Download solicitado.';});
+
+const B=globalThis.GameForgeNeuralCorpus;
+run('multi-run','multi-result',()=>{const n=globalThis.GameForgeEmulationNeural,text=$('multi-input').value;return {baseline:B.multi(n,globalThis.GameForgeEmulationWeights,text),candidate:B.multi(n,globalThis.GameForgeEmulationCandidate,text),promotion:globalThis.GameForgeCorpusEvaluation.reason};});
+run('feedback-export','feedback-result',()=>{const rows=B.feedback(M.load(store()),JSON.parse($('feedback-labels').value));if(!rows.length)throw Error('Nenhum exemplo rotulado e acompanhado de evidência');downloadLocal('emulation-reviewed-feedback.json',JSON.stringify(rows,null,2),'application/json');return {exported:rows.length,warning:'Revisar manualmente; não treina nem promove pesos automaticamente.'};});

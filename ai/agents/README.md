@@ -52,3 +52,5 @@ Interface estática `ai/agents/recomp.html` permite carregar manifesto local e e
 ## GF-AGENT-07 — central colaborativa
 
 `node ai/agents/team-cli.cjs ai/agents/hybrid-example.json` executa interpretação, grafo, reparo iterativo e revisão com dependências explícitas. Fila sequencial determinística, evidências serializadas e entregues somente aos dependentes, validação de ciclos, tentativas limitadas, orçamento lógico de custo/saída e bloqueio de propostas conflitantes no scheduler genérico. Não é limitação de tempo/CPU do sistema operacional; handlers são confiáveis e síncronos. O time integrado usa um único produtor de candidatos. Nenhuma escrita, publicação ou execução do projeto. 7 verificações sintéticas do scheduler executadas; testes integrados adicionados ao CI.
+
+Verificação integrada real do núcleo/grafo/ciclo/checks: quatro etapas concluídas, JSON corrigido e teste aprovado; expectativa incorreta bloqueia candidatos, fonte original preservada. Orçamento incompleto também retém candidatos.

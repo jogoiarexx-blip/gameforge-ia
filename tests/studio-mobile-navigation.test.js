@@ -7,13 +7,13 @@ const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
 const css=fs.readFileSync(path.join(__dirname,'../css/app.css'),'utf8');
 const app=fs.readFileSync(path.join(__dirname,'../js/app.js'),'utf8');
 
-test('atalhos do celular apontam para quatro etapas existentes e únicas',()=>{
+test('atalhos do celular apontam para cinco destinos existentes e únicos',()=>{
  const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);
  assert.equal(ids.length,new Set(ids).size,'IDs duplicados no Studio');
  const nav=html.match(/<nav class="mobile-steps"[^>]*>([\s\S]*?)<\/nav>/);
  assert.ok(nav,'navegação mobile presente');
  const targets=[...nav[1].matchAll(/href="#([^"]+)"/g)].map(x=>x[1]);
- assert.deepEqual(targets,['idea-step','create-step','preview-step','files-step']);
+ assert.deepEqual(targets,['idea-step','create-step','preview-step','files-step','ai-workspace']);
  for(const id of targets)assert.equal(ids.filter(item=>item===id).length,1,'Destino único: '+id);
  assert.match(html,/class="step-continue" href="#create-step"/);
 });

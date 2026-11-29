@@ -1,0 +1,11 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const W=require('../ai/agents/game-workflow'),A=require('../ai/agents/core'),C=require('../ai/agents/cycle');
+const ctx={name:'Teste',active:true,omitted:2,files:{'level.json':'{"n":1,}'}};
+const adapters={cycle:C.cycle,run:A.run,agentAdapters:{}};
+test('create uses GDD and does not expose old project files',()=>{const r=W.prepare({kind:'create',gdd:'Crie jogo de plataforma',context:ctx},adapters);assert.equal(r.action,'generate');assert.equal(r.omitted,0);assert.equal(r.report.candidates.length,0);assert.equal(r.projectMutated,false);});
+test('fix uses real bot and returns reviewed candidate without writing',()=>{const r=W.prepare({kind:'fix',instruction:'Corrigir sintaxe JSON',context:ctx},adapters);assert.equal(r.action,'qa-run');assert.equal(r.report.candidates.length,1);assert.equal(r.report.candidates[0].after,'{"n":1}');assert.equal(ctx.files['level.json'],'{"n":1,}');assert.equal(r.gameplayVerified,false);});
+test('improve and expand route to existing staged workflow',()=>{for(const kind of ['improve','expand'])assert.equal(W.prepare({kind,instruction:'Adicionar inimigos',context:ctx},adapters).action,'improve');});
+test('missing project and command rejected',()=>{assert.throws(()=>W.prepare({kind:'fix',instruction:'corrigir',context:{active:false}},adapters));assert.throws(()=>W.prepare({kind:'create',gdd:''},adapters));});
+test('partial report blocks continuation',()=>{const r=W.prepare({kind:'create',instruction:'Criar jogo'}, {...adapters,cycle:()=>({status:'partial'})});assert.equal(r.canContinue,false);});
+test('stale request or file invalidates review',()=>{const a={kind:'fix',instruction:'corrigir',gdd:'gdd',projectKey:'x',context:ctx};assert.equal(W.same(a,structuredClone(a)),true);const b=structuredClone(a);b.context.files['level.json']='{}';assert.equal(W.same(a,b),false);assert.equal(W.same(a,{...a,instruction:'outra'}),false);});

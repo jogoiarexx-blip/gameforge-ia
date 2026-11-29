@@ -7,3 +7,7 @@ Pasta exclusiva para os módulos de diagnóstico offline. Abra index.html via Gi
 - PS1, N64, PSP e Dreamcast são referências conceituais, não auditorias dos nossos repositórios. Não há decodificação binária, flags, execução de ROM, memória virtual ou temporização no simulador.
 
 Validar: node --test tests/emulation-lab.test.js e npm test. Não confundir hipótese com causa confirmada. Não publicar dumps, ROMs, BIOS, chaves ou fontes proprietárias.
+
+## GF-EMU-03
+
+Análise heurística C/C++, Python e Assembly; grafo textual de chamadas e imports; pendências com prioridade e proposta de teste; lacunas em intervalos executáveis; primeira divergência entre checkpoints com horizonte explícito. Fontes de cinco arquivos realmente lidos em quatro repositórios, com SHA e link em code-lab.js. Não é parser AST, desassemblador, compilador ou gerador automático de diffs. Teste: `node --test tests/emulation-code-lab.test.js`.

@@ -27,7 +27,8 @@ function setup(doc,win){
   doc.addEventListener('gameforge:ai-project-context',receive,{once:true});
   try{doc.dispatchEvent(new win.CustomEvent('gameforge:ai-request-project'));}finally{doc.removeEventListener('gameforge:ai-project-context',receive);}
   if(!context)throw Error('Contexto do Studio indisponível.');
-  const kind=Object.keys(actions).find(k=>$('gf-quick-'+k).getAttribute('aria-pressed')==='true')||'create';
+  const selected=$('gf-gamebot-mode').value;
+  const kind=selected!=='auto'?selected:Object.keys(actions).find(k=>$('gf-quick-'+k).getAttribute('aria-pressed')==='true')||'create';
   return {kind,instruction:$('instruction').value,gdd:$('gdd').value,projectKey:$('project-name').value,context:{...context,active:!$('gf-quick-improve').disabled}};
  }
  plan.addEventListener('click',async()=>{

@@ -269,6 +269,19 @@ Derrote o chefe.
           <div class="dev-controls"><button id="forge02-search" type="button" class="outline small">Buscar</button><button id="forge02-all" type="button" class="outline small">Ver todas</button></div>
           <p id="forge02-status" class="hint" role="status"></p><div id="forge02-list" class="agent01-grid"></div>
         </section></details>
+        <details class="studio-disclosure"><summary><span>ForgeMind · IA generativa local</span><span class="disclosure-marker" aria-hidden="true">+</span></summary><section id="forge03-panel" class="dev-cycle" aria-label="ForgeMind local">
+          <div class="qa-workbench-title"><span class="eyebrow">FORGE-AI-03 / LOCAL</span><strong>Modelo de linguagem local</strong></div>
+          <p class="hint">Ollama no próprio computador. Abra o Studio local. Envia somente o pedido e os trechos selecionados ao serviço local. Sem aplicação automática de código, sem API externa e sem chave.</p>
+          <div class="dev-controls"><button id="forge03-connect" type="button" class="outline small">Detectar modelos instalados</button></div>
+          <label>Modelo instalado<select id="forge03-model"></select></label>
+          <label>Perfil<select id="forge03-profile"><option value="light">Leve · contexto 2K</option><option value="balanced">Equilibrado · contexto 4K</option></select></label>
+          <label>Pergunta (ou use a melhoria acima)<textarea id="forge03-question" maxlength="4000" rows="3"></textarea></label>
+          <label>Trecho de código opcional<textarea id="forge03-code" maxlength="3500" rows="4"></textarea></label>
+          <label class="repo-source-opt"><input type="checkbox" id="forge03-gdd"> Incluir trecho do GDD</label>
+          <label class="repo-source-opt"><input type="checkbox" id="forge03-memory"> Incluir até duas soluções da memória</label>
+          <div class="dev-controls"><button id="forge03-run" type="button" class="primary small">Consultar IA local</button><button id="forge03-cancel" type="button" class="outline small" disabled>Cancelar</button></div>
+          <p id="forge03-status" class="hint" role="status"></p><pre id="forge03-answer" class="dev-plan" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
+        </section></details>
         <details class="studio-disclosure agent01-disclosure"><summary><span>AI Studio · Central de agentes</span><span class="disclosure-marker" aria-hidden="true">+</span></summary><section id="agent01-panel" class="dev-cycle" aria-label="Central de agentes">
           <div class="qa-workbench-title"><span class="eyebrow">GF-AGENT-01 / AI STUDIO</span><strong>Equipe de desenvolvimento</strong></div>
           <p class="hint">Planejamento local: usa a melhoria escrita acima e o jogo atual. Modelos são preferências, não conexões reais. Nenhum código é executado ou enviado a provedores.</p>
@@ -443,6 +456,7 @@ Derrote o chefe.
   <script src="./js/campaign-editor.js"></script>
   <script src="./js/forgemind-memory.js"></script>
   <script src="./js/forgemind-core.js"></script>
+  <script src="./js/forgemind-local.js"></script>
   <script src="./js/app.js"></script>
   <script src="./js/visual-composer.js"></script>
   <script src="./js/engineering-workbench.js"></script>

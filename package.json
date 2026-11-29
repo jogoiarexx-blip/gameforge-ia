@@ -12,7 +12,8 @@
     "train:threejs": "node tools/evaluate-three-training.cjs",
     "train:voxel": "node tools/evaluate-voxel-training.cjs",
     "test:rapier": "node --test tests/rapier-real.integration.cjs",
-    "vendor:rapier": "node scripts/vendor-rapier.cjs"
+    "vendor:rapier": "node scripts/vendor-rapier.cjs",
+    "forge:local": "node tools/forgemind-local.cjs"
   },
   "engines": {
     "node": ">=18"

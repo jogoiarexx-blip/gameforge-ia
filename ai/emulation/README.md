@@ -27,3 +27,7 @@ MLP supervisionada 256→16→6, 4214 parâmetros, hash de palavras/trigramas, t
 ## GF-EMU-07
 
 Corpus de 68 sementes e 612 variantes; 56 paráfrases rastreáveis a arquivos de cinco projetos, holdout de 29 frases (três outros projetos e negativos sintéticos). Não são 500 logs independentes. Candidata treinada e exportada separadamente; Critério conservador não cumprido; manter modelo GF-EMU-06. Comparação de múltiplas cláusulas e exportação de feedback explícito, sem treino automático. Reproduzir com node ai/emulation/train-corpus.cjs. Teste: node --test tests/emulation-corpus.test.js.
+
+## GF-AI-INT-01 — integração nativa
+
+A interface de emulação, Neural geral, agentes e feedback foi integrada ao Studio em #ai-workspace, sem iframe. As URLs antigas redirecionam ao painel correspondente. Os módulos continuam em ai/emulation, ai/neural e ai/agents; carregamento sob demanda. O botão de contexto copia nome, comando e até 30 arquivos de texto (200 mil caracteres) para análise dos agentes gerais, sem modificar projeto. A memória continua local. GF-EMU-08 (arquitetura neural maior) ainda não executado nesta integração.

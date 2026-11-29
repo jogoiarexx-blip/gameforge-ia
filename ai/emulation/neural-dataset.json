@@ -1,0 +1,448 @@
+{
+  "version": 1,
+  "description": "Exemplos sintéticos autorais, inspirados em documentos e técnicas já estudados. Não são logs reais nem benchmark de competência geral. Holdout separado por frases, não por projeto; vocabulário pode se sobrepor.",
+  "sources": [
+    "https://github.com/jogoiarexx-blip/Neo-multi-emulador",
+    "https://github.com/jogoiarexx-blip/Neo-nes",
+    "https://github.com/jogoiarexx-blip/Forja65-Portar-jogo-snes",
+    "https://github.com/jogoiarexx-blip/Twisted-Metal-ps3-recomp",
+    "https://github.com/jogoiarexx-blip/Infamous-Festival-blood-recomp",
+    "https://github.com/jogoiarexx-blip/Recomp-vcs"
+  ],
+  "train": [
+    {
+      "label": "cpu",
+      "text": "opcode ARM THUMB não implementado"
+    },
+    {
+      "label": "cpu",
+      "text": "registrador MIPS recebe valor errado após addiu"
+    },
+    {
+      "label": "cpu",
+      "text": "flags carry overflow divergentes na instrução"
+    },
+    {
+      "label": "cpu",
+      "text": "SPU mailbox espera sinal de produtor"
+    },
+    {
+      "label": "cpu",
+      "text": "IRQ VBlank GBA não dispara"
+    },
+    {
+      "label": "cpu",
+      "text": "DMA WRAM endereço desalinhado"
+    },
+    {
+      "label": "cpu",
+      "text": "mapper NES IRQ banking PRG CHR"
+    },
+    {
+      "label": "cpu",
+      "text": "PPU SPURS semáforo deadlock"
+    },
+    {
+      "label": "cpu",
+      "text": "instrução 65C816 modo M X incorreto"
+    },
+    {
+      "label": "cpu",
+      "text": "ARM7TDMI pipeline branch PC errado"
+    },
+    {
+      "label": "cpu",
+      "text": "shift lógico registradores e flags"
+    },
+    {
+      "label": "cpu",
+      "text": "fila SPU jobqueue sem progresso"
+    },
+    {
+      "label": "cpu",
+      "text": "endian acesso memória CPU"
+    },
+    {
+      "label": "cpu",
+      "text": "assembly MIPS delay slot incorreto"
+    },
+    {
+      "label": "gpu",
+      "text": "RSX shader verde amarelo render target"
+    },
+    {
+      "label": "gpu",
+      "text": "textura CLUT swizzle PS2 cores erradas"
+    },
+    {
+      "label": "gpu",
+      "text": "MRT terceiro alvo geometria verde"
+    },
+    {
+      "label": "gpu",
+      "text": "shader D3D12 binding de textura incorreto"
+    },
+    {
+      "label": "gpu",
+      "text": "GPU framebuffer profundidade z buffer"
+    },
+    {
+      "label": "gpu",
+      "text": "VIF GIF GS formato de pixel errado"
+    },
+    {
+      "label": "gpu",
+      "text": "material translúcido desaparece no render"
+    },
+    {
+      "label": "gpu",
+      "text": "texturas trocadas canais vermelho azul"
+    },
+    {
+      "label": "gpu",
+      "text": "shader cache bytecode inválido"
+    },
+    {
+      "label": "gpu",
+      "text": "render target stride formato RGBA"
+    },
+    {
+      "label": "gpu",
+      "text": "RSX imagem final amarela"
+    },
+    {
+      "label": "gpu",
+      "text": "Vulkan pipeline gráfico textura preta"
+    },
+    {
+      "label": "gpu",
+      "text": "buffer cor geometria diferente"
+    },
+    {
+      "label": "gpu",
+      "text": "GPU textura alpha e transparência"
+    },
+    {
+      "label": "recomp",
+      "text": "Ghidra função ausente no ELF"
+    },
+    {
+      "label": "recomp",
+      "text": "recompilação estática CFG lacuna de função"
+    },
+    {
+      "label": "recomp",
+      "text": "HLE NID não resolvido durante boot"
+    },
+    {
+      "label": "recomp",
+      "text": "indirect call alvo fora da função conhecida"
+    },
+    {
+      "label": "recomp",
+      "text": "lifting PPU ELF e ABI TOC"
+    },
+    {
+      "label": "recomp",
+      "text": "port recompila mas trava no menu"
+    },
+    {
+      "label": "recomp",
+      "text": "decompilação de rotina e fluxo de controle"
+    },
+    {
+      "label": "recomp",
+      "text": "Forja65 cobertura de funções 65C816"
+    },
+    {
+      "label": "recomp",
+      "text": "VCS função indireta vtable não levantada"
+    },
+    {
+      "label": "recomp",
+      "text": "Twisted Metal boot natural sem forced world"
+    },
+    {
+      "label": "recomp",
+      "text": "recompilador não encontra símbolos"
+    },
+    {
+      "label": "recomp",
+      "text": "traduzir funções do executável para C++"
+    },
+    {
+      "label": "recomp",
+      "text": "mapear CFG e blocos de código"
+    },
+    {
+      "label": "recomp",
+      "text": "recomp estático runtime HLE"
+    },
+    {
+      "label": "performance",
+      "text": "FPS baixo GTX 1050 otimizar desempenho"
+    },
+    {
+      "label": "performance",
+      "text": "benchmark CPU GPU frame time p95"
+    },
+    {
+      "label": "performance",
+      "text": "reduzir gargalo e stutter sem perder precisão"
+    },
+    {
+      "label": "performance",
+      "text": "perfil de hotpaths CPU lento"
+    },
+    {
+      "label": "performance",
+      "text": "AVX2 SSE fallback para processador antigo"
+    },
+    {
+      "label": "performance",
+      "text": "medir três pares FPS apresentado"
+    },
+    {
+      "label": "performance",
+      "text": "flip por segundo não é FPS"
+    },
+    {
+      "label": "performance",
+      "text": "cache shader reduzir tempo de compilação"
+    },
+    {
+      "label": "performance",
+      "text": "otimizar desempenho memória e alocações"
+    },
+    {
+      "label": "performance",
+      "text": "GPU Pascal TDR desempenho backend"
+    },
+    {
+      "label": "performance",
+      "text": "latência de quadro e 1% low"
+    },
+    {
+      "label": "performance",
+      "text": "profiling sem sonda medir gargalo"
+    },
+    {
+      "label": "performance",
+      "text": "melhorar FPS gameplay hardware fraco"
+    },
+    {
+      "label": "performance",
+      "text": "benchmark tempo de execução antes depois"
+    },
+    {
+      "label": "repair",
+      "text": "corrigir bug código C++ com teste"
+    },
+    {
+      "label": "repair",
+      "text": "gerar patch diff revisável"
+    },
+    {
+      "label": "repair",
+      "text": "TODO FIXME stub retorno falso"
+    },
+    {
+      "label": "repair",
+      "text": "erro compilação variável não definida"
+    },
+    {
+      "label": "repair",
+      "text": "corrigir função Python com regressão"
+    },
+    {
+      "label": "repair",
+      "text": "patch não aplica contexto divergente"
+    },
+    {
+      "label": "repair",
+      "text": "crash acesso inválido código"
+    },
+    {
+      "label": "repair",
+      "text": "corrigir shift unsigned literal C++"
+    },
+    {
+      "label": "repair",
+      "text": "revisar alteração de código e teste unitário"
+    },
+    {
+      "label": "repair",
+      "text": "falha de build sintaxe compilador"
+    },
+    {
+      "label": "repair",
+      "text": "remover stub sem mascarar erro"
+    },
+    {
+      "label": "repair",
+      "text": "corrigir regressão de patch"
+    },
+    {
+      "label": "repair",
+      "text": "proposta de correção reversível"
+    },
+    {
+      "label": "repair",
+      "text": "bug função retorna sucesso fictício"
+    },
+    {
+      "label": "other",
+      "text": "criar menu bonito para jogo de futebol"
+    },
+    {
+      "label": "other",
+      "text": "alterar cor da interface do site"
+    },
+    {
+      "label": "other",
+      "text": "qual melhor filme de aventura"
+    },
+    {
+      "label": "other",
+      "text": "planejar roteiro de viagem"
+    },
+    {
+      "label": "other",
+      "text": "adicionar árvore e inimigos no jogo"
+    },
+    {
+      "label": "other",
+      "text": "fazer cardápio de restaurante"
+    },
+    {
+      "label": "other",
+      "text": "escrever mensagem para cliente"
+    },
+    {
+      "label": "other",
+      "text": "criar banner de natal"
+    },
+    {
+      "label": "other",
+      "text": "melhorar história do personagem"
+    },
+    {
+      "label": "other",
+      "text": "desenhar casa com jardim"
+    },
+    {
+      "label": "other",
+      "text": "organizar tarefas da semana"
+    },
+    {
+      "label": "other",
+      "text": "qual preço de uma bicicleta"
+    },
+    {
+      "label": "other",
+      "text": "criar GDD de plataforma"
+    },
+    {
+      "label": "other",
+      "text": "como fazer bolo de chocolate"
+    }
+  ],
+  "holdout": [
+    {
+      "label": "cpu",
+      "text": "ARM THUMB flags erradas depois de branch"
+    },
+    {
+      "label": "cpu",
+      "text": "SPURS mailbox SPU fica esperando sem sinal"
+    },
+    {
+      "label": "cpu",
+      "text": "IRQ do mapper NES não dispara"
+    },
+    {
+      "label": "cpu",
+      "text": "opcode MIPS registrador de destino inválido"
+    },
+    {
+      "label": "gpu",
+      "text": "shader RSX deixa a cena amarela"
+    },
+    {
+      "label": "gpu",
+      "text": "CLUT textura PS2 com canais trocados"
+    },
+    {
+      "label": "gpu",
+      "text": "MRT render target fica verde"
+    },
+    {
+      "label": "gpu",
+      "text": "framebuffer profundidade GPU incorreta"
+    },
+    {
+      "label": "recomp",
+      "text": "Ghidra deixou lacunas no CFG do ELF"
+    },
+    {
+      "label": "recomp",
+      "text": "HLE NID pendente impede o boot"
+    },
+    {
+      "label": "recomp",
+      "text": "recompilador não reconhece alvo indirect call"
+    },
+    {
+      "label": "recomp",
+      "text": "decompilar rotina para mapear ABI e funções"
+    },
+    {
+      "label": "performance",
+      "text": "FPS baixo em gameplay na GTX 1050"
+    },
+    {
+      "label": "performance",
+      "text": "benchmark frame time com processador antigo"
+    },
+    {
+      "label": "performance",
+      "text": "profiling de hotpaths e stutter"
+    },
+    {
+      "label": "performance",
+      "text": "medir melhoria de desempenho sem sonda"
+    },
+    {
+      "label": "repair",
+      "text": "gerar diff para corrigir bug C++"
+    },
+    {
+      "label": "repair",
+      "text": "FIXME stub com retorno fictício"
+    },
+    {
+      "label": "repair",
+      "text": "patch falhou no teste de regressão"
+    },
+    {
+      "label": "repair",
+      "text": "erro de sintaxe na compilação do código"
+    },
+    {
+      "label": "other",
+      "text": "escrever mensagem de aniversário"
+    },
+    {
+      "label": "other",
+      "text": "montar cardápio de lanches"
+    },
+    {
+      "label": "other",
+      "text": "criar história de aventura"
+    },
+    {
+      "label": "other",
+      "text": "organizar viagem de férias"
+    }
+  ]
+}

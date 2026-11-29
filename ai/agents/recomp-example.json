@@ -1,0 +1,122 @@
+{
+  "trace": {
+    "reference": {
+      "meta": {
+        "arch": "ps3",
+        "gameHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "scene": "boot",
+        "inputHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "build": "reference"
+      },
+      "rows": [
+        {
+          "frame": 0,
+          "state": {
+            "pc": 10,
+            "mailbox": 1
+          }
+        },
+        {
+          "frame": 1,
+          "state": {
+            "pc": 20,
+            "mailbox": 2
+          }
+        },
+        {
+          "frame": 2,
+          "state": {
+            "pc": 30,
+            "mailbox": 3
+          }
+        }
+      ]
+    },
+    "candidate": {
+      "meta": {
+        "arch": "ps3",
+        "gameHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "scene": "boot",
+        "inputHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "build": "candidate"
+      },
+      "rows": [
+        {
+          "frame": 0,
+          "state": {
+            "pc": 10,
+            "mailbox": 1
+          }
+        },
+        {
+          "frame": 1,
+          "state": {
+            "pc": 20,
+            "mailbox": 9
+          }
+        },
+        {
+          "frame": 2,
+          "state": {
+            "pc": 30,
+            "mailbox": 3
+          }
+        }
+      ]
+    },
+    "through": 2,
+    "fields": [
+      "pc",
+      "mailbox"
+    ]
+  },
+  "performance": {
+    "reference": {
+      "meta": {
+        "arch": "ps3",
+        "gameHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "scene": "boot",
+        "inputHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "build": "reference"
+      }
+    },
+    "candidate": {
+      "meta": {
+        "arch": "ps3",
+        "gameHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "scene": "boot",
+        "inputHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "build": "candidate"
+      }
+    },
+    "metric": "present-fps",
+    "hardware": "fixture GTX 1050",
+    "resolution": "1280x720",
+    "pairs": [
+      {
+        "id": "1",
+        "before": 10,
+        "after": 12,
+        "instrumented": false,
+        "visualMatch": true,
+        "gameplayMatch": true
+      },
+      {
+        "id": "2",
+        "before": 10,
+        "after": 12,
+        "instrumented": false,
+        "visualMatch": true,
+        "gameplayMatch": true
+      },
+      {
+        "id": "3",
+        "before": 10,
+        "after": 12,
+        "instrumented": false,
+        "visualMatch": true,
+        "gameplayMatch": true
+      }
+    ]
+  }
+}

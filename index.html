@@ -253,6 +253,22 @@ Derrote o chefe.
           <div class="dev-controls"><button id="forge01-evaluate" type="button" class="primary small">Consultar ForgeMind</button></div>
           <p id="forge01-status" class="hint" role="status">Nenhuma análise realizada.</p><div id="forge01-result" class="dev-plan"></div>
         </section></details>
+        <details class="studio-disclosure"><summary><span>ForgeMind · Memória de soluções</span><span class="disclosure-marker" aria-hidden="true">+</span></summary><section id="forge02-panel" class="dev-cycle" aria-label="Memória ForgeMind">
+          <div class="qa-workbench-title"><span class="eyebrow">FORGE-AI-02 / MEMORY</span><strong>Biblioteca de soluções aprovadas</strong></div>
+          <p class="hint">Registre técnicas revisadas, sem senhas, tokens ou dados privados. A memória é compartilhada entre jogos neste navegador e origem, não entre dispositivos. Limpar dados do navegador pode apagá-la. As evidências são declaradas por você; não são testes executados pelo módulo.</p>
+          <div class="dev-controls"><button id="forge02-current" type="button" class="outline small">Usar contexto do jogo atual</button></div>
+          <label>Projeto<input id="forge02-project" maxlength="100"></label>
+          <label>Título<input id="forge02-title" maxlength="140"></label>
+          <label>Problema<textarea id="forge02-problem" maxlength="600" rows="2"></textarea></label>
+          <label>Solução<textarea id="forge02-solution" maxlength="1500" rows="3"></textarea></label>
+          <label>Origem / revisão (ex.: repositório e commit)<input id="forge02-source" maxlength="300"></label>
+          <label>Evidência de teste e resultado observado<textarea id="forge02-evidence" maxlength="900" rows="3"></textarea></label>
+          <label class="repo-source-opt"><input id="forge02-approved" type="checkbox"> Revisei esta solução e conferi a evidência informada.</label>
+          <div class="dev-controls"><button id="forge02-save" type="button" class="primary small">Registrar solução</button><button id="forge02-backup" type="button" class="outline small">Exportar memória JSON</button></div>
+          <label>Pesquisar soluções<input id="forge02-query" maxlength="600" placeholder="Ex.: colisões, câmera, FPS"></label>
+          <div class="dev-controls"><button id="forge02-search" type="button" class="outline small">Buscar</button><button id="forge02-all" type="button" class="outline small">Ver todas</button></div>
+          <p id="forge02-status" class="hint" role="status"></p><div id="forge02-list" class="agent01-grid"></div>
+        </section></details>
         <details class="studio-disclosure agent01-disclosure"><summary><span>AI Studio · Central de agentes</span><span class="disclosure-marker" aria-hidden="true">+</span></summary><section id="agent01-panel" class="dev-cycle" aria-label="Central de agentes">
           <div class="qa-workbench-title"><span class="eyebrow">GF-AGENT-01 / AI STUDIO</span><strong>Equipe de desenvolvimento</strong></div>
           <p class="hint">Planejamento local: usa a melhoria escrita acima e o jogo atual. Modelos são preferências, não conexões reais. Nenhum código é executado ou enviado a provedores.</p>
@@ -425,6 +441,7 @@ Derrote o chefe.
   </dialog>
   <script src="./js/project-backup.js"></script>
   <script src="./js/campaign-editor.js"></script>
+  <script src="./js/forgemind-memory.js"></script>
   <script src="./js/forgemind-core.js"></script>
   <script src="./js/app.js"></script>
   <script src="./js/visual-composer.js"></script>

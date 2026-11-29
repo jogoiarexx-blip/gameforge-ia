@@ -1,0 +1,7 @@
+const test=require('node:test');const assert=require('node:assert/strict');const {open}=require('../js/forgemind-memory');
+function storage(){const map=new Map();return {getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v)};}
+const sample={project:'Prismal',title:'Colisão voxel',problem:'Colisão com parede',solution:'Consultar blocos sólidos',source:'commit abc',evidence:'Teste manual: não atravessou a parede',approved:true};
+test('approval and evidence required',()=>{const db=open(storage());assert.throws(()=>db.add({...sample,approved:false}));assert.throws(()=>db.add({...sample,evidence:''}));assert.equal(db.list().length,0);});
+test('persists, ranks accents, blocks duplicate and supports deletion',()=>{const s=storage(),a=open(s).add(sample),b=open(s);assert.equal(b.search('colisao')[0].id,a.id);assert.equal(b.search('oceano').length,0);assert.equal(b.list()[0].status,'USER_ATTESTED');assert.throws(()=>b.add(sample));assert.equal(JSON.parse(b.backup()).entries.length,1);assert.equal(b.remove(a.id),true);assert.equal(open(s).list().length,0);});
+test('corrupt memory is not overwritten',()=>{let writes=0;const db=open({getItem:()=>'{',setItem:()=>writes++});assert.throws(()=>db.add(sample));assert.equal(writes,0);});
+test('failed storage cannot report a save',()=>{const db=open({getItem:()=>null,setItem:()=>{throw Error('quota');}});assert.throws(()=>db.add(sample),/quota/);});

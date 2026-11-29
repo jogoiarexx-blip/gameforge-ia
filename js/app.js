@@ -609,6 +609,12 @@ ${$('gdd').value.slice(task.start,task.end).slice(0,1400)}${task.notes?'\n\nNota
   async function generate(){
     if(stagedImprovement){feedback('Descarte a proposta pendente antes de gerar outro jogo.',true);return;}
     if(qaState.candidate){feedback('Aceite ou descarte a correção candidata antes de gerar outro jogo.',true);return;}
+    // Sports uses its own offline export/preview contract, not the generic runtime.
+    const sportsText=($('gdd').value+'\n'+$('instruction').value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+    if(state.mode==='offline'&&globalThis.GameForgeFootballLab&&/(?:^|\n)\s*(?:genero|estilo)\s*:\s*futebol\b|\b(?:jogo de futebol|simulador de futebol|futebol raiz 2002)\b/.test(sportsText)){
+      if(/\b(?:3d|three\.js)\b/.test(sportsText)){feedback('O gerador esportivo atual é 2D. Para usar o protótipo, remova o requisito 3D ou abra o laboratório esportivo explicitamente.',true);return}
+      $('generate').disabled=true;try{let ok=await GameForgeFootballLab.generateFromGdd($('gdd').value,$('instruction').value);feedback(ok?'Protótipo de futebol gerado no laboratório esportivo. O projeto geral anterior permanece intacto.':'Falha ao gerar futebol; veja o laboratório.',!ok)}catch(e){feedback(e.message,true)}finally{$('generate').disabled=false}return
+    }
     const spec=analyze();if(!spec)return;
     if(spec.designIR?.blocked?.length){
       feedback('Não é possível criar este jogo sem violar o pedido: '+spec.designIR.blocked.map(x=>x.label).join(', ')+'. Escolha um motor compatível ou ajuste a ideia.',true);

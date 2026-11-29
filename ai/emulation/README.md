@@ -15,3 +15,15 @@ Análise heurística C/C++, Python e Assembly; grafo textual de chamadas e impor
 ## GF-EMU-04
 
 Memória explícita local (localStorage, máximo 150 tentativas) com status hipótese/resultado positivo ou negativo relatado, evidência obrigatória para resultados, busca por sintomas, cautela entre arquiteturas, backup JSON com mesclagem e conflitos rejeitados. Gerador de diff para versões LF de um arquivo existente e sugestão restrita de literal unsigned; nenhuma aplicação, compilação ou verificação automática. Benchmark pareado de FPS apresentado ou frame-time com mínimo de três pares e hardware identificado; os dados são fornecidos pelo usuário. Sem upload ou treino de pesos. Teste: `node --test tests/emulation-memory.test.js`.
+
+## GF-EMU-05
+
+Coordenador determinístico com seis agentes especializados (CPU, GPU, recomp/decomp, performance, correção, auditoria). Roteamento por sinais e evidência; dependências explícitas, recuperação de referências e memória, integração opcional de logs/código/benchmark/checkpoints, relatório Markdown exportável. Agentes são módulos locais de regras, não modelos independentes. A auditoria nunca concede permissão de aplicar/publicar. Teste: `node --test tests/emulation-agents.test.js`.
+
+## GF-EMU-06
+
+MLP supervisionada 256→16→6, 4214 parâmetros, hash de palavras/trigramas, tanh/softmax, treinamento SGD determinístico em 84 frases sintéticas e holdout de 24 frases. Não são logs reais; divisão por frase, não por repositório. Pesos exportados e avaliação em neural-evaluation.json. Rodar `node ai/emulation/train-neural.cjs` para reproduzir. A classificação é auxiliar: só adiciona agente, nunca remove os selecionados por regras e não muda a auditoria. Abstenção por vocabulário, margem e score não calibrado. Sem treino automático a partir de memória. Teste: `node --test tests/emulation-neural.test.js`.
+
+## GF-EMU-07
+
+Corpus de 68 sementes e 612 variantes; 56 paráfrases rastreáveis a arquivos de cinco projetos, holdout de 29 frases (três outros projetos e negativos sintéticos). Não são 500 logs independentes. Candidata treinada e exportada separadamente; Critério conservador não cumprido; manter modelo GF-EMU-06. Comparação de múltiplas cláusulas e exportação de feedback explícito, sem treino automático. Reproduzir com node ai/emulation/train-corpus.cjs. Teste: node --test tests/emulation-corpus.test.js.

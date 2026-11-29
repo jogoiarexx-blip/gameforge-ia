@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "seed": 6026,
+  "epochs": 180,
+  "rate": 0.12,
+  "train": {
+    "total": 84,
+    "correct": 84,
+    "accepted": 70,
+    "acceptedCorrect": 70,
+    "falseRoutes": 0,
+    "confusion": {
+      "cpu": {
+        "cpu": 14,
+        "gpu": 0,
+        "recomp": 0,
+        "performance": 0,
+        "repair": 0,
+        "other": 0
+      },
+      "gpu": {
+        "cpu": 0,
+        "gpu": 14,
+        "recomp": 0,
+        "performance": 0,
+        "repair": 0,
+        "other": 0
+      },
+      "recomp": {
+        "cpu": 0,
+        "gpu": 0,
+        "recomp": 14,
+        "performance": 0,
+        "repair": 0,
+        "other": 0
+      },
+      "performance": {
+        "cpu": 0,
+        "gpu": 0,
+        "recomp": 0,
+        "performance": 14,
+        "repair": 0,
+        "other": 0
+      },
+      "repair": {
+        "cpu": 0,
+        "gpu": 0,
+        "recomp": 0,
+        "performance": 0,
+        "repair": 14,
+        "other": 0
+      },
+      "other": {
+        "cpu": 0,
+        "gpu": 0,
+        "recomp": 0,
+        "performance": 0,
+        "repair": 0,
+        "other": 14
+      }
+    }
+  },
+  "holdout": {
+    "total": 24,
+    "correct": 23,
+    "accepted": 19,
+    "acceptedCorrect": 19,
+    "falseRoutes": 0,
+    "confusion": {
+      "cpu": {
+        "cpu": 3,
+        "gpu": 0,
+        "recomp": 0,
+        "performance": 0,
+        "repair": 0,
+        "other": 1
+      },
+      "gpu": {
+        "cpu": 0,
+        "gpu": 4,
+        "recomp": 0,
+        "performance": 0,
+        "repair": 0,
+        "other": 0
+      },
+      "recomp": {
+        "cpu": 0,
+        "gpu": 0,
+        "recomp": 4,
+        "performance": 0,
+        "repair": 0,
+        "other": 0
+      },
+      "performance": {
+        "cpu": 0,
+        "gpu": 0,
+        "recomp": 0,
+        "performance": 4,
+        "repair": 0,
+        "other": 0
+      },
+      "repair": {
+        "cpu": 0,
+        "gpu": 0,
+        "recomp": 0,
+        "performance": 0,
+        "repair": 4,
+        "other": 0
+      },
+      "other": {
+        "cpu": 0,
+        "gpu": 0,
+        "recomp": 0,
+        "performance": 0,
+        "repair": 0,
+        "other": 4
+      }
+    }
+  },
+  "parameters": 4214,
+  "limitations": "Exemplos sintéticos autorais, inspirados em documentos e técnicas já estudados. Não são logs reais nem benchmark de competência geral. Holdout separado por frases, não por projeto; vocabulário pode se sobrepor."
+}

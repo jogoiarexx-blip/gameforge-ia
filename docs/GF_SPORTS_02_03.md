@@ -1,0 +1,5 @@
+# GF-SPORTS-02 / GF-SPORTS-03
+No Studio, abra Laboratório multiplayer e futebol. O novo mini-GDD usa campos Título, Mandante, Visitante, Duração (10–300 s), Gramado (seco/chuva/pesado) e Clubes (2–16). Clique Gerar protótipo jogável, depois Baixar HTML offline. A prévia usa iframe sandbox; o HTML contém todos os módulos, sem CDN.
+GF-SPORTS-02 (js/football-core.js) é idêntico ao módulo usado no Futebol Raiz: fixtures, blankTable, sortTable, addResult, validXI, secondDefender, arrival, createMatch, resume, tick, goal.
+GF-SPORTS-03 (js/football-prototype.js) usa esses módulos e GF-SPORTS-01 para um amistoso 5×5 com CPU, teclado/toque e placar. Calendário de referência não é campeonato jogável. O motor completo 11×11, Liga Master, P2P e GLB não foram incorporados a esse protótipo. O gerador geral do Studio não foi alterado.
+Validação: calendário sem duplicatas para 4,5,20,44 clubes; classificação e XI, tática, saída, gol e fim; HTML sem dependências externas, título escapado, primeiro quadro com Canvas simulado. Suíte Node e navegador real não verificados.

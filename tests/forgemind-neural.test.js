@@ -1,0 +1,5 @@
+const test=require('node:test'),assert=require('node:assert/strict'),N=require('../ai/forgemind/neural'),M=require('../ai/forgemind/neural-weights'),data=require('../ai/forgemind/neural-dataset.json'),e=require('../ai/forgemind/neural-evaluation.json');
+test('published weights valid, reproducible evaluation',()=>{N.validate(M);assert.deepEqual(N.evaluate(M,data.test),e.test);assert.equal(M.w1.length+M.b1.length+M.w2.length+M.b2.length,4070);});
+test('probabilities finite, unknown and empty abstain',()=>{for(const q of ['', 'xyzzy qqqq zzzzz']){const p=N.classify(M,q);assert.equal(p.accepted,false);assert.ok(Math.abs(p.scores.reduce((s,x)=>s+x.score,0)-1)<1e-9);}});
+test('invalid models rejected, training deterministic on pilot data',()=>{assert.throws(()=>N.validate({...M,w1:[]}));assert.deepEqual(N.train(data.train,{epochs:1}),N.train(data.train,{epochs:1}));});
+test('pilot train and holdout texts disjoint',()=>{const seen=new Set(data.train.map(r=>r.text));assert.ok(data.test.every(r=>!seen.has(r.text)));});

@@ -1,0 +1,23 @@
+/* FM2-01 — small supervised classifier. */
+(function(root){const api=(function neuralFactory(){
+'use strict';
+const labels=['programmer','graphics','performance','physics','npc','network','gameplay','emulation','quality','other'],D=192,H=20;
+const words=s=>String(s??'').slice(0,12000).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().match(/[a-z0-9_]{2,}/g)||[];
+const stop=new Set('de da do dos das um uma o os as ao com para por que no na em e ou se meu minha quero preciso como jogo jogos'.split(' '));
+function tokens(s){return [...new Set(words(s).filter(w=>!stop.has(w)))];}
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return (h>>>0)%D;}
+function vector(s){const x=new Float64Array(D);for(const w of tokens(s)){x[hash('w:'+w)]+=2;const c='^'+w+'$';for(let i=0;i+2<c.length;i++)x[hash('c:'+c.slice(i,i+3))]+=.3;}const n=Math.hypot(...x);if(n)for(let i=0;i<D;i++)x[i]/=n;return x;}
+function validate(m){if(!m||m.version!==1||m.input!==D||m.hidden!==H||JSON.stringify(m.labels)!==JSON.stringify(labels)||!Array.isArray(m.vocab)||m.vocab.length>15000||m.vocab.some(v=>typeof v!=='string'||v.length>12000))throw Error('Modelo inválido.');for(const [k,n] of [['w1',D*H],['b1',H],['w2',H*labels.length],['b2',labels.length]])if(!Array.isArray(m[k])||m[k].length!==n||m[k].some(v=>!Number.isFinite(v)||Math.abs(v)>100))throw Error('Pesos inválidos: '+k);return m;}
+function forward(m,x){const h=new Float64Array(H),p=new Float64Array(labels.length);for(let j=0;j<H;j++){let v=m.b1[j];for(let i=0;i<D;i++)v+=m.w1[j*D+i]*x[i];h[j]=Math.tanh(v);}for(let k=0;k<p.length;k++){let v=m.b2[k];for(let j=0;j<H;j++)v+=m.w2[k*H+j]*h[j];p[k]=v;}const max=Math.max(...p);let sum=0;for(let k=0;k<p.length;k++){p[k]=Math.exp(p[k]-max);sum+=p[k];}for(let k=0;k<p.length;k++)p[k]/=sum;return {h,p};}
+function train(rows,{seed=20261129,epochs=120,rate=.10}={}){
+ if(!Array.isArray(rows)||rows.length<labels.length||rows.length>2000||!Number.isInteger(epochs)||epochs<1||epochs>300||!Number.isFinite(rate)||rate<=0||rate>1||rows.some(r=>!labels.includes(r?.label)||typeof r.text!=='string'||!tokens(r.text).length)||labels.some(l=>!rows.some(r=>r.label===l)))throw Error('Dataset de treino inválido.');
+ let state=seed>>>0;const rand=()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296);const init=n=>Array.from({length:n},()=> (rand()-.5)*.16);
+ const m={version:1,input:D,hidden:H,labels:[...labels],vocab:[...new Set(rows.flatMap(r=>tokens(r.text)))].sort(),w1:init(D*H),b1:Array(H).fill(0),w2:init(H*labels.length),b2:Array(labels.length).fill(0)};
+ const data=rows.map(r=>({x:vector(r.text),y:labels.indexOf(r.label)}));
+ for(let ep=0;ep<epochs;ep++){const order=data.map((_,i)=>i);for(let i=order.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[order[i],order[j]]=[order[j],order[i]];}for(const idx of order){const {x,y}=data[idx],{h,p}=forward(m,x),delta=Array.from(p,(v,k)=>v-(k===y?1:0)),dh=new Float64Array(H);for(let j=0;j<H;j++){let s=0;for(let k=0;k<labels.length;k++)s+=delta[k]*m.w2[k*H+j];dh[j]=s*(1-h[j]*h[j]);}for(let k=0;k<labels.length;k++){m.b2[k]-=rate*delta[k];for(let j=0;j<H;j++)m.w2[k*H+j]-=rate*delta[k]*h[j];}for(let j=0;j<H;j++){m.b1[j]-=rate*dh[j];for(let i=0;i<D;i++)if(x[i])m.w1[j*D+i]-=rate*dh[j]*x[i];}}}
+ for(const k of ['w1','b1','w2','b2'])m[k]=m[k].map(v=>Math.round(v*1e6)/1e6);return validate(m);
+}
+function classify(m,text){validate(m);const ts=tokens(text),v=new Set(m.vocab),known=ts.filter(t=>v.has(t)).length,{p}=forward(m,vector(text)),scores=labels.map((label,i)=>({label,score:p[i]})).sort((a,b)=>b.score-a.score),best=scores[0],margin=best.score-scores[1].score;return {label:best.label,score:best.score,margin,known,accepted:known>=2&&best.score>=.65&&margin>=.20&&best.label!=='other',scores,warning:'Pontuações não calibradas. Sugestão de categoria, não diagnóstico nem autorização.'};}
+function evaluate(m,rows){let correct=0,accepted=0,acceptedCorrect=0;const confusion=Object.fromEntries(labels.map(l=>[l,Object.fromEntries(labels.map(k=>[k,0]))]));for(const r of rows){if(!labels.includes(r.label))throw Error('Rótulo inválido.');const p=classify(m,r.text);confusion[r.label][p.label]++;if(p.label===r.label)correct++;if(p.accepted){accepted++;if(p.label===r.label)acceptedCorrect++;}}return {total:rows.length,correct,accepted,acceptedCorrect,falseRoutes:accepted-acceptedCorrect,confusion};}
+return {labels:[...labels],D,H,train,classify,evaluate,validate};
+})();root.GameForgeForgeNeural=api;if(typeof module!=='undefined')module.exports=api;})(typeof globalThis!=='undefined'?globalThis:this);

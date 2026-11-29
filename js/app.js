@@ -4,6 +4,7 @@
   const $=id=>document.getElementById(id);
   const state={files:{},spec:null,selected:null,mode:'offline',generation:0};
   const allowed=GameForgeProject.allowedFiles;
+  GameForgeForgeNeuralUI.mount($('fm201-panel'),()=>({instruction:$('instruction').value}));
   GameForgeForgeWorkflow.mount($('forge12-panel'),()=>({instruction:$('instruction').value.trim(),spec:state.spec,files:state.files}),stageForgeRepair);
   GameForgeForgeReuse.mount($('forge11-panel'),()=>({instruction:$('instruction').value.trim(),spec:state.spec,files:state.files}),stageForgeMechanic);
   GameForgeForgeSpecialists.mount($('forge10-panel'),()=>({instruction:$('instruction').value,spec:state.spec,files:state.files}));

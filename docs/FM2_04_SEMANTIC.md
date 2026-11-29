@@ -1,0 +1,5 @@
+# FM2-04 — Similaridade por conceitos técnicos
+
+70 protótipos (um por família de treino), 57 grupos de termos e sinônimos curados, vetores esparsos de palavras e conceitos, cosseno, busca nas 36 referências. Não é embedding neural treinado nem compreensão semântica geral. A combinação permite bônus pequeno de uma previsão neural aceita, mas o modelo FM2-03 não tem política aceita; a interface não usa suas previsões. Sem alterar seleção de especialistas, aprovação ou código. Central GF-12 exibe referências relacionadas, painel separado mostra categorias e soluções. Dataset integral não é carregado.
+
+Comparação exploratória: tokens 50/200, conceitos 170/200, auditoria 5/8. Aceitação heurística: 140/140 corretas, 0 erradas. O teste já foi analisado nas etapas anteriores, os conceitos foram escritos com conhecimento do domínio; não é teste independente nem garantia de melhoria em pedidos reais. Pontuação não calibrada e negações podem gerar falsas associações. Novos exemplos independentes serão necessários. Testes: node --test tests/forgemind-semantic.test.js.

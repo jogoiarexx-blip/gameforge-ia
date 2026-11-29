@@ -248,6 +248,7 @@ Derrote o chefe.
           <div class="stage-actions"><button id="stage-save" class="primary small" type="button" disabled>Salvar fase no jogo</button><button id="stage-reset" class="outline small" type="button" disabled>Restaurar ajustes automáticos</button></div>
           <p class="hint" id="stage-hint" role="status">Gere um jogo com o motor local para personalizar suas fases.</p>
         </section></details>
+        <details class="studio-disclosure"><summary><span>ForgeMind 2.0 · Busca por conceitos</span><span class="disclosure-marker" aria-hidden="true">+</span></summary><section id="fm204-panel" class="dev-cycle"><strong>FM2-04 / Busca híbrida</strong><p class="hint">Pesquisa por termos, sinônimos técnicos e similaridade de vetores esparsos. Resultados consultivos, não embeddings de LLM ou correções automáticas.</p><label>Problema<textarea id="fm204-query" maxlength="4000" rows="3"></textarea></label><button id="fm204-run" type="button" class="primary small">Buscar soluções relacionadas</button><p id="fm204-status" role="status"></p><div id="fm204-result" class="dev-plan"></div></section></details>
         <details class="studio-disclosure"><summary><span>ForgeMind 2.0 · Classificador neural experimental</span><span class="disclosure-marker" aria-hidden="true">+</span></summary><section id="fm201-panel" class="dev-cycle"><strong>FM2-03 / Rede neural experimental</strong><p class="hint">Compare o piloto e o modelo retreinado com 700 exemplos sintéticos. Apenas sugere uma categoria; não altera o roteamento, o código nem a aprovação. Pontuações não calibradas.</p><label>Problema<textarea id="fm201-query" maxlength="4000" rows="3"></textarea></label><label>Modelo<select id="fm201-model"><option value="v2">FM2-03 retreinado</option><option value="pilot">FM2-01 piloto</option></select></label><button id="fm201-run" type="button" class="primary small">Classificar problema</button><p id="fm201-status" role="status"></p><pre id="fm201-result" style="white-space:pre-wrap"></pre></section></details>
         <details class="studio-disclosure"><summary><span>ForgeMind · Central de desenvolvimento</span><span class="disclosure-marker" aria-hidden="true">+</span></summary><section id="forge12-panel" class="dev-cycle" aria-label="Central ForgeMind">
           <div class="qa-workbench-title"><span class="eyebrow">FORGE-AI-12 / WORKFLOW</span><strong>Analisar, planejar e preparar correções</strong></div>
@@ -562,6 +563,8 @@ Clubes: 4</textarea><button class="outline small" id="gf-football-generate">Gera
   <script src="./ai/forgemind/neural-weights.js"></script>
   <script src="./ai/forgemind/neural-v2-weights.js"></script>
   <script src="./ai/forgemind/neural-ui.js"></script>
+  <script src="./ai/forgemind/semantic.js"></script>
+  <script src="./ai/forgemind/semantic-ui.js"></script>
   <script src="./js/app.js"></script>
   <script src="./js/visual-composer.js"></script>
   <script src="./js/engineering-workbench.js"></script>

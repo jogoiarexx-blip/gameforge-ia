@@ -61,7 +61,7 @@ function setup(doc,win){
    if(!await win.GameForgeStudioAI.load())throw Error('Módulos do bot indisponíveis.');
    let model=null;try{const r=await win.fetch('./ai/neural/model.json');if(r.ok)model=await r.json();}catch{}
    const agentReport=win.GameForgeGameWorkflow.prepare({kind:'improve',instruction:goal,context:{active:true,files:snapshot.files,omitted:snapshot.omitted}},{cycle:win.GameForgeAgentCycle.cycle,run:win.GameForgeAgents.run,agentAdapters:{network:win.GameForgeNeural,model,graph:win.GameForgeStudioIntelligence.dependencyGraph,knowledge:win.GameForgeRepoKnowledge,codeLab:win.GameForgeCodeLab,emulation:win.GameForgeEmulationLab}});
-   report={...inspect(snapshot),goal,agents:agentReport.report,neuralAvailable:!!model,projectMutated:false,gameplayVerified:false};
+   report={...inspect(snapshot),goal,lessons:win.GameForgeEngineeringMemory.safeSearch(win.localStorage,goal,snapshot.repository),agents:agentReport.report,neuralAvailable:!!model,projectMutated:false,gameplayVerified:false};
    $('report').textContent=JSON.stringify(report,null,2);$('save').disabled=false;
    $('status').textContent=report.files.length+' arquivos lidos; '+report.omitted+' omitidos; '+report.evidence.length+' sinais de sistemas. '+(report.truncated?'Árvore incompleta. ':'')+'Análise '+(report.agents.status==='partial'?'parcial':'concluída')+'. Nenhuma edição aplicada.';
   }catch(e){$('status').textContent=e.message;}finally{run.disabled=false;}

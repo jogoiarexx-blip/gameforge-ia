@@ -19,7 +19,7 @@ const recipes=[
  ['npc','NPCs e inimigos',/\bnpc\b|inimig|boss|patrulh|pathfinding|pedestr/,'Separar estados de IA, limitar atualizações por distância, conferir navegação e transições de combate.','Testar patrulha, perseguição, obstáculos, morte e reset.'],
  ['camera','Câmera e movimento',/camera|moviment|wasd|personagem.*(?:gira|anda|vira)/,'Separar direção da câmera e do personagem, normalizar movimento diagonal e usar delta limitado.','Testar câmera girada, diagonais, mudança de FPS e colisões.']
 ].map(([id,title,pattern,solution,verify])=>({id,title,pattern,solution,verify}));
-const fixes={'Math.Pi':'PI','Math.pi':'PI','Number.isNan':'isNaN','Array.isarray':'isArray','JSON.Stringify':'stringify','JSON.Parse':'parse'};
+const fixes={"Math.Pi":"PI","Math.pi":"PI","Number.isNan":"isNaN","Array.isarray":"isArray","JSON.Stringify":"stringify","JSON.Parse":"parse","Math.SQRT":"sqrt","Math.Pow":"pow","Math.Abs":"abs","Math.Floor":"floor","Math.Ceil":"ceil","Math.Round":"round","Math.Random":"random","Object.Keys":"keys","Object.Values":"values","Object.Entries":"entries","Number.isFiniteNumber":"isFinite","Array.From":"from"};
 function bounded(files){
  const out=Object.create(null);let size=0,count=0,skipped=0;
  for(const [p,s] of Object.entries(files||{})){

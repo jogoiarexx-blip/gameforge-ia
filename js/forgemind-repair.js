@@ -1,7 +1,7 @@
 /* FORGE-AI-05 — selected, reviewable repairs for known JS API spellings. */
 (function(root){
 'use strict';
-const fixes=Object.freeze({'Math.Pi':'Math.PI','Math.pi':'Math.PI','Number.isNan':'Number.isNaN','Array.isarray':'Array.isArray','JSON.Stringify':'JSON.stringify','JSON.Parse':'JSON.parse'});
+const fixes=Object.freeze({"Math.Pi":"Math.PI","Math.pi":"Math.PI","Number.isNan":"Number.isNaN","Array.isarray":"Array.isArray","JSON.Stringify":"JSON.stringify","JSON.Parse":"JSON.parse","Math.SQRT":"Math.sqrt","Math.Pow":"Math.pow","Math.Abs":"Math.abs","Math.Floor":"Math.floor","Math.Ceil":"Math.ceil","Math.Round":"Math.round","Math.Random":"Math.random","Object.Keys":"Object.keys","Object.Values":"Object.values","Object.Entries":"Object.entries","Number.isFiniteNumber":"Number.isFinite","Array.From":"Array.from"});
 function deps(){
  return {diagnostics:root.GameForgeForgeStatic||(typeof require==='function'?require('./forgemind-static'):null),router:root.GameForgeStudioOrchestrator||(typeof require==='function'?require('./studio-orchestrator'):null)};
 }

@@ -1,0 +1,19 @@
+{
+  "command": "corrigir sintaxe JSON",
+  "files": {
+    "settings.json": "{\"lives\":3,}"
+  },
+  "allowedPaths": [
+    "settings.json"
+  ],
+  "checks": [
+    {
+      "path": "settings.json",
+      "type": "json-equals",
+      "key": [
+        "lives"
+      ],
+      "expected": 3
+    }
+  ]
+}

@@ -743,11 +743,28 @@ def run():
                 chain_page.keyboard.press('e')
                 chain_page.wait_for_function("window.__gameforgeTelemetry().simulation.story.npcTalks[1] === 1", timeout=3500)
                 chain_page.wait_for_function("window.__gameforgeTelemetry().story.event === 'finish'", timeout=3500)
+                # Freeze the live mission timer so pagehide cannot save a later state.
+                chain_page.locator('#pause').click()
+                chain_page.wait_for_function("window.__gameforgeTelemetry().paused === true", timeout=3500)
                 chain_page.locator('#simulation-save').click()
-                saved = chain_page.evaluate("window.__gameforgeTelemetry().simulation.story")
+                saved = chain_page.evaluate("""() => {
+                    const telemetry = window.__gameforgeTelemetry();
+                    const stored = JSON.parse(localStorage.getItem(telemetry.persistence.key));
+                    if (!stored || JSON.stringify(stored.state.story) !== JSON.stringify(telemetry.simulation.story))
+                        throw Error('Saved story differs from paused live story');
+                    return stored.state.story;
+                }""")
                 chain_page.reload(wait_until='load')
+                # Capture synchronously after the real continue handler, before requestAnimationFrame advances time.
+                chain_page.locator('#simulation-continue').evaluate("""button => {
+                    button.addEventListener('click', () => {
+                        const telemetry = window.__gameforgeTelemetry();
+                        window.__gfChainRestored = {state: telemetry.state, story: telemetry.simulation.story};
+                    }, {once: true});
+                }""")
                 chain_page.locator('#simulation-continue').click()
-                chain_page.wait_for_function("(s)=>JSON.stringify(window.__gameforgeTelemetry().simulation.story)===JSON.stringify(s)", arg=saved, timeout=3500)
+                restored = chain_page.evaluate("window.__gfChainRestored")
+                assert restored['state'] == 'play' and restored['story'] == saved, (saved, restored)
                 chain_page.keyboard.down('ArrowLeft')
                 chain_page.wait_for_function("window.__gameforgeTelemetry().player.x < 240", timeout=7000)
                 chain_page.keyboard.up('ArrowLeft')

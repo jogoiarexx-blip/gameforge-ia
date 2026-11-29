@@ -1,0 +1,32 @@
+{
+  "spec": {
+    "tests": [
+      {
+        "id": "lives",
+        "type": "json",
+        "path": "settings.json",
+        "key": [
+          "lives"
+        ],
+        "expected": 3
+      },
+      {
+        "id": "guard",
+        "type": "text",
+        "path": "main.js",
+        "needle": "function boot",
+        "present": true
+      }
+    ]
+  },
+  "files": {
+    "settings.json": "{\"lives\":3,}",
+    "main.js": "function boot(){}"
+  },
+  "candidates": [
+    {
+      "path": "settings.json",
+      "after": "{\"lives\":3}"
+    }
+  ]
+}

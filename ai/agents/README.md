@@ -32,3 +32,9 @@ Instale Ollama, baixe um modelo permitido (ex.: `ollama pull qwen2.5-coder:1.5b`
 ### Modo híbrido
 
 `node ai/agents/hybrid-cli.cjs ai/agents/hybrid-example.json` usa somente os agentes próprios. Adicione `qwen2.5-coder:1.5b --allow-local-model` para autorizar fallback Ollama quando nenhuma proposta determinística existir e não houver erro do agente. O manifesto define `contextPaths` (somente estes textos são enviados ao modelo) e `allowedPaths` (caminhos editáveis). Não ativa modelo quando o agente determinístico já encontrou proposta ou está em falha. Quatro cenários de despacho exercitados com adaptadores simulados; CI e inferência real pendentes. Não executa nem aplica código.
+
+## GF-AGENT-05 — evidências e memória local
+
+`node ai/agents/verify-cli.cjs ai/agents/verify-example.json` executa verificações JSON e textuais declaradas em uma cópia, antes/depois. `--record-verified memory.json` grava explicitamente apenas evidências com melhora e todos os checks aprovados, deduplica por SHA-256 de fonte/candidatos/testes, retém 200 registros. Não grava código nem logs, não executa JS/C++ do projeto. Hashes identificam dados, não são assinaturas nem comprovam autoria. Memória é local, não altera pesos e não constitui sandbox geral. Teste controlado positivo e negativo executado. CI Node testa também persistência em pasta temporária.
+
+Correção de teste Chromium: congelar cronômetro com pausa antes de salvar a missão de aquário, comparar estado gravado com estado em memória e capturar a restauração no mesmo evento de continuar. Igualdade exata preservada; confirmação Chromium pendente.

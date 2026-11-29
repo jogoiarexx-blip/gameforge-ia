@@ -64,7 +64,7 @@ function prepare(input={},profile,baseline){
  const patched=source.slice(0,match.index)+replacement+source.slice(match.index+match[0].length);
  return {candidate:router.stage({currentFiles:input.files,proposedFiles:{...input.files,'game.js':patched},route}),spec:next,title:'Perfil gráfico '+(profile==='light'?'leve':'equilibrado'),phase:null,checks:['Comparar FPS na mesma fase e condições','Conferir sombras, nitidez, HUD e jogabilidade','Desfazer se não compensar'],execution:'NOT_RUN'};
 }
-function mount(panel,context,run,onStage){
+function mount(panel,context,run,onStage,onRecord){
  if(!panel)return;const $=id=>panel.querySelector('#'+id),status=t=>{$('forge09-status').textContent=t;};
  let latest=null,baseline=null,busy=false;
  function render(){
@@ -79,6 +79,7 @@ function mount(panel,context,run,onStage){
  $('forge09-target').addEventListener('change',render);
  $('forge09-baseline').addEventListener('click',()=>{if(latest&&!busy){baseline=latest;status('Referência guardada nesta sessão.');render();}});
  $('forge09-compare').addEventListener('click',()=>{try{$('forge09-report').textContent=JSON.stringify(compare(baseline,latest),null,2)+'\n\nMedição atual:\n'+JSON.stringify(latest.metrics,null,2);}catch(e){status(e.message);}});
+ $('forge09-record')?.addEventListener('click',()=>{try{if(busy||!baseline||!latest)throw Error('Guarde referência e faça nova medição.');compare(baseline,latest);if(!onRecord)throw Error('Registro indisponível.');onRecord(baseline,latest);status('Comparação observacional vinculada ao histórico de QA.');}catch(e){status(e.message);}});
  $('forge09-stage').addEventListener('click',()=>{
   try{if(!latest)throw Error('Meça primeiro.');const i=context();
    if(latest.projectId!==i.projectId||latest.generation!==i.generation||latest.source!==i.files['game.js'])throw Error('Projeto mudou: meça novamente.');

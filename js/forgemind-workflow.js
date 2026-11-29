@@ -9,6 +9,9 @@ function analyze(input={},log='',deps={}){
  const specialist=deps.specialist||dep('GameForgeForgeSpecialists','./forgemind-specialists');
  const repair=deps.repair||dep('GameForgeForgeRepair','./forgemind-repair');
  const plan=specialist.coordinate({...normalized,log});
+ let lessons=[];
+ try{const evidence=deps.evidence||(root.localStorage&&root.GameForgeForgeEvidence?.open(root.localStorage));if(evidence&&input.projectId)lessons=evidence.lessons(instruction,input.projectId,4);}catch{}
+
  const semantic=root.GameForgeForgeSemantic||(typeof require==='function'?require('../ai/forgemind/semantic'):null);
  const related=semantic?semantic.retrieve(instruction+' '+log,4):[];
  const codeAnalysis=root.GameForgeForgeCodeAnalysis||(typeof require==='function'?require('../ai/forgemind/code-analysis'):null);
@@ -17,7 +20,7 @@ function analyze(input={},log='',deps={}){
  if(plan.restrictions.length||plan.protectedFiles.includes('game.js'))blocked='Há restrições: revise manualmente antes de preparar alterações.';
  else if(!plan.selected.some(s=>s.id==='programmer'))blocked='Pedido não selecionou programação; consulte o especialista correspondente.';
  else try{review=repair.scan(normalized);}catch(e){blocked=e.message;}
- return {plan,review,blocked,instruction,related,structural,execution:'NOT_RUN',approvalRequired:true};
+ return {plan,review,blocked,instruction,related,structural,lessons,execution:'NOT_RUN',approvalRequired:true};
 }
 function prepare(input,analysis,selected,confirmed,deps={}){
  if(!analysis?.review||analysis.blocked||confirmed!==true)throw Error('Confirme o contexto e selecione correções de uma análise válida.');
@@ -25,7 +28,7 @@ function prepare(input,analysis,selected,confirmed,deps={}){
  if(String(input.instruction||'').trim()!==analysis.instruction||input.files?.['game.js']!==analysis.review.source)throw Error('Projeto ou pedido mudou. Analise novamente.');
  return repair.prepare(input,{source:analysis.review.source,instruction:analysis.instruction,selected});
 }
-function report(a){return {checkpoint:'FORGE-AI-12',mode:'STATIC_REVIEW',plan:a.plan,related:a.related,structural:a.structural,blocked:a.blocked,candidates:a.review?.options||[],execution:'NOT_RUN',approvalRequired:true};}
+function report(a){return {checkpoint:'FORGE-AI-12',mode:'STATIC_REVIEW',plan:a.plan,related:a.related,structural:a.structural,lessons:a.lessons,blocked:a.blocked,candidates:a.review?.options||[],execution:'NOT_RUN',approvalRequired:true};}
 function mount(panel,getInput,onStage){
  if(!panel)return;
  const $=id=>panel.querySelector('#'+id),status=t=>{$('forge12-status').textContent=t;};
@@ -39,6 +42,7 @@ function mount(panel,getInput,onStage){
    for(const s of last.plan.selected){add(el,'strong',s.name);for(const step of s.steps)add(el,'p',step);for(const t of s.techniques)add(el,'p',t.title+' — '+t.solution);}
    for(const t of last.related){add(el,'strong','Referência relacionada: '+t.title);add(el,'p',t.solution+' | Teste: '+t.verify);}
    if(last.structural){add(el,'strong','Análise estrutural (somente leitura)');for(const f of last.structural.findings.slice(0,8))add(el,'p',f.file+(f.line?':'+f.line:'')+' — '+f.message);}
+   for(const r of last.lessons){add(el,'strong','Experiência local: '+r.operation);add(el,'p',r.status+' · '+r.outcome+' · '+r.humanReview+(r.reviewNote?' · '+r.reviewNote:''));if(r.performance)add(el,'p','FPS observado: '+r.performance.before.fpsMedian+' → '+r.performance.after.fpsMedian+' (não controlado)');add(el,'p',r.warning);}
    for(const r of last.plan.unresolved)add(el,'p',r);
    for(const r of last.plan.restrictions)add(el,'p','Restrição: '+r);
    for(const w of last.plan.warnings)add(el,'p',w);

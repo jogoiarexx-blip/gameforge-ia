@@ -1,0 +1,7 @@
+# FM2-07 — Aprendizado baseado em evidências de evolução
+
+Estende o histórico local GF-07 sem migrar ou apagar entradas existentes. Cada melhoria opt-in registra identidade local do projeto, operação, configuração de fases e qualidade antes/depois, verificações específicas, resumo QA, revisões e disposição APPLIED/ROLLED_BACK/UNCONFIRMED. Revisão humana exige descrição do teste; aprovação declarada bloqueada em regressão, rollback ou QA inconclusivo. A central recupera experiências relacionadas do mesmo projeto, explicitamente consultivas. Não treina pesos neurais, não reexecuta patches, não comprova comportamento.
+
+Medições: guarde referência GF-09 antes da melhoria; aplique e conclua QA; meça novamente na mesma fase e viewport; clique Registrar comparação no histórico. O app exige snapshots exatos da última melhoria aplicada e identidade/revisões correspondentes; a persistência armazena somente contadores, nunca fonte completa. Não é benchmark controlado, posição, carga e hardware podem variar. Registros de QA anteriores continuam acessíveis; revisões compactas não são hashes criptográficos; assets binários não são comparados byte a byte. Dados ficam no navegador e podem ser exportados/removidos. Não inclua segredos nas descrições.
+
+Quatro testes unitários novos; teste de interface e gameplay ainda necessário. Integração sobre FM2-06, main preservada.

@@ -38,7 +38,7 @@
       if(!/\.(?:js|mjs|cjs|ts|json|html|css|cpp|cc|cxx|c|h|hpp|py|s|asm)$/i.test(path)||typeof value!=='string'||value.length>100000||Object.keys(files).length>=30||size+value.length>200000){omitted++;continue;}
       files[path]=value;size+=value.length;
     }
-    document.dispatchEvent(new CustomEvent('gameforge:ai-project-context',{detail:{name:projectName(),instruction:$('instruction').value.slice(0,4000),files,omitted}}));
+    document.dispatchEvent(new CustomEvent('gameforge:ai-project-context',{detail:{name:projectName(),projectId:assetProjectId,gdd:$('gdd').value,instruction:$('instruction').value.slice(0,4000),files,omitted}}));
   });
 
   let pinnedReferences=[];
@@ -764,6 +764,27 @@ ${$('gdd').value.slice(task.start,task.end).slice(0,1400)}${task.notes?'\n\nNota
     if(!instruction){feedback('Escreva o que deseja mudar na caixa de instrução.',true);return null;}
     const p=GameForgeDevelopment.plan(instruction,state.spec,state.files);lastPlan=p;displayPlan(p);return p;
   }
+  // GF-AI-12: Ollama proposals use the same staged review and QA as native changes.
+  document.addEventListener('gameforge:ai-stage-proposal',event=>{
+    const detail=event.detail;if(!detail||typeof detail!=='object')return;
+    try{
+      if(projectOperations||stagedImprovement||qaState.candidate||unrestoredProject)throw Error('Conclua a operação atual ou descarte a proposta pendente.');
+      if(state.selected&&$('file-editor').value!==state.files[state.selected])throw Error('Salve ou descarte a edição manual antes de continuar.');
+      const r=detail.report;
+      const result=GameForgeProposalBridge.stage(r,{files:state.files,projectId:assetProjectId,gdd:$('gdd').value,spec:state.spec},GameForgeLocalLLM,GameForgeStudioOrchestrator);
+      const instruction=r.goal.trim();
+      const planned=GameForgeDevelopment.plan(instruction,state.spec,state.files);
+      $('instruction').value=instruction;displayPlan(planned);
+      stagedImprovement={candidate:result.candidate,output:{files:result.files,applied:[],pending:r.proposedTests},planned,instruction,activeTaskId:null,localGuard:result.guard};
+      $('dev-candidate-summary').textContent='Proposta Ollama (não testada): '+result.candidate.filesTouched.join(', ')+'. Código ainda NÃO aplicado; revise antes de Aprovar e testar.';
+      $('dev-candidate-diff').textContent=GameForgeStudioOrchestrator.preview(result.candidate,state.files);
+      $('dev-candidate').hidden=false;$('improve').disabled=true;
+      for(let p=$('dev-candidate').parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;
+      $('dev-candidate').scrollIntoView({block:'nearest'});
+      feedback('Proposta local pronta para revisão. Nenhum arquivo alterado.');
+      detail.result={ok:true};
+    }catch(e){detail.result={ok:false,error:e.message};feedback('Proposta recusada: '+e.message,true);}
+  });
   async function improveGame(){
     if(stagedImprovement){feedback('Revise ou descarte a proposta anterior primeiro.',true);return;}
     if(qaState.candidate){feedback('Aceite ou descarte a correção candidata primeiro.',true);return;}
@@ -816,6 +837,10 @@ ${$('gdd').value.slice(task.start,task.end).slice(0,1400)}${task.notes?'\n\nNota
     if(qaState.candidate){feedback('Resolva primeiro a correção candidata do QA.',true);return;}
     $('dev-candidate-accept').disabled=true;
     try{
+      if(pending.localGuard){
+        GameForgeProposalBridge.assertCurrent(pending.localGuard,{files:state.files,projectId:assetProjectId,gdd:$('gdd').value});
+        if(state.selected&&$('file-editor').value!==state.files[state.selected])throw Error('Há uma edição manual não salva.');
+      }
       const files=GameForgeStudioOrchestrator.apply(state.files,pending.candidate,{approved:true});
       const before=qaState.last;
       pushHistory(pending.instruction);

@@ -52,6 +52,8 @@ function diagnose(input={},deps={}){
   for(const t of terms)score+=n===t?8:parts.includes(t)?3:0;
   if(locations.some(l=>l.file===d.file&&d.line<=l.line&&l.line-d.line<=30))score+=4;
   return {...d,score};}).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.file.localeCompare(b.file)||a.line-b.line).slice(0,20);
+ const library=root.GameForgeForgeKnowledge||(typeof require==='function'?require('./forgemind-knowledge'):null);
+ const techniques=library?library.search(query+' '+log,{limit:5}):[];
  const suggestions=[];
  for(const [file,src] of Object.entries(files)){
   if(blocked.has(file)||!/\.(?:js|mjs|cjs|ts)$/i.test(file))continue;
@@ -64,7 +66,7 @@ function diagnose(input={},deps={}){
    suggestions.push({file,line:t[i+2].line,offset:at,before,after:fix,expression:key,proposedExpression:t[i].value+'.'+fix,evidence:'LEXICAL_CANDIDATE',note:'Confirme que o objeto global não foi redefinido. Revisar e testar; não aplicado.'});
   }
  }
- return {version:1,checkpoint:'FORGE-AI-04',mode:'STATIC_ADVISORY',filesScanned:Object.keys(files).length,skipped,locations,symbols,dependencies:graph.edges.slice(0,30),unresolved:graph.unresolved.slice(0,20),protectedFiles:[...blocked],recipes:recipes.filter(r=>r.pattern.test(text)).map(({pattern,...r})=>r),suggestions,warnings:map.warnings,execution:'NOT_RUN',approvalRequired:true};
+ return {version:1,checkpoint:'FORGE-AI-04',mode:'STATIC_ADVISORY',filesScanned:Object.keys(files).length,skipped,locations,symbols,dependencies:graph.edges.slice(0,30),unresolved:graph.unresolved.slice(0,20),protectedFiles:[...blocked],recipes:recipes.filter(r=>r.pattern.test(text)).map(({pattern,...r})=>r),suggestions,techniques,warnings:map.warnings,execution:'NOT_RUN',approvalRequired:true};
 }
 function mount(panel,getInput){
  if(!panel)return;const $=id=>panel.querySelector('#'+id);
@@ -83,6 +85,9 @@ function mount(panel,getInput){
    add('strong','Procedimentos de diagnóstico');
    if(!report.recipes.length)add('p','Nenhum procedimento específico encontrado. Informe o erro ou comportamento observado.');
    for(const r of report.recipes){add('p',r.title+' — '+r.solution);add('p','Teste: '+r.verify);}
+   add('strong','Técnicas relacionadas da biblioteca');
+   for(const t of report.techniques){add('p',t.title+' — '+t.solution);add('p','Exemplo: '+t.example);add('p','Teste: '+t.verify+' | Limite: '+t.limits);}
+   if(!report.techniques.length)add('p','Nenhuma técnica correspondente.');
    add('strong','Possíveis correções textuais (não aplicadas)');
    if(!report.suggestions.length)add('p','Nenhum erro de escrita conhecido encontrado; isso não garante que o código esteja correto.');
    for(const s of report.suggestions)add('p',s.file+':'+s.line+' · '+s.expression+' → '+s.proposedExpression+' · '+s.note);

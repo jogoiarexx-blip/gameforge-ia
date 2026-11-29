@@ -4,6 +4,7 @@
   const $=id=>document.getElementById(id);
   const state={files:{},spec:null,selected:null,mode:'offline',generation:0};
   const allowed=GameForgeProject.allowedFiles;
+  GameForgeForgeKnowledge.mount($('forge06-panel'));
   GameForgeForgeRepair.mount($('forge05-panel'),()=>({instruction:$('instruction').value.trim(),spec:state.spec,files:state.files}),stageForgeRepair);
   GameForgeForgeStatic.mount($('forge04-panel'),()=>({instruction:$('instruction').value,files:state.files}));
   GameForgeForgeLocal.mount($('forge03-panel'),()=>({instruction:$('instruction').value,gdd:$('gdd').value}));

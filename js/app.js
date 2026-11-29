@@ -4,6 +4,20 @@
   const $=id=>document.getElementById(id);
   const state={files:{},spec:null,selected:null,mode:'offline',generation:0};
   const allowed=GameForgeProject.allowedFiles;
+  GameForgeForgeWorkflow.mount($('forge12-panel'),()=>({instruction:$('instruction').value.trim(),spec:state.spec,files:state.files}),stageForgeRepair);
+  GameForgeForgeReuse.mount($('forge11-panel'),()=>({instruction:$('instruction').value.trim(),spec:state.spec,files:state.files}),stageForgeMechanic);
+  GameForgeForgeSpecialists.mount($('forge10-panel'),()=>({instruction:$('instruction').value,spec:state.spec,files:state.files}));
+  GameForgeForgePerformance.mount($('forge09-panel'),()=>({instruction:$('instruction').value.trim(),spec:state.spec,files:state.files,projectId:assetProjectId,generation:state.generation}),measureForgePerformance,stageForgeMechanic);
+  GameForgeForgeMechanics.mount($('forge08-panel'),()=>({instruction:$('instruction').value.trim(),spec:state.spec,files:state.files}),stageForgeMechanic);
+  GameForgeForgeEvidence.mount($('forge07-panel'));
+  const forgeQaEvidence=new WeakMap();let forgePreviewSnapshot=null;
+  GameForgeForgeKnowledge.mount($('forge06-panel'));
+  GameForgeForgeRepair.mount($('forge05-panel'),()=>({instruction:$('instruction').value.trim(),spec:state.spec,files:state.files}),stageForgeRepair);
+  GameForgeForgeStatic.mount($('forge04-panel'),()=>({instruction:$('instruction').value,files:state.files}));
+  GameForgeForgeLocal.mount($('forge03-panel'),()=>({instruction:$('instruction').value,gdd:$('gdd').value}));
+  GameForgeForgeMemory.mount($('forge02-panel'),()=>({instruction:$('instruction').value,spec:state.spec,files:state.files}));
+  GameForgeForgeMind.mount($('forge01-panel'),()=>({instruction:$('instruction').value,spec:state.spec,files:state.files}));
+  GameForgeAgentStudio.mount($('agent01-panel'),()=>({instruction:$('instruction').value,gdd:$('gdd').value,spec:state.spec,files:state.files}));
   let pendingProject=null,saveTimer=null,projectOperations=0,unrestoredProject=false;
   let assetProjectId=GameForgeAssetLibrary.newId(),previewAssetSequence=0;
   const devHistory=[];let lastPlan=null;
@@ -439,7 +453,11 @@ ${$('gdd').value.slice(task.start,task.end).slice(0,1400)}${task.notes?'\n\nNota
   function currentAssetManifest(){
     return GameForgeAssetLibrary.parse(state.files['ASSET_LIBRARY.json']);
   }
+  function forgeRuntimeSnapshot(){
+    return GameForgeForgeEvidence.snapshot({projectId:assetProjectId,generation:state.generation,title:state.spec?.title,genre:state.spec?.genre,files:state.files});
+  }
   function runPreview(){
+    forgePreviewSnapshot=null;
     if(!state.files['game.js']||!state.files['style.css'])return Promise.resolve();
     const stamp=++previewAssetSequence,project=assetProjectId,manifest=currentAssetManifest();
     const render=files=>{
@@ -447,6 +465,7 @@ ${$('gdd').value.slice(task.start,task.end).slice(0,1400)}${task.notes?'\n\nNota
       const spec=state.spec||GameForgeParser.parseGdd($('gdd').value);
       const doc=GameForgeGenerator.shell(spec.title,files['style.css'],files['game.js'],true,files);
       $('preview').srcdoc=doc;
+      forgePreviewSnapshot=forgeRuntimeSnapshot();
       $('qa-run').disabled=false;
       $('live-indicator').classList.add('active');status('Prévia carregada');
     };
@@ -797,6 +816,36 @@ ${$('gdd').value.slice(task.start,task.end).slice(0,1400)}${task.notes?'\n\nNota
     }catch(e){feedback('Falha na melhoria: '+(e.name==='AbortError'?'API excedeu tempo limite':e.message),true);log('[Evolução] '+e.message);}
     finally{$('improve').disabled=!!stagedImprovement||!state.files['game.js'];status(state.files['game.js']?'Prévia disponível':'Pronto para criar');}
   }
+  async function measureForgePerformance(onUpdate){
+    if(stagedImprovement||qaState.candidate||projectOperations||gf15Running||gf16Running||gf17Running)throw Error('Conclua as operações e propostas pendentes.');
+    if(!GameForgeForgeEvidence.same(forgeRuntimeSnapshot(),forgePreviewSnapshot))throw Error('Atualize a prévia antes de medir.');
+    return projectOperation(async()=>{
+      const snapshot=forgeRuntimeSnapshot(),stamp=previewAssetSequence,frame=$('preview'),viewport=()=>frame.clientWidth+'x'+frame.clientHeight,initial=viewport();
+      const valid=()=>stamp===previewAssetSequence&&initial===viewport()&&GameForgeForgeEvidence.same(snapshot,forgeRuntimeSnapshot());
+      const metrics=await GameForgeForgePerformance.measure(frame,{transport:GameForgeVisualQA.transport,valid,onUpdate});
+      return {metrics,projectId:assetProjectId,generation:state.generation,source:state.files['game.js'],viewport:initial,revision:GameForgeForgeEvidence.revision(snapshot)};
+    });
+  }
+  function stageForgeMechanic(result,input,baseline){
+    if(stagedImprovement||qaState.candidate||projectOperations||gf15Running||gf16Running||gf17Running)throw Error('Conclua as operações e propostas pendentes.');
+    if(state.files['game.js']!==baseline||$('instruction').value.trim()!==input.instruction)throw Error('Projeto ou instrução mudou.');
+    stagedImprovement={candidate:result.candidate,output:{spec:result.spec},planned:null,instruction:input.instruction,activeTaskId:null,forgeRepair:true,baseline};
+    $('dev-candidate-summary').textContent='ForgeMind: '+result.title+(result.phase===null?' · global':' · fase '+(result.phase+1))+'. Nada aplicado. Faça backup do save. Testes específicos: '+result.checks.join('; ');
+    $('dev-candidate-diff').textContent=GameForgeStudioOrchestrator.preview(result.candidate,state.files);
+    $('dev-candidate').hidden=false;
+    const section=$('dev-candidate').closest('details');if(section)section.open=true;
+    $('improve').disabled=true;$('dev-candidate').scrollIntoView({block:'nearest'});
+  }
+  function stageForgeRepair(result,input,baseline){
+    if(stagedImprovement||qaState.candidate||projectOperations||gf15Running||gf16Running||gf17Running)throw Error('Conclua as operações e propostas pendentes.');
+    if(state.files['game.js']!==baseline||$('instruction').value.trim()!==input.instruction)throw Error('Projeto ou instrução mudou.');
+    stagedImprovement={candidate:result.candidate,output:{},planned:null,instruction:input.instruction,activeTaskId:null,forgeRepair:true,baseline};
+    $('dev-candidate-summary').textContent='ForgeMind: '+result.selected.length+' correção(ões) lexical(is). Código ainda NÃO aplicado; revise o contexto e os trechos.';
+    $('dev-candidate-diff').textContent=result.selected.map(r=>'game.js:'+r.line+'\n- '+r.expression+'\n+ '+r.proposedExpression).join('\n\n')+'\n\n'+GameForgeStudioOrchestrator.preview(result.candidate,state.files);
+    $('dev-candidate').hidden=false;
+    const section=$('dev-candidate').closest('details');if(section)section.open=true;
+    $('improve').disabled=true;$('dev-candidate').scrollIntoView({block:'nearest'});
+  }
   async function acceptStagedImprovement(){
     const pending=stagedImprovement;
     if(!pending){feedback('Nenhuma proposta aguardando aprovação.',true);return;}
@@ -804,10 +853,15 @@ ${$('gdd').value.slice(task.start,task.end).slice(0,1400)}${task.notes?'\n\nNota
       feedback('A instrução mudou. Descarte a proposta e gere outra para evitar conflito.',true);return;
     }
     if(qaState.candidate){feedback('Resolva primeiro a correção candidata do QA.',true);return;}
+    if(pending.forgeRepair&&(state.files['game.js']!==pending.baseline||projectOperations>1||gf15Running||gf16Running||gf17Running)){feedback('O código mudou ou há uma operação em andamento. Descarte a proposta e tente novamente.',true);return;}
     $('dev-candidate-accept').disabled=true;
     try{
       const files=GameForgeStudioOrchestrator.apply(state.files,pending.candidate,{approved:true});
-      const before=qaState.last;
+      const beforeSnapshot=forgeRuntimeSnapshot();
+      const observedBefore=qaState.last;
+      const before=observedBefore&&GameForgeForgeEvidence.same(forgeQaEvidence.get(observedBefore),beforeSnapshot)?observedBefore:null;
+      const learn=$('forge07-enabled').checked;
+      const projectLabel=state.spec?.title||projectName();
       pushHistory(pending.instruction);
       state.files=files;
       if(pending.output.spec)state.spec=pending.output.spec;
@@ -817,13 +871,25 @@ ${$('gdd').value.slice(task.start,task.end).slice(0,1400)}${task.notes?'\n\nNota
         roadmapTasks=GameForgeRoadmap.changeStatus(roadmapTasks,task.id,'em andamento','Código aprovado; aguardando QA e revisão manual.');
         roadmapSaveFiles();roadmapRender();
       }
+      const afterSnapshot=forgeRuntimeSnapshot();
+      const remember=(report,contextChanged=false)=>{
+        if(!learn)return;
+        try{GameForgeForgeEvidence.open(localStorage).record({project:projectLabel,instruction:pending.instruction,beforeRevision:GameForgeForgeEvidence.revision(beforeSnapshot),afterRevision:GameForgeForgeEvidence.revision(afterSnapshot),before,after:report,contextChanged});}
+        catch(e){log('[ForgeMind memória] '+e.message);}
+      };
       candidateReset();
-      listFiles();selectFile('game.js');runPreview();saveState();
+      listFiles();selectFile('game.js');const previewReady=runPreview();saveState();
       log('[Evolução aprovada] '+pending.candidate.filesTouched.join(', '));
       feedback('Alterações aprovadas. Executando teste de regressão...');
       try{
+        if(!await previewReady)throw Error('Prévia não disponível.');
+        if(!GameForgeForgeEvidence.same(afterSnapshot,forgeRuntimeSnapshot())){remember(null,true);feedback('O projeto mudou antes do QA. Teste novamente.',true);return;}
         const report=await qaRun();
-        if(before&&report.issues.length>before.issues.length){
+        if(!report)throw Error('QA não executado.');
+        const stable=GameForgeForgeEvidence.same(afterSnapshot,forgeRuntimeSnapshot())&&GameForgeForgeEvidence.same(afterSnapshot,forgeQaEvidence.get(report));
+        remember(stable?report:null,!stable);
+        if(!stable){feedback('Contexto mudou durante o QA. Resultado não atribuído à melhoria.',true);return;}
+        if(before&&report.scenario===before.scenario&&report.genre===before.genre&&report.issues.length>before.issues.length){
           log('[Regressão] Alertas aumentaram: '+before.issues.length+' → '+report.issues.length+'. Arquivos restaurados.');
           undoImprovement();
           feedback('Possível regressão detectada; versão anterior restaurada.',true);
@@ -836,7 +902,7 @@ ${$('gdd').value.slice(task.start,task.end).slice(0,1400)}${task.notes?'\n\nNota
           roadmapSaveFiles();roadmapRender();
         }
         feedback('Proposta aplicada. QA executado: '+report.issues.length+' alerta(s). Revise o jogo manualmente.');
-      }catch(e){log('[QA indisponível] '+e.message);feedback('Proposta aplicada, mas QA não concluiu. Use Desfazer caso necessário.',true);}
+      }catch(e){remember(null,!GameForgeForgeEvidence.same(afterSnapshot,forgeRuntimeSnapshot()));log('[QA indisponível] '+e.message);feedback('Proposta aplicada, mas QA não concluiu. Use Desfazer caso necessário.',true);}
       renderHistory();roadmapRender();saveState();
     }catch(e){feedback('Proposta não aplicada: '+e.message,true);log('[Aprovação] '+e.message);}
     finally{$('dev-candidate-accept').disabled=false;}
@@ -1084,11 +1150,14 @@ ${$('gdd').value.slice(task.start,task.end).slice(0,1400)}${task.notes?'\n\nNota
   }
   async function qaRun(){
     if(!state.files['game.js']||gf15Running||gf16Running||gf17Running)return;
+    const qaSnapshot=forgeRuntimeSnapshot(),qaStamp=previewAssetSequence;
+    const qaMatches=GameForgeForgeEvidence.same(qaSnapshot,forgePreviewSnapshot);
     $('qa-run').disabled=true;qaStatus('Executando roteiro de testes...');
     try{
       $('preview-box').scrollIntoView({block:'center',inline:'nearest'});
       await waitPreview();
       const report=await GameForgeVisualQA.run($('preview'),state.spec?.genre||'unknown',qaStatus);
+      if(qaMatches&&qaStamp===previewAssetSequence&&GameForgeForgeEvidence.same(qaSnapshot,forgeRuntimeSnapshot()))forgeQaEvidence.set(report,qaSnapshot);
       qaState.last=report;qaState.vision=null;roadmapRender();
       $('qa-before').src=report.before.image;
       $('qa-after').src=report.after.image;

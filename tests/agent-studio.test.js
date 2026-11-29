@@ -1,0 +1,4 @@
+const test=require('node:test');const assert=require('node:assert/strict');const studio=require('../js/agent-studio');
+const input={instruction:'Melhorar jogabilidade e gráficos sem alterar style.css',spec:{title:'Teste'},files:{'game.js':'function update(){}','style.css':'body{}'}};
+test('exige jogo e instrução',()=>{assert.throws(()=>studio.build({}));assert.throws(()=>studio.build({instruction:'melhorar'}));});
+test('planejamento não executa nem escreve; respeita proteção',()=>{const before=JSON.stringify(input);const p=studio.build(input,{gameplay:'Gemini',graphics:'inválido'});assert.equal(p.mode,'PLAN_ONLY');assert.ok(p.agents.some(a=>a.agentId==='gameplay'&&a.model==='Gemini'));assert.ok(p.protectedFiles.includes('style.css'));assert.ok(p.agents.every(a=>!a.executable&&a.execution==='NOT_RUN'&&!a.files.some(f=>f.path==='style.css')));assert.equal(JSON.stringify(input),before);});

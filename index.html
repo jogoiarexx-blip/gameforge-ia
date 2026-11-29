@@ -8,6 +8,7 @@
   <meta name="description" content="Leia um GDD em Markdown e gere protótipos de jogos no navegador, com ou sem inteligência artificial.">
   <link rel="stylesheet" href="./css/app.css">
   <link rel="stylesheet" href="./css/visual-composer.css">
+  <link rel="stylesheet" href="./css/agent-studio.css">
 </head>
 <body>
   <header class="top">
@@ -247,6 +248,132 @@ Derrote o chefe.
           <div class="stage-actions"><button id="stage-save" class="primary small" type="button" disabled>Salvar fase no jogo</button><button id="stage-reset" class="outline small" type="button" disabled>Restaurar ajustes automáticos</button></div>
           <p class="hint" id="stage-hint" role="status">Gere um jogo com o motor local para personalizar suas fases.</p>
         </section></details>
+        <details class="studio-disclosure"><summary><span>ForgeMind · Central de desenvolvimento</span><span class="disclosure-marker" aria-hidden="true">+</span></summary><section id="forge12-panel" class="dev-cycle" aria-label="Central ForgeMind">
+          <div class="qa-workbench-title"><span class="eyebrow">FORGE-AI-12 / WORKFLOW</span><strong>Analisar, planejar e preparar correções</strong></div>
+          <p class="hint">Use o pedido principal de melhoria. O coordenador consulta especialistas, diagnósticos e candidatos conhecidos. Nada é executado ou aplicado automaticamente. Confirme o contexto antes de preparar a proposta e use Aprovar e testar no painel de evolução.</p>
+          <label>Log opcional<textarea id="forge12-log" maxlength="12000" rows="3"></textarea></label>
+          <div class="dev-controls"><button id="forge12-analyze" type="button" class="primary small">Analisar e planejar</button><button id="forge12-export" type="button" class="outline small" disabled>Exportar plano</button></div>
+          <p id="forge12-status" class="hint" role="status"></p><div id="forge12-plan" class="dev-plan"></div>
+          <div id="forge12-options" class="dev-plan"></div>
+          <label class="repo-source-opt"><input id="forge12-confirm" type="checkbox"> Conferi as ocorrências selecionadas e confirmei que são APIs nativas.</label>
+          <button id="forge12-stage" type="button" class="outline small" disabled>Preparar correções selecionadas</button>
+        </section></details>
+        <details class="studio-disclosure"><summary><span>ForgeMind · Inteligência própria offline</span><span class="disclosure-marker" aria-hidden="true">+</span></summary><section id="forge01-panel" class="dev-cycle" aria-label="ForgeMind">
+          <div class="qa-workbench-title"><span class="eyebrow">FORGE-AI-01 / CORE</span><strong>ForgeMind Core</strong></div>
+          <p class="hint">Analisa a melhoria escrita acima e o jogo atual, consulta referências e recomenda o caminho local ou manual. Não é um LLM, não executa agentes e não altera o jogo.</p>
+          <div class="dev-controls"><button id="forge01-evaluate" type="button" class="primary small">Consultar ForgeMind</button></div>
+          <p id="forge01-status" class="hint" role="status">Nenhuma análise realizada.</p><div id="forge01-result" class="dev-plan"></div>
+        </section></details>
+        <details class="studio-disclosure"><summary><span>ForgeMind · Memória de soluções</span><span class="disclosure-marker" aria-hidden="true">+</span></summary><section id="forge02-panel" class="dev-cycle" aria-label="Memória ForgeMind">
+          <div class="qa-workbench-title"><span class="eyebrow">FORGE-AI-02 / MEMORY</span><strong>Biblioteca de soluções aprovadas</strong></div>
+          <p class="hint">Registre técnicas revisadas, sem senhas, tokens ou dados privados. A memória é compartilhada entre jogos neste navegador e origem, não entre dispositivos. Limpar dados do navegador pode apagá-la. As evidências são declaradas por você; não são testes executados pelo módulo.</p>
+          <div class="dev-controls"><button id="forge02-current" type="button" class="outline small">Usar contexto do jogo atual</button></div>
+          <label>Projeto<input id="forge02-project" maxlength="100"></label>
+          <label>Título<input id="forge02-title" maxlength="140"></label>
+          <label>Problema<textarea id="forge02-problem" maxlength="600" rows="2"></textarea></label>
+          <label>Solução<textarea id="forge02-solution" maxlength="1500" rows="3"></textarea></label>
+          <label>Origem / revisão (ex.: repositório e commit)<input id="forge02-source" maxlength="300"></label>
+          <label>Evidência de teste e resultado observado<textarea id="forge02-evidence" maxlength="900" rows="3"></textarea></label>
+          <label class="repo-source-opt"><input id="forge02-approved" type="checkbox"> Revisei esta solução e conferi a evidência informada.</label>
+          <div class="dev-controls"><button id="forge02-save" type="button" class="primary small">Registrar solução</button><button id="forge02-backup" type="button" class="outline small">Exportar memória JSON</button></div>
+          <label>Pesquisar soluções<input id="forge02-query" maxlength="600" placeholder="Ex.: colisões, câmera, FPS"></label>
+          <div class="dev-controls"><button id="forge02-search" type="button" class="outline small">Buscar</button><button id="forge02-all" type="button" class="outline small">Ver todas</button></div>
+          <p id="forge02-status" class="hint" role="status"></p><div id="forge02-list" class="agent01-grid"></div>
+        </section></details>
+        <details class="studio-disclosure"><summary><span>ForgeMind · Diagnóstico e correções offline</span><span class="disclosure-marker" aria-hidden="true">+</span></summary><section id="forge04-panel" class="dev-cycle" aria-label="Diagnóstico estático ForgeMind">
+          <div class="qa-workbench-title"><span class="eyebrow">FORGE-AI-04 / STATIC</span><strong>Diagnóstico de código e problemas</strong></div>
+          <p class="hint">Funciona no GitHub Pages, sem servidor de IA. Analisa o jogo atual ou um trecho colado. Sugestões lexicais e procedimentos não substituem QA; nenhum código é executado ou modificado.</p>
+          <label>Problema ou melhoria<textarea id="forge04-query" maxlength="4000" rows="2" placeholder="Ex.: personagem atravessa paredes ou erro no console"></textarea></label>
+          <label>Log do console opcional<textarea id="forge04-log" maxlength="12000" rows="4"></textarea></label>
+          <label>Trecho JS opcional (substitui o jogo atual na análise)<textarea id="forge04-code" maxlength="120000" rows="5"></textarea></label>
+          <div class="dev-controls"><button id="forge04-run" type="button" class="primary small">Diagnosticar offline</button><button id="forge04-export" type="button" class="outline small" disabled>Exportar diagnóstico</button></div>
+          <p id="forge04-status" class="hint" role="status">Nenhum diagnóstico realizado.</p><div id="forge04-result" class="dev-plan" style="overflow-wrap:anywhere"></div>
+        </section></details>
+        <details class="studio-disclosure"><summary><span>ForgeMind · Preparar correções reais</span><span class="disclosure-marker" aria-hidden="true">+</span></summary><section id="forge05-panel" class="dev-cycle" aria-label="Correções ForgeMind">
+          <div class="qa-workbench-title"><span class="eyebrow">FORGE-AI-05 / REPAIR</span><strong>Correção revisável de game.js</strong></div>
+          <p class="hint">Detecta grafias conhecidas de APIs. Selecione apenas alterações válidas no seu contexto; objetos globais podem ter sido redefinidos. Usa a instrução principal para respeitar arquivos protegidos. Nenhuma execução automática.</p>
+          <div class="dev-controls"><button id="forge05-scan" type="button" class="outline small">Buscar correções no jogo atual</button></div>
+          <div id="forge05-list" class="dev-plan"></div>
+          <label class="repo-source-opt"><input id="forge05-confirm" type="checkbox"> Revisei as ocorrências e confirmei que são APIs nativas, não propriedades próprias.</label>
+          <div class="dev-controls"><button id="forge05-stage" type="button" class="primary small" disabled>Preparar proposta selecionada</button></div>
+          <p id="forge05-status" class="hint" role="status">Nenhuma correção preparada.</p>
+        </section></details>
+        <details class="studio-disclosure"><summary><span>ForgeMind · Biblioteca de programação</span><span class="disclosure-marker" aria-hidden="true">+</span></summary><section id="forge06-panel" class="dev-cycle" aria-label="Biblioteca ForgeMind">
+          <div class="qa-workbench-title"><span class="eyebrow">FORGE-AI-06 / KNOWLEDGE</span><strong>Conhecimento especializado em jogos</strong></div>
+          <p class="hint">Referências estáticas com sintomas, solução, exemplo, teste e limitações. Não são patches nem evidências de execução; revise o contexto antes de usar.</p>
+          <label>Pesquisar técnica<input id="forge06-query" maxlength="4000" placeholder="Ex.: colisão, FPS, GLB, save"></label>
+          <label>Categoria<select id="forge06-category"><option value="">Todas</option></select></label>
+          <div class="dev-controls"><button id="forge06-search" type="button" class="primary small">Consultar biblioteca</button></div>
+          <p id="forge06-status" class="hint" role="status"></p><div id="forge06-list" class="agent01-grid"></div>
+        </section></details>
+        <details class="studio-disclosure"><summary><span>ForgeMind · Aprendizado com QA</span><span class="disclosure-marker" aria-hidden="true">+</span></summary><section id="forge07-panel" class="dev-cycle" aria-label="Aprendizado com QA">
+          <div class="qa-workbench-title"><span class="eyebrow">FORGE-AI-07 / EVIDENCE</span><strong>Histórico de resultados observados</strong></div>
+          <p class="hint">Após aprovar uma melhoria, registre o resultado do QA existente e as revisões locais. Sem código, capturas ou logs brutos; o texto da instrução é salvo. Não inclua segredos. Nenhum resultado comprova sozinho que o bug foi corrigido.</p>
+          <label class="repo-source-opt"><input type="checkbox" id="forge07-enabled"> Registrar resultados de melhorias aprovadas nesta sessão</label>
+          <div class="dev-controls"><button id="forge07-refresh" type="button" class="outline small">Atualizar histórico</button><button id="forge07-export" type="button" class="outline small">Exportar evidências</button></div>
+          <p id="forge07-status" class="hint" role="status"></p><div id="forge07-list" class="agent01-grid"></div>
+        </section></details>
+        <details class="studio-disclosure"><summary><span>ForgeMind · Mecânicas jogáveis</span><span class="disclosure-marker" aria-hidden="true">+</span></summary><section id="forge08-panel" class="dev-cycle" aria-label="Mecânicas ForgeMind">
+          <div class="qa-workbench-title"><span class="eyebrow">FORGE-AI-08 / MECHANICS</span><strong>Compor mecânicas compatíveis</strong></div>
+          <p class="hint">Configura contratos já presentes no runtime 3D, sem reescrever o motor ou gerar código arbitrário. Faça backup do save antes de mudar regras da campanha. QA e teste específico continuam obrigatórios.</p>
+          <div class="dev-controls"><button id="forge08-load" type="button" class="outline small">Detectar mecânicas do jogo atual</button></div>
+          <label>Mecânica<select id="forge08-template"></select></label>
+          <label>Fase<select id="forge08-phase" disabled></select></label>
+          <label><span id="forge08-value-label">Parâmetro</span><input id="forge08-value" type="number" step="1" disabled></label>
+          <p id="forge08-checks" class="hint"></p>
+          <div class="dev-controls"><button id="forge08-stage" type="button" class="primary small" disabled>Preparar mecânica</button></div>
+          <p id="forge08-status" class="hint" role="status">Gere ou restaure um jogo.</p>
+        </section></details>
+        <details class="studio-disclosure"><summary><span>ForgeMind · Otimização inteligente</span><span class="disclosure-marker" aria-hidden="true">+</span></summary><section id="forge09-panel" class="dev-cycle" aria-label="Desempenho ForgeMind">
+          <div class="qa-workbench-title"><span class="eyebrow">FORGE-AI-09 / PERFORMANCE</span><strong>Telemetria e perfis de desempenho</strong></div>
+          <p class="hint">Inicie a partida 3D na prévia. A medição não reinicia nem controla o jogo. Após clicar, retome a partida se necessário e mantenha a mesma fase ativa. Compare condições semelhantes. Não mede RAM, VRAM ou tempo de GPU diretamente.</p>
+          <label>Meta de FPS<select id="forge09-target"><option value="30">30 FPS</option><option value="60">60 FPS</option></select></label>
+          <div class="dev-controls"><button id="forge09-measure" type="button" class="primary small">Medir prévia</button><button id="forge09-baseline" type="button" class="outline small" disabled>Guardar referência</button><button id="forge09-compare" type="button" class="outline small" disabled>Comparar</button></div>
+          <label>Perfil para proposta<select id="forge09-profile"><option value="light">Leve · resolução e sombras reduzidas</option><option value="balanced">Equilibrado · sombras e qualidade média</option></select></label>
+          <button id="forge09-stage" type="button" class="outline small" disabled>Preparar otimização revisável</button>
+          <p id="forge09-status" class="hint" role="status"></p><pre id="forge09-report" class="dev-plan" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
+        </section></details>
+        <details class="studio-disclosure"><summary><span>ForgeMind · Especialistas internos</span><span class="disclosure-marker" aria-hidden="true">+</span></summary><section id="forge10-panel" class="dev-cycle" aria-label="Especialistas ForgeMind">
+          <div class="qa-workbench-title"><span class="eyebrow">FORGE-AI-10 / SPECIALISTS</span><strong>Coordenador de especialistas estáticos</strong></div>
+          <p class="hint">Distribui a análise por regras e consulta módulos internos. Não executa agentes externos, recompilação, testes nem alterações de código. Revise os planos antes de abrir as ferramentas.</p>
+          <label>Pedido<textarea id="forge10-query" maxlength="4000" rows="3" placeholder="Ex.: corrigir colisão e melhorar FPS"></textarea></label>
+          <label>Log opcional<textarea id="forge10-log" maxlength="12000" rows="4"></textarea></label>
+          <label>Especialista<select id="forge10-mode"><option value="auto">Seleção automática</option></select></label>
+          <div class="dev-controls"><button id="forge10-run" type="button" class="primary small">Consultar especialistas</button><button id="forge10-export" type="button" class="outline small" disabled>Exportar plano</button></div>
+          <p id="forge10-status" class="hint" role="status">Nenhum plano criado.</p><div id="forge10-result" class="agent01-grid"></div>
+        </section></details>
+        <details class="studio-disclosure"><summary><span>ForgeMind · Reutilizar sistemas</span><span class="disclosure-marker" aria-hidden="true">+</span></summary><section id="forge11-panel" class="dev-cycle" aria-label="Reutilização ForgeMind">
+          <div class="qa-workbench-title"><span class="eyebrow">FORGE-AI-11 / REUSE</span><strong>Catálogo de sistemas e presets portáveis</strong></div>
+          <p class="hint">Referências externas são conceituais: não importam código nem assets. Presets transferem apenas configurações tipadas de mecânicas que já existem no runtime GameForge.</p>
+          <label>Pesquisar componentes<input id="forge11-query" maxlength="4000" placeholder="Ex.: inventário, P2P, colisões"></label>
+          <button id="forge11-search" type="button" class="outline small">Pesquisar catálogo</button><div id="forge11-refs" class="agent01-grid"></div>
+          <button id="forge11-load" type="button" class="outline small">Selecionar jogo atual</button>
+          <label>Mecânica de origem<select id="forge11-kind"></select></label>
+          <label>Fase de origem ou destino<select id="forge11-phase"></select></label>
+          <button id="forge11-copy" type="button" class="outline small" disabled>Extrair preset existente</button>
+          <label>Preset JSON<textarea id="forge11-json" maxlength="4096" rows="7"></textarea></label>
+          <div class="dev-controls"><button id="forge11-download" type="button" class="outline small">Baixar preset</button><button id="forge11-import" type="button" class="primary small" disabled>Preparar no jogo de destino</button></div>
+          <p id="forge11-status" class="hint" role="status"></p>
+        </section></details>
+        <details class="studio-disclosure"><summary><span>ForgeMind · IA generativa local</span><span class="disclosure-marker" aria-hidden="true">+</span></summary><section id="forge03-panel" class="dev-cycle" aria-label="ForgeMind local">
+          <div class="qa-workbench-title"><span class="eyebrow">FORGE-AI-03 / LOCAL</span><strong>Modelo de linguagem local</strong></div>
+          <p class="hint">Ollama no próprio computador. Abra o Studio local. Envia somente o pedido e os trechos selecionados ao serviço local. Sem aplicação automática de código, sem API externa e sem chave.</p>
+          <div class="dev-controls"><button id="forge03-connect" type="button" class="outline small">Detectar modelos instalados</button></div>
+          <label>Modelo instalado<select id="forge03-model"></select></label>
+          <label>Perfil<select id="forge03-profile"><option value="light">Leve · contexto 2K</option><option value="balanced">Equilibrado · contexto 4K</option></select></label>
+          <label>Pergunta (ou use a melhoria acima)<textarea id="forge03-question" maxlength="4000" rows="3"></textarea></label>
+          <label>Trecho de código opcional<textarea id="forge03-code" maxlength="3500" rows="4"></textarea></label>
+          <label class="repo-source-opt"><input type="checkbox" id="forge03-gdd"> Incluir trecho do GDD</label>
+          <label class="repo-source-opt"><input type="checkbox" id="forge03-memory"> Incluir até duas soluções da memória</label>
+          <div class="dev-controls"><button id="forge03-run" type="button" class="primary small">Consultar IA local</button><button id="forge03-cancel" type="button" class="outline small" disabled>Cancelar</button></div>
+          <p id="forge03-status" class="hint" role="status"></p><pre id="forge03-answer" class="dev-plan" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
+        </section></details>
+        <details class="studio-disclosure agent01-disclosure"><summary><span>AI Studio · Central de agentes</span><span class="disclosure-marker" aria-hidden="true">+</span></summary><section id="agent01-panel" class="dev-cycle" aria-label="Central de agentes">
+          <div class="qa-workbench-title"><span class="eyebrow">GF-AGENT-01 / AI STUDIO</span><strong>Equipe de desenvolvimento</strong></div>
+          <p class="hint">Planejamento local: usa a melhoria escrita acima e o jogo atual. Modelos são preferências, não conexões reais. Nenhum código é executado ou enviado a provedores.</p>
+          <div class="dev-controls"><button id="agent01-plan" type="button" class="primary small">Planejar equipe</button><button id="agent01-export" type="button" class="outline small" disabled>Exportar plano JSON</button></div>
+          <p id="agent01-status" class="hint" role="status">Nenhuma equipe planejada.</p><div id="agent01-list" class="agent01-grid"></div>
+        </section></details>
         <details class="studio-disclosure development-disclosure"><summary><span>Melhorar sem recomeçar</span><span class="disclosure-marker" aria-hidden="true">+</span></summary><section class="dev-cycle" aria-label="Motor de evolução contínua">
           <div class="qa-workbench-title"><span class="eyebrow">09 / MOTOR DE EVOLUÇÃO</span><strong>Melhore o jogo sem recomeçar</strong></div>
           <p class="hint">Escreva uma melhoria acima e clique em Planejar ou Preparar proposta. Revise os arquivos e aprove explicitamente antes de aplicar. Com IA, a geração é separada do planejamento. Sem IA, somente as alterações suportadas são implementadas.</p>
@@ -419,6 +546,19 @@ Modo: campeonato</textarea><button class="outline small" id="gf-football-generat
   </dialog>
   <script src="./js/project-backup.js"></script>
   <script src="./js/campaign-editor.js"></script>
+  <script src="./js/agent-studio.js"></script>
+  <script src="./js/forgemind-memory.js"></script>
+  <script src="./js/forgemind-knowledge.js"></script>
+  <script src="./js/forgemind-evidence.js"></script>
+  <script src="./js/forgemind-core.js"></script>
+  <script src="./js/forgemind-local.js"></script>
+  <script src="./js/forgemind-static.js"></script>
+  <script src="./js/forgemind-repair.js"></script>
+  <script src="./js/forgemind-mechanics.js"></script>
+  <script src="./js/forgemind-performance.js"></script>
+  <script src="./js/forgemind-specialists.js"></script>
+  <script src="./js/forgemind-reuse.js"></script>
+  <script src="./js/forgemind-workflow.js"></script>
   <script src="./js/app.js"></script>
   <script src="./js/visual-composer.js"></script>
   <script src="./js/engineering-workbench.js"></script>

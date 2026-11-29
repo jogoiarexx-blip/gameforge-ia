@@ -278,6 +278,15 @@ Derrote o chefe.
           <div class="dev-controls"><button id="forge04-run" type="button" class="primary small">Diagnosticar offline</button><button id="forge04-export" type="button" class="outline small" disabled>Exportar diagnóstico</button></div>
           <p id="forge04-status" class="hint" role="status">Nenhum diagnóstico realizado.</p><div id="forge04-result" class="dev-plan" style="overflow-wrap:anywhere"></div>
         </section></details>
+        <details class="studio-disclosure"><summary><span>ForgeMind · Preparar correções reais</span><span class="disclosure-marker" aria-hidden="true">+</span></summary><section id="forge05-panel" class="dev-cycle" aria-label="Correções ForgeMind">
+          <div class="qa-workbench-title"><span class="eyebrow">FORGE-AI-05 / REPAIR</span><strong>Correção revisável de game.js</strong></div>
+          <p class="hint">Detecta grafias conhecidas de APIs. Selecione apenas alterações válidas no seu contexto; objetos globais podem ter sido redefinidos. Usa a instrução principal para respeitar arquivos protegidos. Nenhuma execução automática.</p>
+          <div class="dev-controls"><button id="forge05-scan" type="button" class="outline small">Buscar correções no jogo atual</button></div>
+          <div id="forge05-list" class="dev-plan"></div>
+          <label class="repo-source-opt"><input id="forge05-confirm" type="checkbox"> Revisei as ocorrências e confirmei que são APIs nativas, não propriedades próprias.</label>
+          <div class="dev-controls"><button id="forge05-stage" type="button" class="primary small" disabled>Preparar proposta selecionada</button></div>
+          <p id="forge05-status" class="hint" role="status">Nenhuma correção preparada.</p>
+        </section></details>
         <details class="studio-disclosure"><summary><span>ForgeMind · IA generativa local</span><span class="disclosure-marker" aria-hidden="true">+</span></summary><section id="forge03-panel" class="dev-cycle" aria-label="ForgeMind local">
           <div class="qa-workbench-title"><span class="eyebrow">FORGE-AI-03 / LOCAL</span><strong>Modelo de linguagem local</strong></div>
           <p class="hint">Ollama no próprio computador. Abra o Studio local. Envia somente o pedido e os trechos selecionados ao serviço local. Sem aplicação automática de código, sem API externa e sem chave.</p>
@@ -467,6 +476,7 @@ Derrote o chefe.
   <script src="./js/forgemind-core.js"></script>
   <script src="./js/forgemind-local.js"></script>
   <script src="./js/forgemind-static.js"></script>
+  <script src="./js/forgemind-repair.js"></script>
   <script src="./js/app.js"></script>
   <script src="./js/visual-composer.js"></script>
   <script src="./js/engineering-workbench.js"></script>

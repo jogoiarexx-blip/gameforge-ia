@@ -37,6 +37,14 @@ def main():
                 page.locator('#dev-candidate').wait_for(state='visible')
                 assert page.locator('#file-editor').input_value()==old
                 if not approve:
+                    before_src=page.locator('#preview').get_attribute('srcdoc')
+                    page.locator('#dev-candidate-preflight').click()
+                    page.wait_for_function("document.querySelector('#dev-candidate-preflight-report').textContent.includes('GF-AI-13')",timeout=60000)
+                    report=json.loads(page.locator('#dev-candidate-preflight-report').inner_text())
+                    assert report['isolated'] and not report['projectMutated']
+                    assert report['baseline']['ok'] and report['candidate']['ok'], report
+                    assert page.locator('#preview').get_attribute('srcdoc')==before_src
+                    assert page.locator('#file-editor').input_value()==old
                     page.locator('#dev-candidate-discard').click()
                     assert page.locator('#file-editor').input_value()==old
                 else:

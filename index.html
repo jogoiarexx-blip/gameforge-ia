@@ -258,8 +258,8 @@ Derrote o chefe.
           <section id="dev-candidate" class="dev-plan" aria-label="Revisão da proposta" hidden>
             <strong>Proposta pronta para revisão</strong>
             <p id="dev-candidate-summary" class="hint"></p>
-            <details><summary>Ver trechos que serão alterados</summary><pre id="dev-candidate-diff" class="dev-plan" aria-label="Prévia das modificações"></pre></details>
-            <div class="dev-controls"><button type="button" id="dev-candidate-accept" class="primary small">✓ Aprovar e testar</button><button type="button" id="dev-candidate-discard" class="outline small">Descartar proposta</button></div>
+            <p id="dev-candidate-preflight-status" class="hint" role="status">Teste comparativo opcional antes da aprovação.</p><pre id="dev-candidate-preflight-report" class="dev-plan" aria-live="polite"></pre><details><summary>Ver trechos que serão alterados</summary><pre id="dev-candidate-diff" class="dev-plan" aria-label="Prévia das modificações"></pre></details>
+            <div class="dev-controls"><button type="button" id="dev-candidate-preflight" class="outline small">Testar proposta em cópia</button><button type="button" id="dev-candidate-accept" class="primary small">✓ Aprovar e testar</button><button type="button" id="dev-candidate-discard" class="outline small">Descartar proposta</button></div>
           </section>
           <div id="dev-history" class="hint">Histórico: projeto ainda não gerado.</div>
           <div class="dev-controls"><button id="create-3d" type="button" class="outline small">◈ Criar projeto Three.js/Vite no backend</button></div>
@@ -456,5 +456,6 @@ Modo: campeonato</textarea><button class="outline small" id="gf-football-generat
 <script src="./ai/agents/repository-study.js"></script>
 <script src="./ai/agents/local-llm.js"></script>
 <script src="./ai/agents/proposal-bridge.js"></script>
+<script src="./ai/agents/candidate-qa.js"></script>
 </body>
 </html>

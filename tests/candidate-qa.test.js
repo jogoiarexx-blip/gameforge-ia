@@ -1,0 +1,10 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),Q=require('../ai/agents/candidate-qa');
+const ok=(issues=[],telemetryAvailable=true)=>({ok:true,summary:{issues,telemetryAvailable}});
+const issue=(type,severity='error',message='x')=>({type,severity,message});
+test('new error cannot be hidden by removing another alert',()=>{assert.equal(Q.decide(ok([issue('movement','warning')]),ok([issue('runtime')])).status,'REGRESSION');});
+test('same runtime type with new message is a regression',()=>{assert.equal(Q.decide(ok([issue('runtime','error','old')]),ok([issue('runtime','error','new')])).status,'REGRESSION');});
+test('candidate timeout blocks when baseline works; baseline failure inconclusive',()=>{assert.equal(Q.decide(ok(),{ok:false}).status,'REGRESSION');assert.equal(Q.decide({ok:false},ok()).status,'INCONCLUSIVE');});
+test('lost telemetry blocks; missing telemetry and warnings inconclusive',()=>{assert.equal(Q.decide(ok(),ok([],false)).status,'REGRESSION');assert.equal(Q.decide(ok([],false),ok([],false)).status,'INCONCLUSIVE');assert.equal(Q.decide(ok(),ok([issue('movement','warning')])).status,'INCONCLUSIVE');assert.equal(Q.decide(ok(),ok()).status,'NO_NEW_ALERTS');});
+test('exact file set and CSP required',()=>{assert.ok(Q.sameFiles({x:'1'},{x:'1'}));assert.ok(!Q.sameFiles({x:'1'},{x:'2'}));assert.throws(()=>Q.guardHtml('<html>'));});
+test('both frames cleaned even if candidate fails',async()=>{let count=0,removed=0,closed=0;const html='<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; connect-src \'none\'">';const r=await Q.compare({baselineHtml:html,candidateHtml:html,genre:'arena'},{frameFactory:()=>({id:++count,remove(){removed++;}}),transport:()=>({send:async()=>{},close(){closed++;}}),run:async f=>{if(f.id===2)throw Error('crash');return {issues:[],before:{telemetry:{frames:1}},after:{telemetry:{frames:10}}};},sleep:async()=>{}});assert.equal(r.status,'REGRESSION');assert.equal(removed,2);assert.equal(closed,2);assert.equal(r.projectMutated,false);});

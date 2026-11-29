@@ -1,0 +1,10 @@
+[
+  {
+    "path": "settings.json",
+    "type": "json-equals",
+    "key": [
+      "lives"
+    ],
+    "expected": 3
+  }
+]

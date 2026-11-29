@@ -16,3 +16,9 @@ Verificação integrada posterior com módulos reais (rede, grafo, código nativ
 ## GF-AGENT-02
 
 Ciclo em cópia de memória: executar agentes, revisar separadamente o diff/parse/grafo, aceitar apenas alterações estreitas, repetir análise até não haver reparos suportados ou limite (5 rodadas, máximo 8). Falhas interrompem o ciclo; nenhuma escrita ou execução do projeto. Se o limite for atingido, a última análise pode anteceder a última edição. 8 verificações sintéticas executadas com núcleo e grafo reais. Sem promessa de correção de bugs de gameplay.
+
+## GF-AGENT-03 — investigação local de repositório
+
+`node ai/agents/repo-cli.cjs /caminho/do/repo "corrigir sintaxe JSON settings.json" checks.json`
+
+Indexa arquivos rastreados no Git (conteúdo da working tree, não necessariamente HEAD), até 1500 arquivos/8 MiB, escolhe até 30/200 mil caracteres por relevância, adiciona dependências próximas quando possível. Exclui links simbólicos, binários, diretórios de assets/ROMs/vendor e nomes sensíveis; não é DLP. Reporta hashes, revisão, truncamento e escopo. Em seleção parcial, candidatos de import são retidos conservadoramente. Checks JSON declarativos (json-valid ou json-equals com key array e expected) rodam antes/depois sem executar código do projeto; experiência verificada é exportada no relatório apenas se houver melhora e todos os checks passarem. Nenhuma gravação automática ou publicação. Relatórios podem conter código: revisar antes de compartilhar. Não inclui LLM local nem sandbox de execução arbitrária. Teste controlado do seletor, ciclo e checks executado; teste Git real incluído para CI.

@@ -8,6 +8,7 @@
   <meta name="description" content="Leia um GDD em Markdown e gere protótipos de jogos no navegador, com ou sem inteligência artificial.">
   <link rel="stylesheet" href="./css/app.css">
   <link rel="stylesheet" href="./css/visual-composer.css">
+  <link rel="stylesheet" href="./css/agent-studio.css">
 </head>
 <body>
   <header class="top">
@@ -246,6 +247,12 @@ Derrote o chefe.
           <div class="stage-actions"><button id="stage-save" class="primary small" type="button" disabled>Salvar fase no jogo</button><button id="stage-reset" class="outline small" type="button" disabled>Restaurar ajustes automáticos</button></div>
           <p class="hint" id="stage-hint" role="status">Gere um jogo com o motor local para personalizar suas fases.</p>
         </section></details>
+        <details class="studio-disclosure agent01-disclosure"><summary><span>AI Studio · Central de agentes</span><span class="disclosure-marker" aria-hidden="true">+</span></summary><section id="agent01-panel" class="dev-cycle" aria-label="Central de agentes">
+          <div class="qa-workbench-title"><span class="eyebrow">GF-AGENT-01 / AI STUDIO</span><strong>Equipe de desenvolvimento</strong></div>
+          <p class="hint">Planejamento local: usa a melhoria escrita acima e o jogo atual. Modelos são preferências, não conexões reais. Nenhum código é executado ou enviado a provedores.</p>
+          <div class="dev-controls"><button id="agent01-plan" type="button" class="primary small">Planejar equipe</button><button id="agent01-export" type="button" class="outline small" disabled>Exportar plano JSON</button></div>
+          <p id="agent01-status" class="hint" role="status">Nenhuma equipe planejada.</p><div id="agent01-list" class="agent01-grid"></div>
+        </section></details>
         <details class="studio-disclosure development-disclosure"><summary><span>Melhorar sem recomeçar</span><span class="disclosure-marker" aria-hidden="true">+</span></summary><section class="dev-cycle" aria-label="Motor de evolução contínua">
           <div class="qa-workbench-title"><span class="eyebrow">09 / MOTOR DE EVOLUÇÃO</span><strong>Melhore o jogo sem recomeçar</strong></div>
           <p class="hint">Escreva uma melhoria acima e clique em Planejar ou Preparar proposta. Revise os arquivos e aprove explicitamente antes de aplicar. Com IA, a geração é separada do planejamento. Sem IA, somente as alterações suportadas são implementadas.</p>
@@ -391,6 +398,7 @@ Derrote o chefe.
   <script src="./js/code-provenance.js"></script>
   <script src="./js/requirement-evidence.js"></script>
   <script src="./js/agent-handoff.js"></script>
+  <script src="./js/agent-studio.js"></script>
   <script src="./js/development-engine.js"></script>
   <script src="./js/gdd-roadmap.js"></script>
   <script src="./js/zip.js"></script>

@@ -269,6 +269,15 @@ Derrote o chefe.
           <div class="dev-controls"><button id="forge02-search" type="button" class="outline small">Buscar</button><button id="forge02-all" type="button" class="outline small">Ver todas</button></div>
           <p id="forge02-status" class="hint" role="status"></p><div id="forge02-list" class="agent01-grid"></div>
         </section></details>
+        <details class="studio-disclosure"><summary><span>ForgeMind · Diagnóstico e correções offline</span><span class="disclosure-marker" aria-hidden="true">+</span></summary><section id="forge04-panel" class="dev-cycle" aria-label="Diagnóstico estático ForgeMind">
+          <div class="qa-workbench-title"><span class="eyebrow">FORGE-AI-04 / STATIC</span><strong>Diagnóstico de código e problemas</strong></div>
+          <p class="hint">Funciona no GitHub Pages, sem servidor de IA. Analisa o jogo atual ou um trecho colado. Sugestões lexicais e procedimentos não substituem QA; nenhum código é executado ou modificado.</p>
+          <label>Problema ou melhoria<textarea id="forge04-query" maxlength="4000" rows="2" placeholder="Ex.: personagem atravessa paredes ou erro no console"></textarea></label>
+          <label>Log do console opcional<textarea id="forge04-log" maxlength="12000" rows="4"></textarea></label>
+          <label>Trecho JS opcional (substitui o jogo atual na análise)<textarea id="forge04-code" maxlength="120000" rows="5"></textarea></label>
+          <div class="dev-controls"><button id="forge04-run" type="button" class="primary small">Diagnosticar offline</button><button id="forge04-export" type="button" class="outline small" disabled>Exportar diagnóstico</button></div>
+          <p id="forge04-status" class="hint" role="status">Nenhum diagnóstico realizado.</p><div id="forge04-result" class="dev-plan" style="overflow-wrap:anywhere"></div>
+        </section></details>
         <details class="studio-disclosure"><summary><span>ForgeMind · IA generativa local</span><span class="disclosure-marker" aria-hidden="true">+</span></summary><section id="forge03-panel" class="dev-cycle" aria-label="ForgeMind local">
           <div class="qa-workbench-title"><span class="eyebrow">FORGE-AI-03 / LOCAL</span><strong>Modelo de linguagem local</strong></div>
           <p class="hint">Ollama no próprio computador. Abra o Studio local. Envia somente o pedido e os trechos selecionados ao serviço local. Sem aplicação automática de código, sem API externa e sem chave.</p>
@@ -457,6 +466,7 @@ Derrote o chefe.
   <script src="./js/forgemind-memory.js"></script>
   <script src="./js/forgemind-core.js"></script>
   <script src="./js/forgemind-local.js"></script>
+  <script src="./js/forgemind-static.js"></script>
   <script src="./js/app.js"></script>
   <script src="./js/visual-composer.js"></script>
   <script src="./js/engineering-workbench.js"></script>

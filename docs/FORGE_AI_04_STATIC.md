@@ -1,0 +1,7 @@
+# FORGE-AI-04 — Diagnóstico estático no GitHub Pages
+
+No Studio, abra ForgeMind · Diagnóstico e correções offline. Informe o problema, cole o log do console (opcional) e analise o jogo atual ou cole um trecho JavaScript. O relatório reúne símbolos e locais do log quando correspondem a arquivos disponíveis, dependências, 13 procedimentos de diagnóstico e propostas lexicais para seis grafias conhecidas de APIs JavaScript. Exporte JSON para revisar. O motor não aplica mudanças automaticamente: use o fluxo de evolução existente ou edite manualmente após verificar o contexto.
+
+O módulo não chama modelos externos, não exige Ollama e não executa o código. Limite: 40 arquivos, 1,2 milhão de caracteres por arquivo e 1,8 milhão no conjunto; a indexação lexical tem limites adicionais e não resolve escopos, templates ou todas as expressões regulares. Propostas de grafia podem ser falsos positivos quando objetos globais foram redefinidos. Relações e referências não comprovam falha de runtime. Sem verificação semântica de toda a engine, sem correções livres ou autoaprendizado. O módulo Ollama permanece opcional para uso local, não necessário para GitHub Pages. O site não consegue escrever diretamente no repositório sem um fluxo autenticado.
+
+Testar: node --test tests/forgemind-static.test.js. Verificar no navegador offline e em jogo gerado. Próximo: ampliar procedimentos a partir de bugs reproduzidos, criar propostas revisáveis para transformações seguras e coletar evidências de QA.

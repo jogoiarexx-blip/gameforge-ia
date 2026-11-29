@@ -15,3 +15,7 @@ Análise heurística C/C++, Python e Assembly; grafo textual de chamadas e impor
 ## GF-EMU-04
 
 Memória explícita local (localStorage, máximo 150 tentativas) com status hipótese/resultado positivo ou negativo relatado, evidência obrigatória para resultados, busca por sintomas, cautela entre arquiteturas, backup JSON com mesclagem e conflitos rejeitados. Gerador de diff para versões LF de um arquivo existente e sugestão restrita de literal unsigned; nenhuma aplicação, compilação ou verificação automática. Benchmark pareado de FPS apresentado ou frame-time com mínimo de três pares e hardware identificado; os dados são fornecidos pelo usuário. Sem upload ou treino de pesos. Teste: `node --test tests/emulation-memory.test.js`.
+
+## GF-EMU-05
+
+Coordenador determinístico com seis agentes especializados (CPU, GPU, recomp/decomp, performance, correção, auditoria). Roteamento por sinais e evidência; dependências explícitas, recuperação de referências e memória, integração opcional de logs/código/benchmark/checkpoints, relatório Markdown exportável. Agentes são módulos locais de regras, não modelos independentes. A auditoria nunca concede permissão de aplicar/publicar. Teste: `node --test tests/emulation-agents.test.js`.

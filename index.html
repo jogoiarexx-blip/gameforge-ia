@@ -295,6 +295,13 @@ Derrote o chefe.
           <div class="dev-controls"><button id="forge06-search" type="button" class="primary small">Consultar biblioteca</button></div>
           <p id="forge06-status" class="hint" role="status"></p><div id="forge06-list" class="agent01-grid"></div>
         </section></details>
+        <details class="studio-disclosure"><summary><span>ForgeMind · Aprendizado com QA</span><span class="disclosure-marker" aria-hidden="true">+</span></summary><section id="forge07-panel" class="dev-cycle" aria-label="Aprendizado com QA">
+          <div class="qa-workbench-title"><span class="eyebrow">FORGE-AI-07 / EVIDENCE</span><strong>Histórico de resultados observados</strong></div>
+          <p class="hint">Após aprovar uma melhoria, registre o resultado do QA existente e as revisões locais. Sem código, capturas ou logs brutos; o texto da instrução é salvo. Não inclua segredos. Nenhum resultado comprova sozinho que o bug foi corrigido.</p>
+          <label class="repo-source-opt"><input type="checkbox" id="forge07-enabled"> Registrar resultados de melhorias aprovadas nesta sessão</label>
+          <div class="dev-controls"><button id="forge07-refresh" type="button" class="outline small">Atualizar histórico</button><button id="forge07-export" type="button" class="outline small">Exportar evidências</button></div>
+          <p id="forge07-status" class="hint" role="status"></p><div id="forge07-list" class="agent01-grid"></div>
+        </section></details>
         <details class="studio-disclosure"><summary><span>ForgeMind · IA generativa local</span><span class="disclosure-marker" aria-hidden="true">+</span></summary><section id="forge03-panel" class="dev-cycle" aria-label="ForgeMind local">
           <div class="qa-workbench-title"><span class="eyebrow">FORGE-AI-03 / LOCAL</span><strong>Modelo de linguagem local</strong></div>
           <p class="hint">Ollama no próprio computador. Abra o Studio local. Envia somente o pedido e os trechos selecionados ao serviço local. Sem aplicação automática de código, sem API externa e sem chave.</p>
@@ -482,6 +489,7 @@ Derrote o chefe.
   <script src="./js/campaign-editor.js"></script>
   <script src="./js/forgemind-memory.js"></script>
   <script src="./js/forgemind-knowledge.js"></script>
+  <script src="./js/forgemind-evidence.js"></script>
   <script src="./js/forgemind-core.js"></script>
   <script src="./js/forgemind-local.js"></script>
   <script src="./js/forgemind-static.js"></script>

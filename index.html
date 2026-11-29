@@ -331,6 +331,19 @@ Derrote o chefe.
           <div class="dev-controls"><button id="forge10-run" type="button" class="primary small">Consultar especialistas</button><button id="forge10-export" type="button" class="outline small" disabled>Exportar plano</button></div>
           <p id="forge10-status" class="hint" role="status">Nenhum plano criado.</p><div id="forge10-result" class="agent01-grid"></div>
         </section></details>
+        <details class="studio-disclosure"><summary><span>ForgeMind · Reutilizar sistemas</span><span class="disclosure-marker" aria-hidden="true">+</span></summary><section id="forge11-panel" class="dev-cycle" aria-label="Reutilização ForgeMind">
+          <div class="qa-workbench-title"><span class="eyebrow">FORGE-AI-11 / REUSE</span><strong>Catálogo de sistemas e presets portáveis</strong></div>
+          <p class="hint">Referências externas são conceituais: não importam código nem assets. Presets transferem apenas configurações tipadas de mecânicas que já existem no runtime GameForge.</p>
+          <label>Pesquisar componentes<input id="forge11-query" maxlength="4000" placeholder="Ex.: inventário, P2P, colisões"></label>
+          <button id="forge11-search" type="button" class="outline small">Pesquisar catálogo</button><div id="forge11-refs" class="agent01-grid"></div>
+          <button id="forge11-load" type="button" class="outline small">Selecionar jogo atual</button>
+          <label>Mecânica de origem<select id="forge11-kind"></select></label>
+          <label>Fase de origem ou destino<select id="forge11-phase"></select></label>
+          <button id="forge11-copy" type="button" class="outline small" disabled>Extrair preset existente</button>
+          <label>Preset JSON<textarea id="forge11-json" maxlength="4096" rows="7"></textarea></label>
+          <div class="dev-controls"><button id="forge11-download" type="button" class="outline small">Baixar preset</button><button id="forge11-import" type="button" class="primary small" disabled>Preparar no jogo de destino</button></div>
+          <p id="forge11-status" class="hint" role="status"></p>
+        </section></details>
         <details class="studio-disclosure"><summary><span>ForgeMind · IA generativa local</span><span class="disclosure-marker" aria-hidden="true">+</span></summary><section id="forge03-panel" class="dev-cycle" aria-label="ForgeMind local">
           <div class="qa-workbench-title"><span class="eyebrow">FORGE-AI-03 / LOCAL</span><strong>Modelo de linguagem local</strong></div>
           <p class="hint">Ollama no próprio computador. Abra o Studio local. Envia somente o pedido e os trechos selecionados ao serviço local. Sem aplicação automática de código, sem API externa e sem chave.</p>
@@ -526,6 +539,7 @@ Derrote o chefe.
   <script src="./js/forgemind-mechanics.js"></script>
   <script src="./js/forgemind-performance.js"></script>
   <script src="./js/forgemind-specialists.js"></script>
+  <script src="./js/forgemind-reuse.js"></script>
   <script src="./js/app.js"></script>
   <script src="./js/visual-composer.js"></script>
   <script src="./js/engineering-workbench.js"></script>

@@ -6,4 +6,6 @@ Reproduzir: `node ai/neural/train.js` e `node --test tests/neural-network.test.j
 
 ## GF-NN-02
 
-Treino ampliado para 176 exemplos, incluindo 28 paráfrases de títulos reais de commits de cinco repositórios (catálogo em provenance.json) e exemplos manuais. Não foram lidos diffs nem executados os projetos. Mesma arquitetura, pesos novos, filtragem de termos genéricos e maior peso em trigramas. Teste antigo 29/32, novo conjunto sintético 14/24 (modelo anterior 12/24). A avaliação antiga já era conhecida e não é cega; o novo conjunto foi escrito antes do treino, não é independente por autor. Router consulta o catálogo curado e sugere áreas; não altera código. 
+Treino ampliado para 176 exemplos, incluindo 28 paráfrases de títulos reais de commits de seis repositórios (catálogo em provenance.json) e exemplos manuais. Não foram lidos diffs nem executados os projetos. Mesma arquitetura, pesos novos, filtragem de termos genéricos e maior peso em trigramas. Teste antigo 29/32, novo conjunto sintético 14/24 (modelo anterior 12/24). A avaliação antiga já era conhecida e não é cega; o novo conjunto foi escrito antes do treino, não é independente por autor. Router consulta o catálogo curado e sugere áreas; não altera código. 
+
+Atenção: no teste novo, 9/15 encaminhamentos foram corretos, contra 6/8 no baseline. Não usar classificação como autorização automática; é somente uma proposta. Não houve validação independente por usuários reais.

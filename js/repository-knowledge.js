@@ -57,6 +57,180 @@
      keywords:'grim grove survivor mapa tiles boss stage assets atlas sprite inimigo fase bioma webp',
      verified:'Código-fonte conferido via GitHub em 16/11/2026'}
   );
+  // GF-EMU-01: estudos de documentação, isolados de pedidos de jogos comuns.
+  const emulationRows=[
+  {
+    "id": "emu-core-routing",
+    "repository": "jogoiarexx-blip/Neo-multi-emulador",
+    "path": "config/cores.json",
+    "url": "https://github.com/jogoiarexx-blip/Neo-multi-emulador/blob/main/config/cores.json",
+    "category": "Emulação e recompilação",
+    "title": "Núcleos modulares e compatibilidade por plataforma",
+    "summary": "O manifesto diferencia NES JavaScript, SNES Snes9x/bsnes, GB Gambatte, GBA ARM7TDMI experimental e Arcade com backend local.",
+    "guidance": "Separar frontend, adapter, core, entrada, áudio, vídeo e persistência; selecionar por sistema e capacidades; informar dependência ausente, não chamar de incompatibilidade da ROM.",
+    "verify": "Testar roteamento de extensões, core ausente, boot com ROM de teste legal, save e controle; processo aberto não prova gameplay.",
+    "keywords": "emulacao emulador neo multi cores core gambatte mame fbneo arcade gameboy gb gbc gba nes snes retroarch backend adapter",
+    "verified": "Documento ou manifesto conferido via GitHub em 28/11/2026; não execução independente",
+    "sourceBlob": "5de62151e2231fed8c4059f59eec2523483154f2",
+    "evidenceType": "configuration",
+    "licenseStatus": "Uso conceitual; licença de redistribuição não verificada. Não copiar ROMs, BIOS, chaves, assets ou código proprietário.",
+    "application": "Referência de diagnóstico offline; não implementa um emulador, recompilador ou correção automática no GameForge."
+  },
+  {
+    "id": "emu-nes-mappers",
+    "repository": "jogoiarexx-blip/Neo-nes",
+    "path": "README.md",
+    "url": "https://github.com/jogoiarexx-blip/Neo-nes/blob/main/README.md",
+    "category": "Emulação e recompilação",
+    "title": "NES: mappers, IRQ, áudio e estado",
+    "summary": "O README descreve mappers 19 e 85, banking PRG/CHR, mirroring e IRQ, com síntese FM experimental.",
+    "guidance": "Modelar CPU, PPU, APU, barramento, mapper e relógio; versionar registradores e RAM em save states. Nunca confundir aproximação de áudio com precisão de hardware.",
+    "verify": "Usar ROMs de teste redistribuíveis; testar banking, IRQ, mirroring, áudio, rewind e restauração determinística.",
+    "keywords": "emulacao emulador nes neo nes famicom 6502 2a03 ppu apu mapper mappers namco vrc7 prg chr irq mirroring rewind",
+    "verified": "Documento ou manifesto conferido via GitHub em 28/11/2026; não execução independente",
+    "sourceBlob": "6ec03c96742dd24da9f59ee818fae3080a063b36",
+    "evidenceType": "document",
+    "licenseStatus": "Uso conceitual; licença de redistribuição não verificada. Não copiar ROMs, BIOS, chaves, assets ou código proprietário.",
+    "application": "Referência de diagnóstico offline; não implementa um emulador, recompilador ou correção automática no GameForge."
+  },
+  {
+    "id": "emu-gba-timing",
+    "repository": "jogoiarexx-blip/Neo-multi-emulador",
+    "path": "README.md",
+    "url": "https://github.com/jogoiarexx-blip/Neo-multi-emulador/blob/main/README.md",
+    "category": "Emulação e recompilação",
+    "title": "GBA: ARM/THUMB, pipeline, interrupções e vídeo",
+    "summary": "O README relata ajustes de PC arquitetural, B/BL, IRQ HLE, VBlankIntrWait, OBJ e acessos desalinhados; core experimental.",
+    "guidance": "Isolar instruções, pipeline e flags; depois mapear IRQ, DMA, temporizadores e PPU; separar erros de boot de problemas do render.",
+    "verify": "Vetores ARM/THUMB com flags e PC, IRQ/VBlank, alinhamento, sprites e boot de ROM de teste por 120 frames; não inferir campanha completa.",
+    "keywords": "emulacao emulador gba game boy advance arm thumb arm7tdmi pipeline irq vblank intrwait dma obj oam rom boot",
+    "verified": "Documento ou manifesto conferido via GitHub em 28/11/2026; não execução independente",
+    "sourceBlob": "f6cc8aefe70ec5ef2dcedbdc6fd46dcb2dd6bc9f",
+    "evidenceType": "document",
+    "licenseStatus": "Uso conceitual; licença de redistribuição não verificada. Não copiar ROMs, BIOS, chaves, assets ou código proprietário.",
+    "application": "Referência de diagnóstico offline; não implementa um emulador, recompilador ou correção automática no GameForge."
+  },
+  {
+    "id": "emu-snes-web",
+    "repository": "jogoiarexx-blip/Snes-Nova",
+    "path": "README.md",
+    "url": "https://github.com/jogoiarexx-blip/Snes-Nova/blob/main/README.md",
+    "category": "Emulação e recompilação",
+    "title": "SNES no navegador: runtime, ROM e persistência",
+    "summary": "O README documenta Snes9x, bsnes opcional, parser de ROM, IndexedDB, watchdog, runtime local/CDN e restrições COOP/COEP.",
+    "guidance": "Identificar região, mapper, SRAM, header, hash e chips especiais; manter core estável padrão e fallback explícito; verificar suporte a WASM e threads no host.",
+    "verify": "Testar ROM legal sem/com header, save SRAM, IndexedDB, cache offline, watchdog e host sem isolamento cross-origin.",
+    "keywords": "emulacao emulador snes super nintendo snes9x bsnes emulatorjs wasm coop coep rom sram header checksum indexeddb",
+    "verified": "Documento ou manifesto conferido via GitHub em 28/11/2026; não execução independente",
+    "sourceBlob": "a7b13a566c019c6984480efdf9df1b6f723dfb85",
+    "evidenceType": "document",
+    "licenseStatus": "Uso conceitual; licença de redistribuição não verificada. Não copiar ROMs, BIOS, chaves, assets ou código proprietário.",
+    "application": "Referência de diagnóstico offline; não implementa um emulador, recompilador ou correção automática no GameForge."
+  },
+  {
+    "id": "emu-snes-recomp",
+    "repository": "jogoiarexx-blip/Forja65-Portar-jogo-snes",
+    "path": "VALIDACAO.md",
+    "url": "https://github.com/jogoiarexx-blip/Forja65-Portar-jogo-snes/blob/main/VALIDACAO.md",
+    "category": "Emulação e recompilação",
+    "title": "SNES: recompilação estática e cobertura de CFG",
+    "summary": "A validação REV216 registra 746 estados observados e regressões de DMA/WRAM; não certifica campanha completa nem EXE Windows.",
+    "guidance": "Separar descoberta de blocos e estados de entrada, tradução 65C816 e runtime de hardware; usar fallback explícito para fluxo dinâmico; não confundir cobertura de CFG com port nativo completo.",
+    "verify": "Testar flags e modos M/X, bancos, branches indiretos, DMA/WRAM, comparação de estados e gameplay com referência; publicar limites.",
+    "keywords": "recomp recompilacao decomp forja65 snes 65c816 65816 cfg dma wram estados bomberman port nativo",
+    "verified": "Documento ou manifesto conferido via GitHub em 28/11/2026; não execução independente",
+    "sourceBlob": "5a831430d5d0f08dbf05517761caad0e6720f1bf",
+    "evidenceType": "document",
+    "licenseStatus": "Uso conceitual; licença de redistribuição não verificada. Não copiar ROMs, BIOS, chaves, assets ou código proprietário.",
+    "application": "Referência de diagnóstico offline; não implementa um emulador, recompilador ou correção automática no GameForge."
+  },
+  {
+    "id": "emu-ps3-bringup",
+    "repository": "jogoiarexx-blip/Twisted-Metal-ps3-recomp",
+    "path": "README.md",
+    "url": "https://github.com/jogoiarexx-blip/Twisted-Metal-ps3-recomp/blob/main/README.md",
+    "category": "Emulação e recompilação",
+    "title": "PS3: pipeline PPU/SPU e diagnóstico de boot",
+    "summary": "O README descreve lifting PPU, imagens SPU, NIDs HLE, SPURS e backend RSX/D3D12; os scripts incluem modos de diagnóstico que podem forçar estados.",
+    "guidance": "Identificar edição/hash do ELF, mapear funções/TOC/NIDs, separar PPU e SPU, rastrear mailbox, DMA e filas; comparar transições com RPCS3. Tratar forced world, autopress e stubs como diagnóstico, nunca como prova de fluxo normal.",
+    "verify": "Reproduzir boot sem flags forçadas, menu com controle real, seleção, carregamento, gameplay e retorno; medir filas e comparar checkpoints.",
+    "keywords": "ps3 twisted metal recomp recompilacao ppu spu spurs jobqueue mailbox nid hle rpcs3 elf boot menu travado deadlock",
+    "verified": "Documento ou manifesto conferido via GitHub em 28/11/2026; não execução independente",
+    "sourceBlob": "ef8719bde2556b2194682657f64fa9355dce66da",
+    "evidenceType": "document",
+    "licenseStatus": "Uso conceitual; licença de redistribuição não verificada. Não copiar ROMs, BIOS, chaves, assets ou código proprietário.",
+    "application": "Referência de diagnóstico offline; não implementa um emulador, recompilador ou correção automática no GameForge."
+  },
+  {
+    "id": "emu-ps3-render",
+    "repository": "jogoiarexx-blip/Infamous-Festival-blood-recomp",
+    "path": "README.md",
+    "url": "https://github.com/jogoiarexx-blip/Infamous-Festival-blood-recomp/blob/main/README.md",
+    "category": "Emulação e recompilação",
+    "title": "PS3: RSX, shaders, cores e render targets",
+    "summary": "O README de 28/11 relata cena verde localizada no terceiro alvo da geometria, sem comparação do alvo com RPCS3 nem correção.",
+    "guidance": "Capturar a mesma cena e passagem no runtime e no RPCS3; comparar formatos, swizzle, endian, bindings de textura, MRT, constantes e shaders; localizar primeira divergência, não aplicar filtro global.",
+    "verify": "Verificar buffers intermediários e imagem final, materiais translúcidos, diferentes cenas; validar controle e gameplay separadamente.",
+    "keywords": "ps3 infamous festival blood recomp rpcs3 rsx shader shaders render target mrt textura verde amarelo cor swizzle d3d12",
+    "verified": "Documento ou manifesto conferido via GitHub em 28/11/2026; não execução independente",
+    "sourceBlob": "c548f4c4f04497fa414d718ce770495fe3909488",
+    "evidenceType": "document",
+    "licenseStatus": "Uso conceitual; licença de redistribuição não verificada. Não copiar ROMs, BIOS, chaves, assets ou código proprietário.",
+    "application": "Referência de diagnóstico offline; não implementa um emulador, recompilador ou correção automática no GameForge."
+  },
+  {
+    "id": "emu-perf-evidence",
+    "repository": "jogoiarexx-blip/Infamous-Festival-blood-recomp",
+    "path": "CODEX_DESEMPENHO_RECOMP.md",
+    "url": "https://github.com/jogoiarexx-blip/Infamous-Festival-blood-recomp/blob/main/CODEX_DESEMPENHO_RECOMP.md",
+    "category": "Emulação e recompilação",
+    "title": "Recomp: medir CPU/GPU e sincronização sem mascarar bugs",
+    "summary": "O relatório distingue flip solicitado, chamadas de render, instrumentação e FPS de apresentação; uma pausa artificial piorou o teste e foi descartada.",
+    "guidance": "Perfilar espera de PPU/SPU, filas e GPU/fences; usar decompilação focal para confirmar contratos; otimizar hotpaths com equivalência e fallback por ISA. Priorizar CPUs antigas e GPU GTX 1050 como alvo de teste, não como desempenho comprovado.",
+    "verify": "Executar três runs pareadas sem sonda, mesma cena e input, medir FPS apresentado, 1% low, p95 e avanço real; conferir imagem e save antes de aceitar ganho.",
+    "keywords": "recomp emulacao ps3 infamous fps desempenho cpu gpu gtx 1050 avx2 sse fma flip profiling profiler gargalo stutter benchmark sincronizacao",
+    "verified": "Documento ou manifesto conferido via GitHub em 28/11/2026; não execução independente",
+    "sourceBlob": "4e671a792a1a15b75f0a5d240d02d326719dc883",
+    "evidenceType": "document",
+    "licenseStatus": "Uso conceitual; licença de redistribuição não verificada. Não copiar ROMs, BIOS, chaves, assets ou código proprietário.",
+    "application": "Referência de diagnóstico offline; não implementa um emulador, recompilador ou correção automática no GameForge."
+  },
+  {
+    "id": "emu-ps2-render",
+    "repository": "jogoiarexx-blip/Recomp-vcs",
+    "path": "docs/PROGRESS.md",
+    "url": "https://github.com/jogoiarexx-blip/Recomp-vcs/blob/main/docs/PROGRESS.md",
+    "category": "Emulação e recompilação",
+    "title": "PS2: EE, IOP, VU, GS e compatibilidade de GPU",
+    "summary": "O relatório descreve VIF/GIF, CLUT, DMA, VU e GS; registra problemas de TDR em GPUs Pascal com backend opt-in.",
+    "guidance": "Separar EE/IOP/VU, GS, SPU2, VFS e memory card; investigar formatos, alinhamento, limites de DMA e profundidade antes de trocar shaders; oferecer backend alternativo e fallback para GPU antiga.",
+    "verify": "Testar entrada, cena 3D, texturas, áudio, saves reais, cadeia DMA longa e GPU Pascal; VBlank não é FPS apresentado.",
+    "keywords": "ps2 recomp vice city stories vcs pcsx2 emotion engine ee iop vu0 vu1 gs vif gif clut dma spu2 pascal tdr memory card",
+    "verified": "Documento ou manifesto conferido via GitHub em 28/11/2026; não execução independente",
+    "sourceBlob": "66a399ed9c25057313fb99d7bc9b60ee7c3f2ee6",
+    "evidenceType": "document",
+    "licenseStatus": "Uso conceitual; licença de redistribuição não verificada. Não copiar ROMs, BIOS, chaves, assets ou código proprietário.",
+    "application": "Referência de diagnóstico offline; não implementa um emulador, recompilador ou correção automática no GameForge."
+  },
+  {
+    "id": "emu-gba-hybrid",
+    "repository": "jogoiarexx-blip/Crash-Native-Windows.",
+    "path": "README.md",
+    "url": "https://github.com/jogoiarexx-blip/Crash-Native-Windows./blob/main/README.md",
+    "category": "Emulação e recompilação",
+    "title": "Port híbrido: tradução e reconstrução não são equivalentes",
+    "summary": "O README distingue motor reconstruído, tradução ARM/Thumb experimental e alvo híbrido ainda sem validação Windows completa.",
+    "guidance": "Preservar identidade das versões, separar contratos de física/save/input e só compartilhar módulos quando equivalência for demonstrada. Manter ROM local e builds independentes.",
+    "verify": "Testar build nativa, boot, fase completa, estados equivalentes e saves; não chamar seletor de dois motores de integração híbrida completa.",
+    "keywords": "crash gba recomp decomp port hibrido hybrid arm thumb traducao reconstrucao nativo windows rom",
+    "verified": "Documento ou manifesto conferido via GitHub em 28/11/2026; não execução independente",
+    "sourceBlob": "3488966c3ca91cc67747fd27ab07a191aba96422",
+    "evidenceType": "document",
+    "licenseStatus": "Uso conceitual; licença de redistribuição não verificada. Não copiar ROMs, BIOS, chaves, assets ou código proprietário.",
+    "application": "Referência de diagnóstico offline; não implementa um emulador, recompilador ou correção automática no GameForge."
+  }
+];
+  rows.push(...emulationRows);
   const studied=root.GameForgeRepositoryLessons||(typeof require==='function'?require('./repository-lessons'):null);
   if(studied)rows.push(...studied.entries);
   const stop=new Set('para como com que uma uns umas por seu sua seus suas meu meus jogo jogos criar crie faca fazer colocar quero vamos mais menos de do da das dos em no na nos nas o a os as um e ou ser ter ele ela'.split(' '));
@@ -77,6 +251,7 @@
   };
   function rank(query,limit=5,pinned=[]){
     const text=norm(String(query||'').slice(0,70000));const q=words(text);
+    const emulationScope=/\b(?:emul(?:ador(?:es)?|acao|ar)|recomp(?:ilacao|ilar)?|decomp(?:ilacao|ilar)?|rpcs3|pcsx2|emulatorjs|snes9x|bsnes|forja65|neo nes|neo multi|ps[123]|playstation|65c816|65816|arm7tdmi|arm thumb|mapper(?:s)?|spurs|spu|rsx|vif|vu1|gambatte|fbneo|mame|gba|game boy advance|roms?|twisted metal|festival of blood|vice city stories)\b/.test(text);
     const pinnedIds=[...new Set((Array.isArray(pinned)?pinned:[]).filter(x=>typeof x==='string'))].slice(0,8);
     const byId=new Map(rows.map(r=>[r.id,r]));
     const chosen=pinnedIds.map(id=>byId.get(id)).filter(Boolean).slice(0,limit);
@@ -89,7 +264,7 @@
       for(let i=0;i<tokens.length-1;i++)if(tokens[i].length>=3&&tokens[i+1].length>=3&&tag.includes(tokens[i]+' '+tokens[i+1]))result+=7;
       return result;
     }
-    return chosen.concat(rows.filter(p=>!used.has(p.id)).map(p=>({p,score:score(p)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.p.id.localeCompare(b.p.id)).slice(0,Math.max(0,limit-chosen.length)).map(x=>x.p));
+    return chosen.concat(rows.filter(p=>!used.has(p.id)&&(emulationScope||!p.id.startsWith('emu-'))).map(p=>({p,score:score(p)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.p.id.localeCompare(b.p.id)).slice(0,Math.max(0,limit-chosen.length)).map(x=>x.p));
   }
   function learningPlan(query,limit=4){
     return {version:1,method:'Catálogo curado e busca lexical; não fine-tuning de modelo externo',

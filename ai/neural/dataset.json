@@ -1,0 +1,178 @@
+{
+  "gameplay": [
+    [
+      "aumentar a quantidade de inimigos na fase",
+      "criar uma missão de sobrevivência",
+      "adicionar novos chefes e ataques",
+      "melhorar a movimentação do personagem",
+      "balancear dano e vida dos inimigos",
+      "criar inventário com crafting",
+      "implementar combate corpo a corpo",
+      "adicionar missões e recompensas",
+      "melhorar física da bola e passes",
+      "criar habilidades e evolução do jogador",
+      "adicionar patrulha para inimigos",
+      "ajustar dificuldade do chefe"
+    ],
+    [
+      "quero mais inimigos e ondas",
+      "crie uma missão de coleta",
+      "melhore o combate do jogador",
+      "adicione habilidades para o personagem"
+    ]
+  ],
+  "graphics": [
+    [
+      "melhorar iluminação e sombras",
+      "texturas borradas no cenário",
+      "corrigir shader de material",
+      "adicionar reflexos na água",
+      "melhorar qualidade gráfica",
+      "modelo glb com textura faltando",
+      "criar céu noturno com lua",
+      "ajustar câmera e efeitos visuais",
+      "melhorar HUD e menus",
+      "personagem com animação em pose T",
+      "corrigir cores do renderizador",
+      "adicionar luzes nos faróis"
+    ],
+    [
+      "as sombras do cenário estão ruins",
+      "o material está com cor errada",
+      "quero melhorar as texturas dos prédios",
+      "a interface visual precisa de um menu"
+    ]
+  ],
+  "performance": [
+    [
+      "aumentar FPS em hardware fraco",
+      "reduzir uso de CPU e GPU",
+      "otimizar renderização para GTX 1050",
+      "reduzir draw calls",
+      "medir frame time e gargalos",
+      "implementar LOD e culling",
+      "diminuir alocação de memória por quadro",
+      "otimizar processamento de partículas",
+      "melhorar desempenho no celular",
+      "reduzir travadas durante carregamento",
+      "usar cache para melhorar FPS",
+      "medir custo de cada função com profiler"
+    ],
+    [
+      "o jogo perde FPS em placas antigas",
+      "reduzir gargalo da CPU",
+      "otimize draw calls e frame time",
+      "o celular sofre com baixo desempenho"
+    ]
+  ],
+  "save": [
+    [
+      "salvar progresso da campanha",
+      "checkpoint não restaura vida",
+      "persistir inventário no save",
+      "carregar jogo salvo",
+      "corrigir perda do progresso",
+      "adicionar salvamento automático",
+      "restaurar inimigos após carregar",
+      "migrar versão do arquivo de save",
+      "guardar posição do jogador",
+      "corrigir checkpoint intermediário",
+      "validar dados de salvamento",
+      "recuperar estado da missão salva"
+    ],
+    [
+      "o save não guarda a vida",
+      "carregar checkpoint da campanha",
+      "perdi o progresso depois de fechar",
+      "salvar posição e inventário"
+    ]
+  ],
+  "network": [
+    [
+      "corrigir multiplayer P2P",
+      "sincronizar jogadores pela rede",
+      "reduzir latência do multiplayer",
+      "implementar reconexão WebRTC",
+      "corrigir desync entre clientes",
+      "enviar estado pela data channel",
+      "simular perda de pacotes",
+      "interpolar posição do jogador remoto",
+      "sincronizar inventário online",
+      "criar lobby e sala multiplayer",
+      "validar autoridade do host",
+      "corrigir conexão entre dois jogadores"
+    ],
+    [
+      "o P2P desconecta durante partida",
+      "dois clientes ficam dessincronizados",
+      "melhore a latência da rede",
+      "a sala multiplayer não conecta"
+    ]
+  ],
+  "emulation": [
+    [
+      "investigar travamento no boot do recomp",
+      "comparar registradores do RPCS3",
+      "analisar instruções MIPS e ARM",
+      "diagnosticar mailbox SPU",
+      "comparar memória do emulador",
+      "rastrear divergência PPU RSX",
+      "analisar descompilação do binário",
+      "identificar instrução não traduzida",
+      "corrigir semáforo no recomp",
+      "comparar trace de execução do original",
+      "investigar interpretação de opcode",
+      "analisar fila de jobs SPU"
+    ],
+    [
+      "o recomp trava antes do menu",
+      "compare a trace do emulador RPCS3",
+      "a mailbox do SPU não responde",
+      "investigue divergência de registradores MIPS"
+    ]
+  ],
+  "code": [
+    [
+      "corrigir erro undefined no javascript",
+      "investigar exceção TypeError",
+      "resolver import quebrado",
+      "corrigir referência nula",
+      "analisar dependência circular",
+      "encontrar função não definida",
+      "corrigir erro de sintaxe",
+      "refatorar arquivo javascript enorme",
+      "separar módulos do código",
+      "corrigir falha de compilação",
+      "identificar erro no stack trace",
+      "resolver módulo não encontrado"
+    ],
+    [
+      "está dando ReferenceError no código",
+      "a função não foi definida",
+      "o import do módulo falhou",
+      "refatore o javascript em módulos"
+    ]
+  ],
+  "other": [
+    [
+      "qual é o horário do ônibus",
+      "escreva uma mensagem de aniversário",
+      "qual receita de bolo de chocolate",
+      "traduza esta frase para inglês",
+      "quem venceu a eleição",
+      "conte uma piada",
+      "qual preço da gasolina",
+      "recomende um filme",
+      "bom dia tudo bem",
+      "qual é a previsão do tempo",
+      "explique o sistema solar",
+      "quanto custa uma passagem"
+    ],
+    [
+      "me diga uma receita de pão",
+      "qual o horário do trem",
+      "conte uma história de Natal",
+      "qual filme devo assistir"
+    ]
+  ]
+}

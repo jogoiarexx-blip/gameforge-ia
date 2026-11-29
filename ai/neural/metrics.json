@@ -1,0 +1,67 @@
+{
+  "train": {
+    "n": 96,
+    "correct": 96,
+    "accuracy": 1,
+    "accepted": 84,
+    "acceptedCorrect": 84,
+    "errors": []
+  },
+  "holdout": {
+    "n": 32,
+    "correct": 23,
+    "accuracy": 0.71875,
+    "accepted": 18,
+    "acceptedCorrect": 17,
+    "errors": [
+      {
+        "text": "quero mais inimigos e ondas",
+        "expected": "gameplay",
+        "predicted": "graphics"
+      },
+      {
+        "text": "melhore o combate do jogador",
+        "expected": "gameplay",
+        "predicted": "other"
+      },
+      {
+        "text": "adicione habilidades para o personagem",
+        "expected": "gameplay",
+        "predicted": "other"
+      },
+      {
+        "text": "a interface visual precisa de um menu",
+        "expected": "graphics",
+        "predicted": "other"
+      },
+      {
+        "text": "o save não guarda a vida",
+        "expected": "save",
+        "predicted": "other"
+      },
+      {
+        "text": "o P2P desconecta durante partida",
+        "expected": "network",
+        "predicted": "performance"
+      },
+      {
+        "text": "melhore a latência da rede",
+        "expected": "network",
+        "predicted": "other"
+      },
+      {
+        "text": "o recomp trava antes do menu",
+        "expected": "emulation",
+        "predicted": "other"
+      },
+      {
+        "text": "o import do módulo falhou",
+        "expected": "code",
+        "predicted": "other"
+      }
+    ]
+  },
+  "seed": 19371,
+  "epochs": 120,
+  "parameters": 7868
+}

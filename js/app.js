@@ -4,6 +4,7 @@
   const $=id=>document.getElementById(id);
   const state={files:{},spec:null,selected:null,mode:'offline',generation:0};
   const allowed=GameForgeProject.allowedFiles;
+  GameForgeForgeMechanics.mount($('forge08-panel'),()=>({instruction:$('instruction').value.trim(),spec:state.spec,files:state.files}),stageForgeMechanic);
   GameForgeForgeEvidence.mount($('forge07-panel'));
   const forgeQaEvidence=new WeakMap();let forgePreviewSnapshot=null;
   GameForgeForgeKnowledge.mount($('forge06-panel'));
@@ -804,6 +805,16 @@ ${$('gdd').value.slice(task.start,task.end).slice(0,1400)}${task.notes?'\n\nNota
       feedback('Proposta preparada. Confira a lista de arquivos e clique em Aprovar e testar ou Descartar.');
     }catch(e){feedback('Falha na melhoria: '+(e.name==='AbortError'?'API excedeu tempo limite':e.message),true);log('[Evolução] '+e.message);}
     finally{$('improve').disabled=!!stagedImprovement||!state.files['game.js'];status(state.files['game.js']?'Prévia disponível':'Pronto para criar');}
+  }
+  function stageForgeMechanic(result,input,baseline){
+    if(stagedImprovement||qaState.candidate||projectOperations||gf15Running||gf16Running||gf17Running)throw Error('Conclua as operações e propostas pendentes.');
+    if(state.files['game.js']!==baseline||$('instruction').value.trim()!==input.instruction)throw Error('Projeto ou instrução mudou.');
+    stagedImprovement={candidate:result.candidate,output:{spec:result.spec},planned:null,instruction:input.instruction,activeTaskId:null,forgeRepair:true,baseline};
+    $('dev-candidate-summary').textContent='ForgeMind: '+result.title+(result.phase===null?' · global':' · fase '+(result.phase+1))+'. Nada aplicado. Faça backup do save. Testes específicos: '+result.checks.join('; ');
+    $('dev-candidate-diff').textContent=GameForgeStudioOrchestrator.preview(result.candidate,state.files);
+    $('dev-candidate').hidden=false;
+    const section=$('dev-candidate').closest('details');if(section)section.open=true;
+    $('improve').disabled=true;$('dev-candidate').scrollIntoView({block:'nearest'});
   }
   function stageForgeRepair(result,input,baseline){
     if(stagedImprovement||qaState.candidate||projectOperations||gf15Running||gf16Running||gf17Running)throw Error('Conclua as operações e propostas pendentes.');

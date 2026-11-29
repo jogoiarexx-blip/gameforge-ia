@@ -302,6 +302,17 @@ Derrote o chefe.
           <div class="dev-controls"><button id="forge07-refresh" type="button" class="outline small">Atualizar histórico</button><button id="forge07-export" type="button" class="outline small">Exportar evidências</button></div>
           <p id="forge07-status" class="hint" role="status"></p><div id="forge07-list" class="agent01-grid"></div>
         </section></details>
+        <details class="studio-disclosure"><summary><span>ForgeMind · Mecânicas jogáveis</span><span class="disclosure-marker" aria-hidden="true">+</span></summary><section id="forge08-panel" class="dev-cycle" aria-label="Mecânicas ForgeMind">
+          <div class="qa-workbench-title"><span class="eyebrow">FORGE-AI-08 / MECHANICS</span><strong>Compor mecânicas compatíveis</strong></div>
+          <p class="hint">Configura contratos já presentes no runtime 3D, sem reescrever o motor ou gerar código arbitrário. Faça backup do save antes de mudar regras da campanha. QA e teste específico continuam obrigatórios.</p>
+          <div class="dev-controls"><button id="forge08-load" type="button" class="outline small">Detectar mecânicas do jogo atual</button></div>
+          <label>Mecânica<select id="forge08-template"></select></label>
+          <label>Fase<select id="forge08-phase" disabled></select></label>
+          <label><span id="forge08-value-label">Parâmetro</span><input id="forge08-value" type="number" step="1" disabled></label>
+          <p id="forge08-checks" class="hint"></p>
+          <div class="dev-controls"><button id="forge08-stage" type="button" class="primary small" disabled>Preparar mecânica</button></div>
+          <p id="forge08-status" class="hint" role="status">Gere ou restaure um jogo.</p>
+        </section></details>
         <details class="studio-disclosure"><summary><span>ForgeMind · IA generativa local</span><span class="disclosure-marker" aria-hidden="true">+</span></summary><section id="forge03-panel" class="dev-cycle" aria-label="ForgeMind local">
           <div class="qa-workbench-title"><span class="eyebrow">FORGE-AI-03 / LOCAL</span><strong>Modelo de linguagem local</strong></div>
           <p class="hint">Ollama no próprio computador. Abra o Studio local. Envia somente o pedido e os trechos selecionados ao serviço local. Sem aplicação automática de código, sem API externa e sem chave.</p>
@@ -494,6 +505,7 @@ Derrote o chefe.
   <script src="./js/forgemind-local.js"></script>
   <script src="./js/forgemind-static.js"></script>
   <script src="./js/forgemind-repair.js"></script>
+  <script src="./js/forgemind-mechanics.js"></script>
   <script src="./js/app.js"></script>
   <script src="./js/visual-composer.js"></script>
   <script src="./js/engineering-workbench.js"></script>

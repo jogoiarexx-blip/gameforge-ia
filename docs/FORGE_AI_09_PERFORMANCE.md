@@ -1,0 +1,7 @@
+# FORGE-AI-09 — Otimização inteligente
+
+Medição de leitura da prévia 3D ativa por nove consultas inspect, oito janelas de aproximadamente 400 ms após três segundos de preparação. Usa contador de quadros do runtime e tempo real; mediana/min das janelas não são FPS instantâneo ou 1% low. Coleta draw calls, triângulos, geometria e pixel ratio informado pelo runtime. Rejeita pausa, erro de runtime, mudança de fase, prévia, projeto ou visibilidade. Sem alterar entrada, reiniciar jogo ou acessar armazenamento da partida. Referência permanece em memória da sessão. Comparação exige mesma identidade, geração, viewport, fase, gênero e modo de renderização; não controla posição, carga, temperatura, frequência ou hardware. Recomendações de draw calls e triângulos são limiares heurísticos, não diagnóstico de gargalo. Não mede RAM/VRAM/GPU.
+
+Dois perfis gráficos configuráveis para runtime compatível: leve e equilibrado. Mantém física, mapa e entidades; altera apenas qualidade/sombras nos campos existentes do GAME_SPEC. Gera proposta revisável pelo fluxo de aprovação/QA anterior. O perfil leve pode reduzir detalhe visual. Sem ganho de FPS garantido; medir antes/depois e desfazer se necessário.
+
+Correção de integração: aprovação já roda dentro de projectOperation; o guard de ForgeMind não deve bloquear a própria operação. Mantém verificação de conflito e operações externas. Testes: node --test tests/forgemind-performance.test.js. Cenários sintéticos não equivalem a benchmark real; validar interface e jogo ativo em navegador.

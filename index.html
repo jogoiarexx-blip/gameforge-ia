@@ -313,6 +313,15 @@ Derrote o chefe.
           <div class="dev-controls"><button id="forge08-stage" type="button" class="primary small" disabled>Preparar mecânica</button></div>
           <p id="forge08-status" class="hint" role="status">Gere ou restaure um jogo.</p>
         </section></details>
+        <details class="studio-disclosure"><summary><span>ForgeMind · Otimização inteligente</span><span class="disclosure-marker" aria-hidden="true">+</span></summary><section id="forge09-panel" class="dev-cycle" aria-label="Desempenho ForgeMind">
+          <div class="qa-workbench-title"><span class="eyebrow">FORGE-AI-09 / PERFORMANCE</span><strong>Telemetria e perfis de desempenho</strong></div>
+          <p class="hint">Inicie a partida 3D na prévia. A medição não reinicia nem controla o jogo. Após clicar, retome a partida se necessário e mantenha a mesma fase ativa. Compare condições semelhantes. Não mede RAM, VRAM ou tempo de GPU diretamente.</p>
+          <label>Meta de FPS<select id="forge09-target"><option value="30">30 FPS</option><option value="60">60 FPS</option></select></label>
+          <div class="dev-controls"><button id="forge09-measure" type="button" class="primary small">Medir prévia</button><button id="forge09-baseline" type="button" class="outline small" disabled>Guardar referência</button><button id="forge09-compare" type="button" class="outline small" disabled>Comparar</button></div>
+          <label>Perfil para proposta<select id="forge09-profile"><option value="light">Leve · resolução e sombras reduzidas</option><option value="balanced">Equilibrado · sombras e qualidade média</option></select></label>
+          <button id="forge09-stage" type="button" class="outline small" disabled>Preparar otimização revisável</button>
+          <p id="forge09-status" class="hint" role="status"></p><pre id="forge09-report" class="dev-plan" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
+        </section></details>
         <details class="studio-disclosure"><summary><span>ForgeMind · IA generativa local</span><span class="disclosure-marker" aria-hidden="true">+</span></summary><section id="forge03-panel" class="dev-cycle" aria-label="ForgeMind local">
           <div class="qa-workbench-title"><span class="eyebrow">FORGE-AI-03 / LOCAL</span><strong>Modelo de linguagem local</strong></div>
           <p class="hint">Ollama no próprio computador. Abra o Studio local. Envia somente o pedido e os trechos selecionados ao serviço local. Sem aplicação automática de código, sem API externa e sem chave.</p>
@@ -506,6 +515,7 @@ Derrote o chefe.
   <script src="./js/forgemind-static.js"></script>
   <script src="./js/forgemind-repair.js"></script>
   <script src="./js/forgemind-mechanics.js"></script>
+  <script src="./js/forgemind-performance.js"></script>
   <script src="./js/app.js"></script>
   <script src="./js/visual-composer.js"></script>
   <script src="./js/engineering-workbench.js"></script>

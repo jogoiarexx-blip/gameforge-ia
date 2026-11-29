@@ -31,6 +31,16 @@
   }
   const shooterExamples={"navinha":"# ARMADA DO ECLIPSE\n\n## Visão geral\nJogo de navinha espacial shoot em up vertical com chefes e armas evolutivas.\n\n## Mecânicas\n- Controlar nave com WASD/setas e atirar com espaço\n- Três níveis de arma, escudo, cura, créditos e power-ups\n- Ondas de inimigos com formações lineares, V e zigzag\n- Padrões de tiros inimigos e chefe de várias fases\n- Controles touch para celular, pausa e HUD\n\n## Fase 1 — Patrulha Estelar\nInimigos scouts em linha e formação V; chefe Sentinela Zero.\n\n## Fase 2 — Cinturão de Meteoros\nOndas zigzag e escolta com invasores resistentes.\n\n## Fase 3 — Núcleo Escarlate\nEnfrentar chefe final com três padrões de ataques.\n","neon":"# NEON SKY: O ÚLTIMO PILOTO\n\n## Visão geral\nShoot em up de nave cyberpunk com cidade neon, disparos luminosos e ondas de inimigos.\n\n## Mecânicas\n- Piloto da nave pode mover-se em quatro direções, atirar e usar escudo\n- Inimigos em linha, V, zigzag, cruzamento e enxame\n- Chefes com múltiplas etapas e dificuldade crescente\n- Melhorias de armas e power-ups\n- Qualidade gráfica adaptativa, partículas limitadas, áudio e controles touch\n\n## Fase 1 — Cidade Neon\nCombates sobre os prédios luminosos contra patrulhas.\n\n## Fase 2 — Estação Orbital\nOndas de escolta e franco-atiradores mecânicos.\n\n## Fase 3 — Núcleo Neon\nDerrote APEX OMEGA após o último enxame.\n","dragao":"# DRAGÕES DO CREPÚSCULO\n\n## Visão geral\nJogo de dragão voador no estilo Dragon Fury, shoot em up vertical, com magia e chefes.\n\n## Mecânicas\n- Dragão ataca com rajadas de fogo evolutivas\n- Ondas de águias, harpias e dragões inimigos\n- Inimigos com movimento zigzag, onda, escolta e tiros direcionados\n- Power-ups de energia, escudo e fogo\n- Chefes com etapas de batalha, pausa e controles touch\n\n## Fase 1 — Céu Sereno\nEnfrentar águias e caçadores do vale.\n\n## Fase 2 — Tempestade Iminente\nHarpias e dragões elementais cercam o herói.\n\n## Fase 3 — Fúria Ardente\nO Guardião Ancestral aparece com três fases de ataque.\n"};
   const repoKnowledge=globalThis.GameForgeRepoKnowledge;
+  // Explicit, bounded read-only handoff; no mutation of generated files.
+  document.addEventListener('gameforge:ai-request-project',()=>{
+    const files=Object.create(null);let size=0,omitted=0;
+    for(const [path,value] of Object.entries(state.files)){
+      if(!/\.(?:js|mjs|cjs|ts|json|html|css|cpp|cc|cxx|c|h|hpp|py|s|asm)$/i.test(path)||typeof value!=='string'||value.length>200000||Object.keys(files).length>=30||size+value.length>200000){omitted++;continue;}
+      files[path]=value;size+=value.length;
+    }
+    document.dispatchEvent(new CustomEvent('gameforge:ai-project-context',{detail:{name:projectName(),instruction:$('instruction').value.slice(0,4000),files,omitted}}));
+  });
+
   let pinnedReferences=[];
   function references(){
     return repoKnowledge.rank($('instruction').value+'\n'+$('gdd').value,5,pinnedReferences);
@@ -414,7 +424,7 @@ ${$('gdd').value.slice(task.start,task.end).slice(0,1400)}${task.notes?'\n\nNota
     const ready=keys.length>0;
     stageEditorRender();
     if(roadmapTasks.length)roadmapRender();
-    $('improve').disabled=!Boolean(state.files['game.js']);$('undo-improvement').disabled=devHistory.length===0;
+    $('improve').disabled=!!stagedImprovement||!Boolean(state.files['game.js']);$('undo-improvement').disabled=devHistory.length===0;
     $('export').disabled=!ready;$('export-top').disabled=!ready;$('html-export').disabled=!ready;$('rerun').disabled=!ready;$('open-game').disabled=!ready;
   }
   function selectFile(name){
@@ -765,7 +775,7 @@ ${$('gdd').value.slice(task.start,task.end).slice(0,1400)}${task.notes?'\n\nNota
     try{
       if(state.mode==='offline'){
         output=GameForgeDevelopment.modify(state.files,state.spec,planned);
-        if(!output.changed){feedback('O modo sem IA não reconheceu uma alteração implementável. Use IA para esse pedido.',true);log('[Motor] Nenhum arquivo sobrescrito. '+output.pending.join('; '));return;}
+        if(!output.changed){feedback('O assistente local não reconheceu uma alteração implementável para este motor. Seu jogo foi preservado. Escolha uma sugestão compatível ou configure IA externa para pedidos livres.',true);log('[Motor] Nenhum arquivo sobrescrito. '+output.pending.join('; '));return;}
       }else{
         const ctrl=new AbortController();const timeout=setTimeout(()=>ctrl.abort(),900000);
         const payload={model:$('model').value.trim(),gdd:$('gdd').value,instruction,
@@ -1445,7 +1455,7 @@ ${$('gdd').value.slice(task.start,task.end).slice(0,1400)}${task.notes?'\n\nNota
     });
   }
   for(const id of ['game-dimension','game-style','game-theme','game-world-size','game-quality','game-graphics-2d','game-visual-style'])$(id).addEventListener('change',()=>{if(id==='game-dimension')renderStyles();analyze();saveState();});
-  $('generate').addEventListener('click',()=>projectOperation(generate));
+  $('generate').addEventListener('click',()=>{if(state.files['game.js']&&!window.confirm('Criar um NOVO jogo substitui o projeto atual. Para manter seu jogo, cancele e use Melhorar jogo ou Ampliar jogo. Você baixou um backup?'))return;projectOperation(generate);});
   $('rerun').addEventListener('click',runPreview);
   $('apply-edit').addEventListener('click',applyEdit);
   $('export').addEventListener('click',()=>projectOperation(downloadZip));$('export-top').addEventListener('click',()=>projectOperation(downloadZip));$('html-export').addEventListener('click',()=>projectOperation(downloadHtml));

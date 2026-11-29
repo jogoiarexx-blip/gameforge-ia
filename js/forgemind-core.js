@@ -15,10 +15,12 @@ function evaluate(input={},deps={}){
  const pending=Array.from(new Set(plan.pending||[]));
  const restrictions=route.restrictions||[],protectedFiles=route.protectedFiles||[];
  const references=knowledge.learningPlan(instruction,4).references;
+ const library=root.GameForgeForgeKnowledge||(typeof require==='function'?require('./forgemind-knowledge'):null);
+ const techniques=library?library.search(instruction,{limit:4}):[];
  const hasLocal=!!plan.supported&&tasks.some(t=>t.possible);
  const next=restrictions.length||protectedFiles.length?'REVIEW_REQUIRED':hasLocal&&!pending.length&&tasks.every(t=>t.possible)?'LOCAL_CANDIDATE':hasLocal?'PARTIAL_REVIEW':'EXTERNAL_OR_MANUAL';
  const reasons={REVIEW_REQUIRED:'Há restrições explícitas: revise o escopo antes de preparar qualquer proposta.',LOCAL_CANDIDATE:'Há regras locais compatíveis; prepare uma proposta no motor de evolução e revise o diff.',PARTIAL_REVIEW:'Apenas parte do pedido parece coberta; divida o trabalho e revise.',EXTERNAL_OR_MANUAL:'O motor local não identificou uma alteração suportada; encaminhe manualmente para um especialista.'};
- return {version:1,checkpoint:'FORGE-AI-01',mode:'DETERMINISTIC_ADVISORY',next,reason:reasons[next],tasks,pending,restrictions,protectedFiles,references,tests:plan.tests||[],execution:'NOT_RUN',approvalRequired:true};
+ return {version:1,checkpoint:'FORGE-AI-01',mode:'DETERMINISTIC_ADVISORY',next,reason:reasons[next],tasks,pending,restrictions,protectedFiles,references,techniques,tests:plan.tests||[],execution:'NOT_RUN',approvalRequired:true};
 }
 function mount(panel,getInput){
  if(!panel)return;
@@ -36,6 +38,9 @@ function mount(panel,getInput){
    add('strong','Referências do catálogo (não aplicadas)');
    if(!r.references.length)add('p','Nenhuma referência correspondente.');
    for(const ref of r.references){add('p',ref.title+' · '+ref.repository+'/'+ref.path+' — '+ref.lesson);add('p','Verificar: '+ref.verify);}
+   add('strong','Biblioteca de programação (não aplicada)');
+   for(const t of r.techniques){add('p',t.title+' — '+t.solution);add('p','Teste: '+t.verify+' | Limite: '+t.limits);}
+   if(!r.techniques.length)add('p','Nenhuma técnica correspondente.');
    add('strong','Memória de soluções revisadas (não aplicadas)');
    try{
     const matches=root.GameForgeForgeMemory?.open(root.localStorage).search(getInput().instruction,4)||[];

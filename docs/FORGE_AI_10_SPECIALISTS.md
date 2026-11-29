@@ -1,0 +1,5 @@
+# FORGE-AI-10 — Especialistas internos
+
+Nove especialistas determinísticos e um coordenador. Seleção automática por termos positivos do pedido e log ou escolha manual; QA acompanha especialidades escolhidas. Compartilha catálogo, diagnóstico lexical, contratos de mecânicas e observações de QA. Proteções do roteador aparecem no plano; candidatos de correção não incluem arquivos protegidos. Exportação JSON e atalhos para ferramentas existentes. Funciona offline sem Ollama.
+
+Especialistas executam consultas de leitura e planejamento, não são LLMs independentes, não fazem alterações, não executam testes nem recompilam. Emulação gera orientação e referências/encaminhamento conceitual ao laboratório ai/emulation que está em desenvolvimento paralelo na main; não importa ou invoca esse laboratório nesta branch. Não inclui arquivos novos de P2P, esportes ou emulação da main; preservar na integração. Seleção lexical e negações simples não compreendem todas as instruções. Revisar antes de utilizar resultados; nenhum plano comprova correção. Testes: node --test tests/forgemind-specialists.test.js. Próxima etapa: reutilização de sistemas com contratos e procedência.

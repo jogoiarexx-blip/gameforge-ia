@@ -322,6 +322,15 @@ Derrote o chefe.
           <button id="forge09-stage" type="button" class="outline small" disabled>Preparar otimização revisável</button>
           <p id="forge09-status" class="hint" role="status"></p><pre id="forge09-report" class="dev-plan" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
         </section></details>
+        <details class="studio-disclosure"><summary><span>ForgeMind · Especialistas internos</span><span class="disclosure-marker" aria-hidden="true">+</span></summary><section id="forge10-panel" class="dev-cycle" aria-label="Especialistas ForgeMind">
+          <div class="qa-workbench-title"><span class="eyebrow">FORGE-AI-10 / SPECIALISTS</span><strong>Coordenador de especialistas estáticos</strong></div>
+          <p class="hint">Distribui a análise por regras e consulta módulos internos. Não executa agentes externos, recompilação, testes nem alterações de código. Revise os planos antes de abrir as ferramentas.</p>
+          <label>Pedido<textarea id="forge10-query" maxlength="4000" rows="3" placeholder="Ex.: corrigir colisão e melhorar FPS"></textarea></label>
+          <label>Log opcional<textarea id="forge10-log" maxlength="12000" rows="4"></textarea></label>
+          <label>Especialista<select id="forge10-mode"><option value="auto">Seleção automática</option></select></label>
+          <div class="dev-controls"><button id="forge10-run" type="button" class="primary small">Consultar especialistas</button><button id="forge10-export" type="button" class="outline small" disabled>Exportar plano</button></div>
+          <p id="forge10-status" class="hint" role="status">Nenhum plano criado.</p><div id="forge10-result" class="agent01-grid"></div>
+        </section></details>
         <details class="studio-disclosure"><summary><span>ForgeMind · IA generativa local</span><span class="disclosure-marker" aria-hidden="true">+</span></summary><section id="forge03-panel" class="dev-cycle" aria-label="ForgeMind local">
           <div class="qa-workbench-title"><span class="eyebrow">FORGE-AI-03 / LOCAL</span><strong>Modelo de linguagem local</strong></div>
           <p class="hint">Ollama no próprio computador. Abra o Studio local. Envia somente o pedido e os trechos selecionados ao serviço local. Sem aplicação automática de código, sem API externa e sem chave.</p>
@@ -516,6 +525,7 @@ Derrote o chefe.
   <script src="./js/forgemind-repair.js"></script>
   <script src="./js/forgemind-mechanics.js"></script>
   <script src="./js/forgemind-performance.js"></script>
+  <script src="./js/forgemind-specialists.js"></script>
   <script src="./js/app.js"></script>
   <script src="./js/visual-composer.js"></script>
   <script src="./js/engineering-workbench.js"></script>

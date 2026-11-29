@@ -53,6 +53,8 @@ function mount(panel,getInput){
     if(!history.length)add('p','Nenhuma observação relacionada.');
     for(const q of history)add('p',root.GameForgeForgeEvidence.describe(q)+' · '+q.project+' · '+q.instruction+' | alertas '+(q.before?.issues??'sem referência')+' → '+(q.after?.issues??'não observado'));
    }catch(e){add('p','Histórico indisponível: '+e.message);}
+   add('strong','Especialistas internos');
+   const b=document.createElement('button');b.type='button';b.className='outline small';b.textContent='Abrir coordenador de especialistas';b.addEventListener('click',()=>{const target=document.getElementById('forge10-panel');if(target){const d=target.closest('details');if(d)d.open=true;target.scrollIntoView({block:'start'});}});$('forge01-result').append(b);
    add('strong','Testes necessários (não executados)');
    for(const t of r.tests)add('p',t);
   }catch(e){$('forge01-status').textContent=e.message;}

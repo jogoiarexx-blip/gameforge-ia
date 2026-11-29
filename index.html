@@ -247,6 +247,12 @@ Derrote o chefe.
           <div class="stage-actions"><button id="stage-save" class="primary small" type="button" disabled>Salvar fase no jogo</button><button id="stage-reset" class="outline small" type="button" disabled>Restaurar ajustes automáticos</button></div>
           <p class="hint" id="stage-hint" role="status">Gere um jogo com o motor local para personalizar suas fases.</p>
         </section></details>
+        <details class="studio-disclosure"><summary><span>ForgeMind · Inteligência própria offline</span><span class="disclosure-marker" aria-hidden="true">+</span></summary><section id="forge01-panel" class="dev-cycle" aria-label="ForgeMind">
+          <div class="qa-workbench-title"><span class="eyebrow">FORGE-AI-01 / CORE</span><strong>ForgeMind Core</strong></div>
+          <p class="hint">Analisa a melhoria escrita acima e o jogo atual, consulta referências e recomenda o caminho local ou manual. Não é um LLM, não executa agentes e não altera o jogo.</p>
+          <div class="dev-controls"><button id="forge01-evaluate" type="button" class="primary small">Consultar ForgeMind</button></div>
+          <p id="forge01-status" class="hint" role="status">Nenhuma análise realizada.</p><div id="forge01-result" class="dev-plan"></div>
+        </section></details>
         <details class="studio-disclosure agent01-disclosure"><summary><span>AI Studio · Central de agentes</span><span class="disclosure-marker" aria-hidden="true">+</span></summary><section id="agent01-panel" class="dev-cycle" aria-label="Central de agentes">
           <div class="qa-workbench-title"><span class="eyebrow">GF-AGENT-01 / AI STUDIO</span><strong>Equipe de desenvolvimento</strong></div>
           <p class="hint">Planejamento local: usa a melhoria escrita acima e o jogo atual. Modelos são preferências, não conexões reais. Nenhum código é executado ou enviado a provedores.</p>
@@ -419,6 +425,7 @@ Derrote o chefe.
   </dialog>
   <script src="./js/project-backup.js"></script>
   <script src="./js/campaign-editor.js"></script>
+  <script src="./js/forgemind-core.js"></script>
   <script src="./js/app.js"></script>
   <script src="./js/visual-composer.js"></script>
   <script src="./js/engineering-workbench.js"></script>

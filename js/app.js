@@ -424,7 +424,7 @@ ${$('gdd').value.slice(task.start,task.end).slice(0,1400)}${task.notes?'\n\nNota
     const ready=keys.length>0;
     stageEditorRender();
     if(roadmapTasks.length)roadmapRender();
-    $('improve').disabled=!Boolean(state.files['game.js']);$('undo-improvement').disabled=devHistory.length===0;
+    $('improve').disabled=!!stagedImprovement||!Boolean(state.files['game.js']);$('undo-improvement').disabled=devHistory.length===0;
     $('export').disabled=!ready;$('export-top').disabled=!ready;$('html-export').disabled=!ready;$('rerun').disabled=!ready;$('open-game').disabled=!ready;
   }
   function selectFile(name){
@@ -775,7 +775,7 @@ ${$('gdd').value.slice(task.start,task.end).slice(0,1400)}${task.notes?'\n\nNota
     try{
       if(state.mode==='offline'){
         output=GameForgeDevelopment.modify(state.files,state.spec,planned);
-        if(!output.changed){feedback('O modo sem IA não reconheceu uma alteração implementável. Use IA para esse pedido.',true);log('[Motor] Nenhum arquivo sobrescrito. '+output.pending.join('; '));return;}
+        if(!output.changed){feedback('O assistente local não reconheceu uma alteração implementável para este motor. Seu jogo foi preservado. Escolha uma sugestão compatível ou configure IA externa para pedidos livres.',true);log('[Motor] Nenhum arquivo sobrescrito. '+output.pending.join('; '));return;}
       }else{
         const ctrl=new AbortController();const timeout=setTimeout(()=>ctrl.abort(),900000);
         const payload={model:$('model').value.trim(),gdd:$('gdd').value,instruction,
@@ -1455,7 +1455,7 @@ ${$('gdd').value.slice(task.start,task.end).slice(0,1400)}${task.notes?'\n\nNota
     });
   }
   for(const id of ['game-dimension','game-style','game-theme','game-world-size','game-quality','game-graphics-2d','game-visual-style'])$(id).addEventListener('change',()=>{if(id==='game-dimension')renderStyles();analyze();saveState();});
-  $('generate').addEventListener('click',()=>projectOperation(generate));
+  $('generate').addEventListener('click',()=>{if(state.files['game.js']&&!window.confirm('Criar um NOVO jogo substitui o projeto atual. Para manter seu jogo, cancele e use Melhorar jogo ou Ampliar jogo. Você baixou um backup?'))return;projectOperation(generate);});
   $('rerun').addEventListener('click',runPreview);
   $('apply-edit').addEventListener('click',applyEdit);
   $('export').addEventListener('click',()=>projectOperation(downloadZip));$('export-top').addEventListener('click',()=>projectOperation(downloadZip));$('html-export').addEventListener('click',()=>projectOperation(downloadHtml));

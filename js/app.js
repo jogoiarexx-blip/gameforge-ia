@@ -35,7 +35,7 @@
   document.addEventListener('gameforge:ai-request-project',()=>{
     const files=Object.create(null);let size=0,omitted=0;
     for(const [path,value] of Object.entries(state.files)){
-      if(!/\.(?:js|mjs|cjs|ts|json|html|css|cpp|cc|cxx|c|h|hpp|py|s|asm)$/i.test(path)||typeof value!=='string'||value.length>200000||Object.keys(files).length>=30||size+value.length>200000){omitted++;continue;}
+      if(!/\.(?:js|mjs|cjs|ts|json|html|css|cpp|cc|cxx|c|h|hpp|py|s|asm)$/i.test(path)||typeof value!=='string'||value.length>100000||Object.keys(files).length>=30||size+value.length>200000){omitted++;continue;}
       files[path]=value;size+=value.length;
     }
     document.dispatchEvent(new CustomEvent('gameforge:ai-project-context',{detail:{name:projectName(),instruction:$('instruction').value.slice(0,4000),files,omitted}}));

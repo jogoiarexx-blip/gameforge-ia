@@ -6,6 +6,7 @@ if(!panel||!status)return;
 const scripts=['ai/neural/network.js','ai/neural/router.js','ai/neural/feedback-core.js','ai/emulation/lab.js','ai/emulation/code-lab.js','ai/emulation/memory.js','ai/emulation/neural.js','ai/emulation/neural-weights.js','ai/emulation/neural-corpus.js','ai/emulation/neural-candidate.js','ai/emulation/corpus-evaluation.js','ai/emulation/agents.js','ai/agents/core.js','ai/agents/cycle.js','ai/neural/ui.js','ai/neural/feedback-ui.js','ai/agents/ui.js','ai/emulation/ui.js'];
 let ready=null;
 function load(){if(ready)return ready;status.textContent='Carregando IA local…';ready=(async()=>{for(const path of scripts)await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='./'+path;s.onload=resolve;s.onerror=()=>reject(Error('Falha ao carregar '+path));document.head.append(s);});status.textContent='Módulos locais carregados. Cada área informa a disponibilidade dos pesos.';return true;})().catch(e=>{status.textContent=e.message+' — recarregue o Studio para tentar novamente.';return false;});return ready;}
+window.GameForgeStudioAI={load};
 panel.addEventListener('toggle',()=>{if(panel.open)load();});
 function reveal(){if(location.hash==='#ai-workspace'||location.hash.startsWith('#gf-ai-')){panel.open=true;const el=document.getElementById(location.hash.slice(1));if(el?.tagName==='DETAILS')el.open=true;load();requestAnimationFrame(()=>el?.scrollIntoView({block:'start'}));}}
 window.addEventListener('hashchange',reveal);reveal();

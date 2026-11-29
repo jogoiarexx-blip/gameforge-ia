@@ -19,3 +19,7 @@ Memória explícita local (localStorage, máximo 150 tentativas) com status hip�
 ## GF-EMU-05
 
 Coordenador determinístico com seis agentes especializados (CPU, GPU, recomp/decomp, performance, correção, auditoria). Roteamento por sinais e evidência; dependências explícitas, recuperação de referências e memória, integração opcional de logs/código/benchmark/checkpoints, relatório Markdown exportável. Agentes são módulos locais de regras, não modelos independentes. A auditoria nunca concede permissão de aplicar/publicar. Teste: `node --test tests/emulation-agents.test.js`.
+
+## GF-EMU-06
+
+MLP supervisionada 256→16→6, 4214 parâmetros, hash de palavras/trigramas, tanh/softmax, treinamento SGD determinístico em 84 frases sintéticas e holdout de 24 frases. Não são logs reais; divisão por frase, não por repositório. Pesos exportados e avaliação em neural-evaluation.json. Rodar `node ai/emulation/train-neural.cjs` para reproduzir. A classificação é auxiliar: só adiciona agente, nunca remove os selecionados por regras e não muda a auditoria. Abstenção por vocabulário, margem e score não calibrado. Sem treino automático a partir de memória. Teste: `node --test tests/emulation-neural.test.js`.

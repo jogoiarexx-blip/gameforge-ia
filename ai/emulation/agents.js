@@ -24,6 +24,8 @@ function coordinate(input,api){
  if(input.benchmark)selected.add('performance');
  if(input.trace)selected.add('audit');
  if(!selected.size||[...selected].every(x=>x==='audit'))selected.add('recomp');
+ const ruleAgents=[...selected];let neural=null;
+ if(api.neural&&api.weights){neural=api.neural.classify(api.weights,query);if(neural.accepted&&agents.some(a=>a.id===neural.agent&&a.id!=='audit'))selected.add(neural.agent);}
  selected.add('audit');
  const references=api.knowledge.rank('emulação '+query.slice(0,14000),12).filter(r=>r.id.startsWith('emu-')).slice(0,6).map(r=>({id:r.id,title:r.title,url:r.url,lesson:r.guidance,verification:r.verify,evidence:r.evidenceType||'reference'}));
  const recalled=api.memory.search(memory,goal+' '+project,architecture);
@@ -42,10 +44,11 @@ function coordinate(input,api){
  if(trace&&!trace.match)blockers.push('Checkpoints divergentes: bloquear promoção da correção.');
  if(benchmark&&benchmark.medianPairedImprovementPercent<=0)blockers.push('Benchmark informado não mostra melhoria mediana.');
  const reused=recalled.map(x=>({id:x.record.id,project:x.record.project,architecture:x.record.architecture,symptom:x.record.symptom,solution:x.record.solution,status:x.record.status,scope:x.scope,confidence:x.confidence,test:x.record.test,evidence:x.record.evidence}));
- return {version:5,project,architecture,goal,tasks,references,memory:reused,summary:{agents:tasks.length,logSignals:logFindings.length,staticFindings:analysis?.findings.length??0,matchedCases:reused.length},audit:{status:'review-required',blockers,mayApply:false,mayPublish:false},warning:'Agentes são módulos de regras locais coordenados em sequência lógica; não são LLMs independentes, não executam código/compiladores e não aplicam patches.'};
+ return {version:6,neural,ruleAgents,project,architecture,goal,tasks,references,memory:reused,summary:{agents:tasks.length,logSignals:logFindings.length,staticFindings:analysis?.findings.length??0,matchedCases:reused.length},audit:{status:'review-required',blockers,mayApply:false,mayPublish:false},warning:'Agentes são módulos de regras locais com classificação neural auxiliar; não são LLMs independentes, não executam código/compiladores e não aplicam patches.'};
 }
 function markdown(r){
- const out=['# GF-EMU-05 — Plano multiagente','','Projeto: '+(r.project||'não informado'),'Arquitetura: '+(r.architecture||'não informada'),'Objetivo: '+r.goal,'',r.warning,''];
+ const out=['# GF-EMU-06 — Plano híbrido','','Projeto: '+(r.project||'não informado'),'Arquitetura: '+(r.architecture||'não informada'),'Objetivo: '+r.goal,'',r.warning,''];
+ if(r.neural)out.push('Classificação neural: '+r.neural.label+' / '+(r.neural.score*100).toFixed(1)+'% (não calibrada); '+(r.neural.accepted?'sugestão aceita':'abstenção'),'Agentes por regras: '+r.ruleAgents.join(', '),'');
  for(const t of r.tasks){out.push('## '+t.name+' ('+t.status+')','Dependências: '+(t.dependsOn.join(', ')||'nenhuma'),t.action,'Critério: '+t.acceptance,'Evidências: '+JSON.stringify(t.evidence,null,2),'');}
  out.push('## Referências',...r.references.map(x=>'- '+x.title+' — '+x.url+'\n  '+x.lesson),'','## Memória local',...r.memory.map(x=>'- '+x.project+' / '+x.status+' — '+x.scope+' — '+x.confidence+'\n  '+x.symptom+'\n  '+x.solution+'\n  Teste: '+x.test+'\n  Evidência relatada: '+x.evidence),'','## Auditoria: revisão obrigatória',...r.audit.blockers.map(x=>'- '+x),'','Não aplicar ou publicar automaticamente.');
  return out.join('\n');

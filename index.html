@@ -314,7 +314,7 @@ Derrote o chefe.
         <div id="eng-shots" class="eng-shots"></div>
         <p class="hint">Segurança: a IA não altera arquivos reais até você aprovar. O OpenCode tem comandos de shell e acesso externo bloqueados por política, mas isso <strong>não substitui um sandbox de sistema operacional</strong>. Execute apenas na sua máquina ou em servidor isolado, não como serviço público aberto.</p>
       </section></details>
-      <details class="studio-disclosure log-disclosure"><summary><span>Registro técnico</span><span class="disclosure-marker" aria-hidden="true">+</span></summary><div id="log" class="log">[Studio] Aguardando um GDD.</div></details>
+      <details class="studio-disclosure"><summary><span>Laboratório multiplayer e futebol</span><span class="disclosure-marker" aria-hidden="true">+</span></summary><section class="eng-workbench"><strong>GF-P2P-01 · Simulador de rede</strong><p class="hint">Teste o núcleo compartilhado com Futebol Raiz. Os resultados são sintéticos, não medem sua conexão.</p><label>Latência unidirecional (ms)<input id="gf-p2p-latency" type="number" min="0" max="500" value="80"></label><label>Variação (ms)<input id="gf-p2p-jitter" type="number" min="0" max="200" value="20"></label><label>Perda simulada (%)<input id="gf-p2p-loss" type="number" min="0" max="100" value="5"></label><button class="outline small" id="gf-p2p-run">Simular rede</button><pre id="gf-p2p-result" class="eng-report" aria-live="polite"></pre><a class="subtle-link" href="./js/p2p-core.js" download>Baixar módulo de sincronização JS</a><hr><strong>GF-FOOTBALL-01 · Atleta procedural</strong><p class="hint">Modelo GLB original com 26 clipes, incluindo pé esquerdo e goleiro. O exportado contém variantes de cabelo e luvas; selecione no seu runtime.</p><button class="outline small" id="gf-football-glb">Exportar atleta GLB</button><p><a href="https://jogoiarexx-blip.github.io/Futebol-raiz-2002/" target="_blank" rel="noopener">Abrir jogo de referência</a></p></section></details><details class="studio-disclosure log-disclosure"><summary><span>Registro técnico</span><span class="disclosure-marker" aria-hidden="true">+</span></summary><div id="log" class="log">[Studio] Aguardando um GDD.</div></details>
     </section>
     <section class="panel right-panel" id="files-step" aria-label="Arquivos de código">
       <div class="panel-head slim"><span class="eyebrow">ARQUIVOS DO JOGO</span><h2>Editar e baixar</h2><p>Veja o código quando precisar.</p></div>
@@ -415,5 +415,8 @@ Derrote o chefe.
   <script src="./js/app.js"></script>
   <script src="./js/visual-composer.js"></script>
   <script src="./js/engineering-workbench.js"></script>
+  <script src="./js/p2p-core.js"></script>
+  <script src="./js/football-player-glb.js"></script>
+  <script src="./js/p2p-lab.js"></script>
 </body>
 </html>

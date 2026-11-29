@@ -4,6 +4,7 @@
   const $=id=>document.getElementById(id);
   const state={files:{},spec:null,selected:null,mode:'offline',generation:0};
   const allowed=GameForgeProject.allowedFiles;
+  GameForgeAgentStudio.mount($('agent01-panel'),()=>({instruction:$('instruction').value,gdd:$('gdd').value,spec:state.spec,files:state.files}));
   let pendingProject=null,saveTimer=null,projectOperations=0,unrestoredProject=false;
   let assetProjectId=GameForgeAssetLibrary.newId(),previewAssetSequence=0;
   const devHistory=[];let lastPlan=null;

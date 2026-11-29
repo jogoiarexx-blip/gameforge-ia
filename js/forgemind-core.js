@@ -36,6 +36,12 @@ function mount(panel,getInput){
    add('strong','Referências do catálogo (não aplicadas)');
    if(!r.references.length)add('p','Nenhuma referência correspondente.');
    for(const ref of r.references){add('p',ref.title+' · '+ref.repository+'/'+ref.path+' — '+ref.lesson);add('p','Verificar: '+ref.verify);}
+   add('strong','Memória de soluções revisadas (não aplicadas)');
+   try{
+    const matches=root.GameForgeForgeMemory?.open(root.localStorage).search(getInput().instruction,4)||[];
+    if(!matches.length)add('p','Nenhuma solução correspondente.');
+    for(const m of matches){add('p',m.title+' · '+m.project+' — '+m.solution);add('p','Origem: '+m.source+' | Evidência declarada: '+m.evidence);}
+   }catch(e){add('p','Memória indisponível: '+e.message);}
    add('strong','Testes necessários (não executados)');
    for(const t of r.tests)add('p',t);
   }catch(e){$('forge01-status').textContent=e.message;}

@@ -740,6 +740,7 @@ ${$('gdd').value.slice(task.start,task.end).slice(0,1400)}${task.notes?'\n\nNota
     $('dev-candidate-diff').textContent='';
     $('dev-candidate-preflight-status').textContent='Teste comparativo opcional antes da aprovação.';
     $('dev-candidate-preflight-report').textContent='';
+    $('dev-candidate-retry-report').textContent='';$('dev-candidate-retry').disabled=true;$('dev-candidate-retry-memory').checked=false;
     $('dev-candidate-accept').disabled=false;
     $('improve').disabled=!state.files['game.js'];
   }
@@ -778,7 +779,7 @@ ${$('gdd').value.slice(task.start,task.end).slice(0,1400)}${task.notes?'\n\nNota
       const instruction=r.goal.trim();
       const planned=GameForgeDevelopment.plan(instruction,state.spec,state.files);
       $('instruction').value=instruction;displayPlan(planned);
-      stagedImprovement={candidate:result.candidate,output:{files:result.files,applied:[],pending:r.proposedTests},planned,instruction,activeTaskId:null,localGuard:result.guard};
+      stagedImprovement={candidate:result.candidate,output:{files:result.files,applied:[],pending:r.proposedTests},planned,instruction,activeTaskId:null,localGuard:result.guard,localReport:r};
       $('dev-candidate-summary').textContent='Proposta Ollama (não testada): '+result.candidate.filesTouched.join(', ')+'. Código ainda NÃO aplicado; revise antes de Aprovar e testar.';
       $('dev-candidate-diff').textContent=GameForgeStudioOrchestrator.preview(result.candidate,state.files);
       $('dev-candidate').hidden=false;$('improve').disabled=true;
@@ -837,7 +838,8 @@ ${$('gdd').value.slice(task.start,task.end).slice(0,1400)}${task.notes?'\n\nNota
     for(const id of ['dev-candidate-preflight','dev-candidate-accept','dev-candidate-discard'])$(id).disabled=true;
     const update=message=>{$('dev-candidate-preflight-status').textContent=message;};
     try{
-      pending.preflight=null;
+      // Keep a previous regression block even if a repeated test fails to complete.
+      $('dev-candidate-retry').disabled=true;
       if($('instruction').value.trim()!==pending.instruction)throw Error('Pedido mudou; gere outra proposta.');
       if(state.selected&&$('file-editor').value!==state.files[state.selected])throw Error('Salve ou descarte a edição manual primeiro.');
       const baseline={...state.files},projectId=assetProjectId,gdd=$('gdd').value,spec=state.spec||GameForgeParser.parseGdd(gdd);
@@ -855,7 +857,51 @@ ${$('gdd').value.slice(task.start,task.end).slice(0,1400)}${task.notes?'\n\nNota
       candidateTesting=false;
       $('dev-candidate-preflight').disabled=false;$('dev-candidate-discard').disabled=false;
       $('dev-candidate-accept').disabled=stagedImprovement?.preflight?.report.status==='REGRESSION';
+      $('dev-candidate-retry').disabled=!(stagedImprovement?.localReport&&stagedImprovement?.preflight?.report.status==='REGRESSION')||!!stagedImprovement?.retryUsed;
     }
+  }
+  async function retryCandidate(){
+    const pending=stagedImprovement,p=pending?.preflight;
+    if(candidateTesting||!pending?.localReport||pending.retryUsed||p?.report.status!=='REGRESSION')return;
+    if(!window.confirm('O bot fará até duas solicitações ao Ollama local (127.0.0.1), usando os mesmos arquivos e pedido da proposta original, mais alertas de QA. Executará as propostas em cópias descartáveis. Nenhuma será aplicada automaticamente. Continuar?'))return;
+    candidateTesting=true;pending.retryUsed=true;
+    const remember=$('dev-candidate-retry-memory').checked;
+    const ids=['dev-candidate-retry','dev-candidate-preflight','dev-candidate-accept','dev-candidate-discard'];
+    for(const id of ids)$(id).disabled=true;
+    const update=message=>{$('dev-candidate-preflight-status').textContent=message;};
+    const current=()=>({files:state.files,projectId:assetProjectId,gdd:$('gdd').value,spec:state.spec});
+    const assertCurrent=()=>{
+      if(stagedImprovement!==pending||p.projectId!==assetProjectId||p.gdd!==$('gdd').value||$('instruction').value.trim()!==pending.instruction||!GameForgeCandidateQA.sameFiles(p.baseline,state.files)||state.selected&&$('file-editor').value!==state.files[state.selected])throw Error('Projeto, pedido ou edição mudou; ciclo interrompido.');
+      GameForgeProposalBridge.assertCurrent(pending.localGuard,current());
+    };
+    try{
+      assertCurrent();
+      const original=pending.localReport,scope=Object.hasOwn(original.baseline,'game.js')?'both':'style';
+      const context=GameForgeLocalLLM.context({mode:'improve',command:original.goal,model:original.model,files:original.baseline,scope});
+      const assets=await assetBinaryFiles(),spec=state.spec||GameForgeParser.parseGdd(p.gdd);
+      const makeHtml=files=>GameForgeGenerator.shell(spec.title,files['style.css'],files['game.js'],true,{...files,...assets});
+      const result=await GameForgeRepairLoop.run({initial:p.report},{assertCurrent,onUpdate:update,
+        generate:async diagnostic=>{
+          const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),120000);
+          try{return await GameForgeLocalLLM.generate({...context,repairFeedback:diagnostic},window.fetch.bind(window),ctrl.signal);}
+          finally{clearTimeout(timer);}
+        },
+        stage:r=>GameForgeProposalBridge.stage({...r,projectId:p.projectId,gdd:p.gdd},current(),GameForgeLocalLLM,GameForgeStudioOrchestrator),
+        test:staged=>GameForgeCandidateQA.compare({baselineHtml:makeHtml(p.baseline),candidateHtml:makeHtml(staged.files),genre:spec.genre,onUpdate:update})
+      });
+      assertCurrent();
+      $('dev-candidate-retry-report').textContent=JSON.stringify(result.summary,null,2);
+      if(remember){try{GameForgeRepairLoop.remember(localStorage,result.summary);}catch(e){log('[Bot memória] '+e.message);}}
+      if(result.selected){
+        const {staged,proposal,qa}=result.selected;
+        stagedImprovement={...pending,candidate:staged.candidate,output:{files:staged.files,applied:[],pending:proposal.proposedTests},localGuard:staged.guard,localReport:{...proposal,projectId:p.projectId,gdd:p.gdd},preflight:{...p,report:qa}};
+        $('dev-candidate-summary').textContent='Nova proposta do bot: '+staged.candidate.filesTouched.join(', ')+'. Não aplicada; revise os trechos e aprove explicitamente.';
+        $('dev-candidate-diff').textContent=GameForgeStudioOrchestrator.preview(staged.candidate,state.files);
+        $('dev-candidate-preflight-report').textContent=JSON.stringify(qa,null,2);
+        update('Nova proposta sem novos alertas no roteiro curto. Revisão humana pendente.');
+      }else update('O bot não obteve uma proposta aprovada pelo teste curto. A regressão original continua bloqueada.');
+    }catch(e){update('Ciclo interrompido: '+e.message);}
+    finally{candidateTesting=false;$('dev-candidate-preflight').disabled=false;$('dev-candidate-discard').disabled=false;$('dev-candidate-accept').disabled=stagedImprovement?.preflight?.report.status==='REGRESSION';}
   }
   async function acceptStagedImprovement(){
     const pending=stagedImprovement;
@@ -931,6 +977,7 @@ ${$('gdd').value.slice(task.start,task.end).slice(0,1400)}${task.notes?'\n\nNota
       document.getElementById('eng-refresh')?.click();
     }catch(e){msg.textContent='3D indisponível: '+e.message;}finally{btn.disabled=false;}
   }
+  $('dev-candidate-retry').addEventListener('click',()=>projectOperation(retryCandidate));
   $('dev-candidate-preflight').addEventListener('click',()=>projectOperation(preflightCandidate));
   $('dev-candidate-accept').addEventListener('click',()=>projectOperation(acceptStagedImprovement));
   $('dev-candidate-discard').addEventListener('click',discardStagedImprovement);

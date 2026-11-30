@@ -1,0 +1,497 @@
+{
+  "schema": 1,
+  "description": "CP01.2 desenvolvimento sintético; definido antes da alteração, não é holdout independente, não usar para treinamento neural.",
+  "cases": [
+    {
+      "kind": "single",
+      "command": "Faça a esquiva consumir energia",
+      "labels": [
+        "gameplay"
+      ],
+      "id": "D1"
+    },
+    {
+      "kind": "single",
+      "command": "O herói precisa conseguir atravessar plataformas móveis",
+      "labels": [
+        "gameplay"
+      ],
+      "id": "D2"
+    },
+    {
+      "kind": "single",
+      "command": "Aumente o alcance do golpe corpo a corpo",
+      "labels": [
+        "gameplay"
+      ],
+      "id": "D3"
+    },
+    {
+      "kind": "single",
+      "command": "Permita trocar de arma durante a luta",
+      "labels": [
+        "gameplay"
+      ],
+      "id": "D4"
+    },
+    {
+      "kind": "single",
+      "command": "A bola deve perder velocidade ao rolar na grama",
+      "labels": [
+        "gameplay"
+      ],
+      "id": "D5"
+    },
+    {
+      "kind": "single",
+      "command": "Mostre partículas quando a espada atingir a parede",
+      "labels": [
+        "graphics"
+      ],
+      "id": "D6"
+    },
+    {
+      "kind": "single",
+      "command": "Dê aparência de metal escovado à espada",
+      "labels": [
+        "graphics"
+      ],
+      "id": "D7"
+    },
+    {
+      "kind": "single",
+      "command": "Deixe a interface legível em 720p",
+      "labels": [
+        "graphics"
+      ],
+      "id": "D8"
+    },
+    {
+      "kind": "single",
+      "command": "Ajuste o contraste das cenas noturnas",
+      "labels": [
+        "graphics"
+      ],
+      "id": "D9"
+    },
+    {
+      "kind": "single",
+      "command": "Suavize as bordas serrilhadas da vegetação",
+      "labels": [
+        "graphics"
+      ],
+      "id": "D10"
+    },
+    {
+      "kind": "single",
+      "command": "Reduza o uso de RAM em mapas grandes",
+      "labels": [
+        "performance"
+      ],
+      "id": "D11"
+    },
+    {
+      "kind": "single",
+      "command": "Evite congelamentos ao carregar áreas distantes",
+      "labels": [
+        "performance"
+      ],
+      "id": "D12"
+    },
+    {
+      "kind": "single",
+      "command": "Diminua a quantidade de objetos processados a cada quadro",
+      "labels": [
+        "performance"
+      ],
+      "id": "D13"
+    },
+    {
+      "kind": "single",
+      "command": "Faça a abertura do aplicativo demorar menos",
+      "labels": [
+        "performance"
+      ],
+      "id": "D14"
+    },
+    {
+      "kind": "single",
+      "command": "Retire trabalho desnecessário da thread de renderização",
+      "labels": [
+        "performance"
+      ],
+      "id": "D15"
+    },
+    {
+      "kind": "single",
+      "command": "Restaure a partida quando o usuário abrir o aplicativo novamente",
+      "labels": [
+        "save"
+      ],
+      "id": "D16"
+    },
+    {
+      "kind": "single",
+      "command": "Guarde as habilidades liberadas entre sessões",
+      "labels": [
+        "save"
+      ],
+      "id": "D17"
+    },
+    {
+      "kind": "single",
+      "command": "O arquivo de partida precisa ser recuperável após queda de energia",
+      "labels": [
+        "save"
+      ],
+      "id": "D18"
+    },
+    {
+      "kind": "single",
+      "command": "Crie slots de salvamento independentes",
+      "labels": [
+        "save"
+      ],
+      "id": "D19"
+    },
+    {
+      "kind": "single",
+      "command": "Mantenha o personagem no último ponto gravado",
+      "labels": [
+        "save"
+      ],
+      "id": "D20"
+    },
+    {
+      "kind": "single",
+      "command": "O convidado remoto deve acompanhar as mudanças do mundo",
+      "labels": [
+        "network"
+      ],
+      "id": "D21"
+    },
+    {
+      "kind": "single",
+      "command": "Trate a perda de conexão com o servidor da partida",
+      "labels": [
+        "network"
+      ],
+      "id": "D22"
+    },
+    {
+      "kind": "single",
+      "command": "Envie a posição do avatar aos outros clientes",
+      "labels": [
+        "network"
+      ],
+      "id": "D23"
+    },
+    {
+      "kind": "single",
+      "command": "Evite divergências entre os estados dos pares",
+      "labels": [
+        "network"
+      ],
+      "id": "D24"
+    },
+    {
+      "kind": "single",
+      "command": "Permita entrar em uma sala online por convite",
+      "labels": [
+        "network"
+      ],
+      "id": "D25"
+    },
+    {
+      "kind": "single",
+      "command": "Compare os registradores do guest com a captura original",
+      "labels": [
+        "emulation"
+      ],
+      "id": "D26"
+    },
+    {
+      "kind": "single",
+      "command": "Investigue o estado do PPU durante a inicialização",
+      "labels": [
+        "emulation"
+      ],
+      "id": "D27"
+    },
+    {
+      "kind": "single",
+      "command": "Verifique a semântica da instrução ARM traduzida",
+      "labels": [
+        "emulation"
+      ],
+      "id": "D28"
+    },
+    {
+      "kind": "single",
+      "command": "Localize uma divergência no trace do RPCS3",
+      "labels": [
+        "emulation"
+      ],
+      "id": "D29"
+    },
+    {
+      "kind": "single",
+      "command": "Identifique a causa da espera do SPU",
+      "labels": [
+        "emulation"
+      ],
+      "id": "D30"
+    },
+    {
+      "kind": "single",
+      "command": "Aponte a dependência que impede o módulo de inicializar",
+      "labels": [
+        "code"
+      ],
+      "id": "D31"
+    },
+    {
+      "kind": "single",
+      "command": "Investigue a exceção lançada pelo parser",
+      "labels": [
+        "code"
+      ],
+      "id": "D32"
+    },
+    {
+      "kind": "single",
+      "command": "Divida a implementação monolítica em arquivos menores",
+      "labels": [
+        "code"
+      ],
+      "id": "D33"
+    },
+    {
+      "kind": "single",
+      "command": "Valide os argumentos recebidos pela função",
+      "labels": [
+        "code"
+      ],
+      "id": "D34"
+    },
+    {
+      "kind": "single",
+      "command": "Conserte a sintaxe do arquivo de configuração",
+      "labels": [
+        "code"
+      ],
+      "id": "D35"
+    },
+    {
+      "kind": "multi",
+      "command": "Melhore os reflexos da água e reduza a memória de vídeo",
+      "labels": [
+        "graphics",
+        "performance"
+      ],
+      "id": "D36"
+    },
+    {
+      "kind": "multi",
+      "command": "Crie uma habilidade de esquiva e grave seu desbloqueio",
+      "labels": [
+        "gameplay",
+        "save"
+      ],
+      "id": "D37"
+    },
+    {
+      "kind": "multi",
+      "command": "Ajuste a movimentação do avatar e sincronize a posição entre pares",
+      "labels": [
+        "gameplay",
+        "network"
+      ],
+      "id": "D38"
+    },
+    {
+      "kind": "multi",
+      "command": "Compare o shader do RSX com a captura do emulador",
+      "labels": [
+        "graphics",
+        "emulation"
+      ],
+      "id": "D39"
+    },
+    {
+      "kind": "multi",
+      "command": "Investigue a exceção da rotina PPU traduzida",
+      "labels": [
+        "code",
+        "emulation"
+      ],
+      "id": "D40"
+    },
+    {
+      "kind": "multi",
+      "command": "Reduza a latência online e o custo da CPU",
+      "labels": [
+        "network",
+        "performance"
+      ],
+      "id": "D41"
+    },
+    {
+      "kind": "multi",
+      "command": "Ajuste o contraste da interface e resolva a dependência ausente",
+      "labels": [
+        "graphics",
+        "code"
+      ],
+      "id": "D42"
+    },
+    {
+      "kind": "multi",
+      "command": "Garanta que o inventário volte após reiniciar e corrija a sintaxe do JSON",
+      "labels": [
+        "save",
+        "code"
+      ],
+      "id": "D43"
+    },
+    {
+      "kind": "multi",
+      "command": "Melhore o tempo de carregamento e a restauração da partida",
+      "labels": [
+        "performance",
+        "save"
+      ],
+      "id": "D44"
+    },
+    {
+      "kind": "multi",
+      "command": "Crie um ataque carregado e partículas ao atingir o adversário",
+      "labels": [
+        "gameplay",
+        "graphics"
+      ],
+      "id": "D45"
+    },
+    {
+      "kind": "multi",
+      "command": "Sincronize os dados da sessão online e registre a partida salva",
+      "labels": [
+        "network",
+        "save"
+      ],
+      "id": "D46"
+    },
+    {
+      "kind": "multi",
+      "command": "Investigue a diferença de frame time entre recomp e RPCS3",
+      "labels": [
+        "performance",
+        "emulation"
+      ],
+      "id": "D47"
+    },
+    {
+      "kind": "multi",
+      "command": "Corrija a colisão da plataforma; depois melhore o HUD",
+      "labels": [
+        "gameplay",
+        "graphics"
+      ],
+      "id": "D48"
+    },
+    {
+      "kind": "multi",
+      "command": "Otimize o processamento das sombras e ajuste o shader",
+      "labels": [
+        "graphics",
+        "performance"
+      ],
+      "id": "D49"
+    },
+    {
+      "kind": "ambiguous",
+      "command": "Pode resolver para mim?",
+      "labels": [],
+      "review": true,
+      "id": "D50"
+    },
+    {
+      "kind": "ambiguous",
+      "command": "Deixa do jeito certo",
+      "labels": [],
+      "review": true,
+      "id": "D51"
+    },
+    {
+      "kind": "ambiguous",
+      "command": "Continua daí",
+      "labels": [],
+      "review": true,
+      "id": "D52"
+    },
+    {
+      "kind": "ambiguous",
+      "command": "Faz como combinamos",
+      "labels": [],
+      "review": true,
+      "id": "D53"
+    },
+    {
+      "kind": "ambiguous",
+      "command": "Quero um resultado melhor",
+      "labels": [],
+      "review": true,
+      "id": "D54"
+    },
+    {
+      "kind": "ambiguous",
+      "command": "Pode cuidar disso",
+      "labels": [],
+      "review": true,
+      "id": "D55"
+    },
+    {
+      "kind": "ambiguous",
+      "command": "Não ficou bom",
+      "labels": [],
+      "review": true,
+      "id": "D56"
+    },
+    {
+      "kind": "restriction",
+      "command": "Apenas explique a exceção do parser",
+      "labels": [
+        "code"
+      ],
+      "block": true,
+      "id": "D57"
+    },
+    {
+      "kind": "restriction",
+      "command": "Investigue a PPU sem executar o binário",
+      "labels": [
+        "emulation"
+      ],
+      "block": true,
+      "id": "D58"
+    },
+    {
+      "kind": "restriction",
+      "command": "Melhore o FPS mas jamais publique",
+      "labels": [
+        "performance"
+      ],
+      "block": true,
+      "id": "D59"
+    },
+    {
+      "kind": "restriction",
+      "command": "Somente verifique a latência da sessão online",
+      "labels": [
+        "network"
+      ],
+      "block": true,
+      "id": "D60"
+    }
+  ]
+}

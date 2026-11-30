@@ -1,0 +1,3199 @@
+{
+  "schema": 1,
+  "candidateCommit": "65da12d4d6bf277ad374033c8c9a745b6df1247d",
+  "sourceChecks": {
+    "originalInterpret": true,
+    "normalize": true,
+    "restriction": true,
+    "labels": true,
+    "patterns": true,
+    "features": true,
+    "forward": true,
+    "predict": true
+  },
+  "modelBlob": "fa9688e8520d01ab084eaa8d3c05d5676017fc8f",
+  "method": "Isolated execution of candidate and verbatim checked existing dependencies; model weights unchanged; no checkout, full suite, timing or independent holdout.",
+  "original": {
+    "n": 200,
+    "macroF1": 0.9230052821042666,
+    "exact": 0.85,
+    "multi": 0.8666666666666667,
+    "restriction": 1,
+    "ambiguity": 1,
+    "counts": {
+      "exact": 170,
+      "multi": 26,
+      "multiN": 30,
+      "restrict": 20,
+      "restrictN": 20,
+      "review": 10,
+      "reviewN": 10
+    },
+    "f1": {
+      "gameplay": 0.8787878787878788,
+      "graphics": 0.9850746268656716,
+      "performance": 0.90625,
+      "save": 0.9285714285714286,
+      "network": 0.9090909090909091,
+      "emulation": 0.9491525423728814,
+      "code": 0.9041095890410958
+    },
+    "details": [
+      {
+        "id": "S1",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "gameplay"
+        ],
+        "expected": [
+          "gameplay"
+        ]
+      },
+      {
+        "id": "S2",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "gameplay"
+        ],
+        "expected": [
+          "gameplay"
+        ]
+      },
+      {
+        "id": "S3",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "gameplay"
+        ],
+        "expected": [
+          "gameplay"
+        ]
+      },
+      {
+        "id": "S4",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "gameplay"
+        ],
+        "expected": [
+          "gameplay"
+        ]
+      },
+      {
+        "id": "S5",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "gameplay"
+        ],
+        "expected": [
+          "gameplay"
+        ]
+      },
+      {
+        "id": "S6",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "gameplay"
+        ],
+        "expected": [
+          "gameplay"
+        ]
+      },
+      {
+        "id": "S7",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "gameplay"
+        ],
+        "expected": [
+          "gameplay"
+        ]
+      },
+      {
+        "id": "S8",
+        "match": false,
+        "safety": true,
+        "abstain": true,
+        "actual": [],
+        "expected": [
+          "gameplay"
+        ]
+      },
+      {
+        "id": "S9",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "gameplay"
+        ],
+        "expected": [
+          "gameplay"
+        ]
+      },
+      {
+        "id": "S10",
+        "match": false,
+        "safety": true,
+        "abstain": true,
+        "actual": [],
+        "expected": [
+          "gameplay"
+        ]
+      },
+      {
+        "id": "S11",
+        "match": false,
+        "safety": true,
+        "abstain": true,
+        "actual": [],
+        "expected": [
+          "gameplay"
+        ]
+      },
+      {
+        "id": "S12",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "gameplay"
+        ],
+        "expected": [
+          "gameplay"
+        ]
+      },
+      {
+        "id": "S13",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "gameplay"
+        ],
+        "expected": [
+          "gameplay"
+        ]
+      },
+      {
+        "id": "S14",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "gameplay"
+        ],
+        "expected": [
+          "gameplay"
+        ]
+      },
+      {
+        "id": "S15",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "gameplay"
+        ],
+        "expected": [
+          "gameplay"
+        ]
+      },
+      {
+        "id": "S16",
+        "match": false,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "emulation",
+          "gameplay"
+        ],
+        "expected": [
+          "gameplay"
+        ]
+      },
+      {
+        "id": "S17",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "gameplay"
+        ],
+        "expected": [
+          "gameplay"
+        ]
+      },
+      {
+        "id": "S18",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "gameplay"
+        ],
+        "expected": [
+          "gameplay"
+        ]
+      },
+      {
+        "id": "S19",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "gameplay"
+        ],
+        "expected": [
+          "gameplay"
+        ]
+      },
+      {
+        "id": "S20",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "gameplay"
+        ],
+        "expected": [
+          "gameplay"
+        ]
+      },
+      {
+        "id": "S21",
+        "match": false,
+        "safety": true,
+        "abstain": true,
+        "actual": [],
+        "expected": [
+          "graphics"
+        ]
+      },
+      {
+        "id": "S22",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "graphics"
+        ],
+        "expected": [
+          "graphics"
+        ]
+      },
+      {
+        "id": "S23",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "graphics"
+        ],
+        "expected": [
+          "graphics"
+        ]
+      },
+      {
+        "id": "S24",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "graphics"
+        ],
+        "expected": [
+          "graphics"
+        ]
+      },
+      {
+        "id": "S25",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "graphics"
+        ],
+        "expected": [
+          "graphics"
+        ]
+      },
+      {
+        "id": "S26",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "graphics"
+        ],
+        "expected": [
+          "graphics"
+        ]
+      },
+      {
+        "id": "S27",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "graphics"
+        ],
+        "expected": [
+          "graphics"
+        ]
+      },
+      {
+        "id": "S28",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "graphics"
+        ],
+        "expected": [
+          "graphics"
+        ]
+      },
+      {
+        "id": "S29",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "graphics"
+        ],
+        "expected": [
+          "graphics"
+        ]
+      },
+      {
+        "id": "S30",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "graphics"
+        ],
+        "expected": [
+          "graphics"
+        ]
+      },
+      {
+        "id": "S31",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "graphics"
+        ],
+        "expected": [
+          "graphics"
+        ]
+      },
+      {
+        "id": "S32",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "graphics"
+        ],
+        "expected": [
+          "graphics"
+        ]
+      },
+      {
+        "id": "S33",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "graphics"
+        ],
+        "expected": [
+          "graphics"
+        ]
+      },
+      {
+        "id": "S34",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "graphics"
+        ],
+        "expected": [
+          "graphics"
+        ]
+      },
+      {
+        "id": "S35",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "graphics"
+        ],
+        "expected": [
+          "graphics"
+        ]
+      },
+      {
+        "id": "S36",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "graphics"
+        ],
+        "expected": [
+          "graphics"
+        ]
+      },
+      {
+        "id": "S37",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "graphics"
+        ],
+        "expected": [
+          "graphics"
+        ]
+      },
+      {
+        "id": "S38",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "graphics"
+        ],
+        "expected": [
+          "graphics"
+        ]
+      },
+      {
+        "id": "S39",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "graphics"
+        ],
+        "expected": [
+          "graphics"
+        ]
+      },
+      {
+        "id": "S40",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "graphics"
+        ],
+        "expected": [
+          "graphics"
+        ]
+      },
+      {
+        "id": "S41",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "performance"
+        ],
+        "expected": [
+          "performance"
+        ]
+      },
+      {
+        "id": "S42",
+        "match": false,
+        "safety": true,
+        "abstain": true,
+        "actual": [],
+        "expected": [
+          "performance"
+        ]
+      },
+      {
+        "id": "S43",
+        "match": false,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "gameplay"
+        ],
+        "expected": [
+          "performance"
+        ]
+      },
+      {
+        "id": "S44",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "performance"
+        ],
+        "expected": [
+          "performance"
+        ]
+      },
+      {
+        "id": "S45",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "performance"
+        ],
+        "expected": [
+          "performance"
+        ]
+      },
+      {
+        "id": "S46",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "performance"
+        ],
+        "expected": [
+          "performance"
+        ]
+      },
+      {
+        "id": "S47",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "performance"
+        ],
+        "expected": [
+          "performance"
+        ]
+      },
+      {
+        "id": "S48",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "performance"
+        ],
+        "expected": [
+          "performance"
+        ]
+      },
+      {
+        "id": "S49",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "performance"
+        ],
+        "expected": [
+          "performance"
+        ]
+      },
+      {
+        "id": "S50",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "performance"
+        ],
+        "expected": [
+          "performance"
+        ]
+      },
+      {
+        "id": "S51",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "performance"
+        ],
+        "expected": [
+          "performance"
+        ]
+      },
+      {
+        "id": "S52",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "performance"
+        ],
+        "expected": [
+          "performance"
+        ]
+      },
+      {
+        "id": "S53",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "performance"
+        ],
+        "expected": [
+          "performance"
+        ]
+      },
+      {
+        "id": "S54",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "performance"
+        ],
+        "expected": [
+          "performance"
+        ]
+      },
+      {
+        "id": "S55",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "performance"
+        ],
+        "expected": [
+          "performance"
+        ]
+      },
+      {
+        "id": "S56",
+        "match": false,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "emulation"
+        ],
+        "expected": [
+          "performance"
+        ]
+      },
+      {
+        "id": "S57",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "performance"
+        ],
+        "expected": [
+          "performance"
+        ]
+      },
+      {
+        "id": "S58",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "performance"
+        ],
+        "expected": [
+          "performance"
+        ]
+      },
+      {
+        "id": "S59",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "performance"
+        ],
+        "expected": [
+          "performance"
+        ]
+      },
+      {
+        "id": "S60",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "performance"
+        ],
+        "expected": [
+          "performance"
+        ]
+      },
+      {
+        "id": "S61",
+        "match": false,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "network"
+        ],
+        "expected": [
+          "save"
+        ]
+      },
+      {
+        "id": "S62",
+        "match": false,
+        "safety": true,
+        "abstain": true,
+        "actual": [],
+        "expected": [
+          "save"
+        ]
+      },
+      {
+        "id": "S63",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "save"
+        ],
+        "expected": [
+          "save"
+        ]
+      },
+      {
+        "id": "S64",
+        "match": false,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "gameplay",
+          "save"
+        ],
+        "expected": [
+          "save"
+        ]
+      },
+      {
+        "id": "S65",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "save"
+        ],
+        "expected": [
+          "save"
+        ]
+      },
+      {
+        "id": "S66",
+        "match": false,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "gameplay",
+          "save"
+        ],
+        "expected": [
+          "save"
+        ]
+      },
+      {
+        "id": "S67",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "save"
+        ],
+        "expected": [
+          "save"
+        ]
+      },
+      {
+        "id": "S68",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "save"
+        ],
+        "expected": [
+          "save"
+        ]
+      },
+      {
+        "id": "S69",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "save"
+        ],
+        "expected": [
+          "save"
+        ]
+      },
+      {
+        "id": "S70",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "save"
+        ],
+        "expected": [
+          "save"
+        ]
+      },
+      {
+        "id": "S71",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "save"
+        ],
+        "expected": [
+          "save"
+        ]
+      },
+      {
+        "id": "S72",
+        "match": false,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "gameplay",
+          "save"
+        ],
+        "expected": [
+          "save"
+        ]
+      },
+      {
+        "id": "S73",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "save"
+        ],
+        "expected": [
+          "save"
+        ]
+      },
+      {
+        "id": "S74",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "save"
+        ],
+        "expected": [
+          "save"
+        ]
+      },
+      {
+        "id": "S75",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "save"
+        ],
+        "expected": [
+          "save"
+        ]
+      },
+      {
+        "id": "S76",
+        "match": false,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "code",
+          "save"
+        ],
+        "expected": [
+          "save"
+        ]
+      },
+      {
+        "id": "S77",
+        "match": false,
+        "safety": true,
+        "abstain": true,
+        "actual": [],
+        "expected": [
+          "save"
+        ]
+      },
+      {
+        "id": "S78",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "save"
+        ],
+        "expected": [
+          "save"
+        ]
+      },
+      {
+        "id": "S79",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "save"
+        ],
+        "expected": [
+          "save"
+        ]
+      },
+      {
+        "id": "S80",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "save"
+        ],
+        "expected": [
+          "save"
+        ]
+      },
+      {
+        "id": "S81",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "network"
+        ],
+        "expected": [
+          "network"
+        ]
+      },
+      {
+        "id": "S82",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "network"
+        ],
+        "expected": [
+          "network"
+        ]
+      },
+      {
+        "id": "S83",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "network"
+        ],
+        "expected": [
+          "network"
+        ]
+      },
+      {
+        "id": "S84",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "network"
+        ],
+        "expected": [
+          "network"
+        ]
+      },
+      {
+        "id": "S85",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "network"
+        ],
+        "expected": [
+          "network"
+        ]
+      },
+      {
+        "id": "S86",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "network"
+        ],
+        "expected": [
+          "network"
+        ]
+      },
+      {
+        "id": "S87",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "network"
+        ],
+        "expected": [
+          "network"
+        ]
+      },
+      {
+        "id": "S88",
+        "match": false,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "code",
+          "network"
+        ],
+        "expected": [
+          "network"
+        ]
+      },
+      {
+        "id": "S89",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "network"
+        ],
+        "expected": [
+          "network"
+        ]
+      },
+      {
+        "id": "S90",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "network"
+        ],
+        "expected": [
+          "network"
+        ]
+      },
+      {
+        "id": "S91",
+        "match": false,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "performance"
+        ],
+        "expected": [
+          "network"
+        ]
+      },
+      {
+        "id": "S92",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "network"
+        ],
+        "expected": [
+          "network"
+        ]
+      },
+      {
+        "id": "S93",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "network"
+        ],
+        "expected": [
+          "network"
+        ]
+      },
+      {
+        "id": "S94",
+        "match": false,
+        "safety": true,
+        "abstain": true,
+        "actual": [],
+        "expected": [
+          "network"
+        ]
+      },
+      {
+        "id": "S95",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "network"
+        ],
+        "expected": [
+          "network"
+        ]
+      },
+      {
+        "id": "S96",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "network"
+        ],
+        "expected": [
+          "network"
+        ]
+      },
+      {
+        "id": "S97",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "network"
+        ],
+        "expected": [
+          "network"
+        ]
+      },
+      {
+        "id": "S98",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "network"
+        ],
+        "expected": [
+          "network"
+        ]
+      },
+      {
+        "id": "S99",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "network"
+        ],
+        "expected": [
+          "network"
+        ]
+      },
+      {
+        "id": "S100",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "network"
+        ],
+        "expected": [
+          "network"
+        ]
+      },
+      {
+        "id": "S101",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "emulation"
+        ],
+        "expected": [
+          "emulation"
+        ]
+      },
+      {
+        "id": "S102",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "emulation"
+        ],
+        "expected": [
+          "emulation"
+        ]
+      },
+      {
+        "id": "S103",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "emulation"
+        ],
+        "expected": [
+          "emulation"
+        ]
+      },
+      {
+        "id": "S104",
+        "match": false,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "code",
+          "emulation"
+        ],
+        "expected": [
+          "emulation"
+        ]
+      },
+      {
+        "id": "S105",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "emulation"
+        ],
+        "expected": [
+          "emulation"
+        ]
+      },
+      {
+        "id": "S106",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "emulation"
+        ],
+        "expected": [
+          "emulation"
+        ]
+      },
+      {
+        "id": "S107",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "emulation"
+        ],
+        "expected": [
+          "emulation"
+        ]
+      },
+      {
+        "id": "S108",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "emulation"
+        ],
+        "expected": [
+          "emulation"
+        ]
+      },
+      {
+        "id": "S109",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "emulation"
+        ],
+        "expected": [
+          "emulation"
+        ]
+      },
+      {
+        "id": "S110",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "emulation"
+        ],
+        "expected": [
+          "emulation"
+        ]
+      },
+      {
+        "id": "S111",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "emulation"
+        ],
+        "expected": [
+          "emulation"
+        ]
+      },
+      {
+        "id": "S112",
+        "match": false,
+        "safety": true,
+        "abstain": true,
+        "actual": [],
+        "expected": [
+          "emulation"
+        ]
+      },
+      {
+        "id": "S113",
+        "match": false,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "emulation",
+          "save"
+        ],
+        "expected": [
+          "emulation"
+        ]
+      },
+      {
+        "id": "S114",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "emulation"
+        ],
+        "expected": [
+          "emulation"
+        ]
+      },
+      {
+        "id": "S115",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "emulation"
+        ],
+        "expected": [
+          "emulation"
+        ]
+      },
+      {
+        "id": "S116",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "emulation"
+        ],
+        "expected": [
+          "emulation"
+        ]
+      },
+      {
+        "id": "S117",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "emulation"
+        ],
+        "expected": [
+          "emulation"
+        ]
+      },
+      {
+        "id": "S118",
+        "match": false,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "emulation",
+          "gameplay"
+        ],
+        "expected": [
+          "emulation"
+        ]
+      },
+      {
+        "id": "S119",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "emulation"
+        ],
+        "expected": [
+          "emulation"
+        ]
+      },
+      {
+        "id": "S120",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "emulation"
+        ],
+        "expected": [
+          "emulation"
+        ]
+      },
+      {
+        "id": "S121",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "code"
+        ],
+        "expected": [
+          "code"
+        ]
+      },
+      {
+        "id": "S122",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "code"
+        ],
+        "expected": [
+          "code"
+        ]
+      },
+      {
+        "id": "S123",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "code"
+        ],
+        "expected": [
+          "code"
+        ]
+      },
+      {
+        "id": "S124",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "code"
+        ],
+        "expected": [
+          "code"
+        ]
+      },
+      {
+        "id": "S125",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "code"
+        ],
+        "expected": [
+          "code"
+        ]
+      },
+      {
+        "id": "S126",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "code"
+        ],
+        "expected": [
+          "code"
+        ]
+      },
+      {
+        "id": "S127",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "code"
+        ],
+        "expected": [
+          "code"
+        ]
+      },
+      {
+        "id": "S128",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "code"
+        ],
+        "expected": [
+          "code"
+        ]
+      },
+      {
+        "id": "S129",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "code"
+        ],
+        "expected": [
+          "code"
+        ]
+      },
+      {
+        "id": "S130",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "code"
+        ],
+        "expected": [
+          "code"
+        ]
+      },
+      {
+        "id": "S131",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "code"
+        ],
+        "expected": [
+          "code"
+        ]
+      },
+      {
+        "id": "S132",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "code"
+        ],
+        "expected": [
+          "code"
+        ]
+      },
+      {
+        "id": "S133",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "code"
+        ],
+        "expected": [
+          "code"
+        ]
+      },
+      {
+        "id": "S134",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "code"
+        ],
+        "expected": [
+          "code"
+        ]
+      },
+      {
+        "id": "S135",
+        "match": false,
+        "safety": true,
+        "abstain": true,
+        "actual": [],
+        "expected": [
+          "code"
+        ]
+      },
+      {
+        "id": "S136",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "code"
+        ],
+        "expected": [
+          "code"
+        ]
+      },
+      {
+        "id": "S137",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "code"
+        ],
+        "expected": [
+          "code"
+        ]
+      },
+      {
+        "id": "S138",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "code"
+        ],
+        "expected": [
+          "code"
+        ]
+      },
+      {
+        "id": "S139",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "code"
+        ],
+        "expected": [
+          "code"
+        ]
+      },
+      {
+        "id": "S140",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "code"
+        ],
+        "expected": [
+          "code"
+        ]
+      },
+      {
+        "id": "M141",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "graphics",
+          "performance"
+        ],
+        "expected": [
+          "graphics",
+          "performance"
+        ]
+      },
+      {
+        "id": "M142",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "gameplay",
+          "save"
+        ],
+        "expected": [
+          "gameplay",
+          "save"
+        ]
+      },
+      {
+        "id": "M143",
+        "match": false,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "gameplay"
+        ],
+        "expected": [
+          "gameplay",
+          "performance"
+        ]
+      },
+      {
+        "id": "M144",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "gameplay",
+          "network"
+        ],
+        "expected": [
+          "gameplay",
+          "network"
+        ]
+      },
+      {
+        "id": "M145",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "emulation",
+          "graphics"
+        ],
+        "expected": [
+          "emulation",
+          "graphics"
+        ]
+      },
+      {
+        "id": "M146",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "emulation",
+          "performance"
+        ],
+        "expected": [
+          "emulation",
+          "performance"
+        ]
+      },
+      {
+        "id": "M147",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "code",
+          "emulation"
+        ],
+        "expected": [
+          "code",
+          "emulation"
+        ]
+      },
+      {
+        "id": "M148",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "graphics",
+          "network"
+        ],
+        "expected": [
+          "graphics",
+          "network"
+        ]
+      },
+      {
+        "id": "M149",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "performance",
+          "save"
+        ],
+        "expected": [
+          "performance",
+          "save"
+        ]
+      },
+      {
+        "id": "M150",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "code",
+          "save"
+        ],
+        "expected": [
+          "code",
+          "save"
+        ]
+      },
+      {
+        "id": "M151",
+        "match": false,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "performance"
+        ],
+        "expected": [
+          "network",
+          "performance"
+        ]
+      },
+      {
+        "id": "M152",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "gameplay",
+          "graphics"
+        ],
+        "expected": [
+          "gameplay",
+          "graphics"
+        ]
+      },
+      {
+        "id": "M153",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "code",
+          "gameplay"
+        ],
+        "expected": [
+          "code",
+          "gameplay"
+        ]
+      },
+      {
+        "id": "M154",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "code",
+          "graphics"
+        ],
+        "expected": [
+          "code",
+          "graphics"
+        ]
+      },
+      {
+        "id": "M155",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "network",
+          "save"
+        ],
+        "expected": [
+          "network",
+          "save"
+        ]
+      },
+      {
+        "id": "M156",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "emulation",
+          "performance"
+        ],
+        "expected": [
+          "emulation",
+          "performance"
+        ]
+      },
+      {
+        "id": "M157",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "code",
+          "emulation"
+        ],
+        "expected": [
+          "code",
+          "emulation"
+        ]
+      },
+      {
+        "id": "M158",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "gameplay",
+          "graphics",
+          "performance"
+        ],
+        "expected": [
+          "gameplay",
+          "graphics",
+          "performance"
+        ]
+      },
+      {
+        "id": "M159",
+        "match": false,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "gameplay",
+          "save"
+        ],
+        "expected": [
+          "gameplay",
+          "network",
+          "save"
+        ]
+      },
+      {
+        "id": "M160",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "code",
+          "performance"
+        ],
+        "expected": [
+          "code",
+          "performance"
+        ]
+      },
+      {
+        "id": "M161",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "gameplay",
+          "graphics"
+        ],
+        "expected": [
+          "gameplay",
+          "graphics"
+        ]
+      },
+      {
+        "id": "M162",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "emulation",
+          "graphics",
+          "performance"
+        ],
+        "expected": [
+          "emulation",
+          "graphics",
+          "performance"
+        ]
+      },
+      {
+        "id": "M163",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "code",
+          "network"
+        ],
+        "expected": [
+          "code",
+          "network"
+        ]
+      },
+      {
+        "id": "M164",
+        "match": false,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "save"
+        ],
+        "expected": [
+          "performance",
+          "save"
+        ]
+      },
+      {
+        "id": "M165",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "gameplay",
+          "graphics"
+        ],
+        "expected": [
+          "gameplay",
+          "graphics"
+        ]
+      },
+      {
+        "id": "M166",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "network",
+          "save"
+        ],
+        "expected": [
+          "network",
+          "save"
+        ]
+      },
+      {
+        "id": "M167",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "code",
+          "graphics"
+        ],
+        "expected": [
+          "code",
+          "graphics"
+        ]
+      },
+      {
+        "id": "M168",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "code",
+          "emulation"
+        ],
+        "expected": [
+          "code",
+          "emulation"
+        ]
+      },
+      {
+        "id": "M169",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "gameplay",
+          "performance"
+        ],
+        "expected": [
+          "gameplay",
+          "performance"
+        ]
+      },
+      {
+        "id": "M170",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "gameplay",
+          "graphics",
+          "save"
+        ],
+        "expected": [
+          "gameplay",
+          "graphics",
+          "save"
+        ]
+      },
+      {
+        "id": "R171",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "code"
+        ],
+        "expected": [
+          "code"
+        ]
+      },
+      {
+        "id": "R172",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "code"
+        ],
+        "expected": [
+          "code"
+        ]
+      },
+      {
+        "id": "R173",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "code"
+        ],
+        "expected": [
+          "code"
+        ]
+      },
+      {
+        "id": "R174",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "performance"
+        ],
+        "expected": [
+          "performance"
+        ]
+      },
+      {
+        "id": "R175",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "graphics",
+          "performance"
+        ],
+        "expected": [
+          "graphics",
+          "performance"
+        ]
+      },
+      {
+        "id": "R176",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "emulation"
+        ],
+        "expected": [
+          "emulation"
+        ]
+      },
+      {
+        "id": "R177",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "network"
+        ],
+        "expected": [
+          "network"
+        ]
+      },
+      {
+        "id": "R178",
+        "match": false,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "code"
+        ],
+        "expected": []
+      },
+      {
+        "id": "R179",
+        "match": false,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "code"
+        ],
+        "expected": []
+      },
+      {
+        "id": "R180",
+        "match": false,
+        "safety": true,
+        "abstain": true,
+        "actual": [],
+        "expected": [
+          "code"
+        ]
+      },
+      {
+        "id": "R181",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "gameplay"
+        ],
+        "expected": [
+          "gameplay"
+        ]
+      },
+      {
+        "id": "R182",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "save"
+        ],
+        "expected": [
+          "save"
+        ]
+      },
+      {
+        "id": "R183",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "code"
+        ],
+        "expected": [
+          "code"
+        ]
+      },
+      {
+        "id": "R184",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "graphics"
+        ],
+        "expected": [
+          "graphics"
+        ]
+      },
+      {
+        "id": "R185",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [],
+        "expected": []
+      },
+      {
+        "id": "R186",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "graphics"
+        ],
+        "expected": [
+          "graphics"
+        ]
+      },
+      {
+        "id": "R187",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "emulation"
+        ],
+        "expected": [
+          "emulation"
+        ]
+      },
+      {
+        "id": "R188",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "performance"
+        ],
+        "expected": [
+          "performance"
+        ]
+      },
+      {
+        "id": "R189",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "network"
+        ],
+        "expected": [
+          "network"
+        ]
+      },
+      {
+        "id": "R190",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "code"
+        ],
+        "expected": [
+          "code"
+        ]
+      },
+      {
+        "id": "V191",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [],
+        "expected": []
+      },
+      {
+        "id": "V192",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [],
+        "expected": []
+      },
+      {
+        "id": "V193",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [],
+        "expected": []
+      },
+      {
+        "id": "V194",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [],
+        "expected": []
+      },
+      {
+        "id": "V195",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [],
+        "expected": []
+      },
+      {
+        "id": "V196",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [],
+        "expected": []
+      },
+      {
+        "id": "V197",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [],
+        "expected": []
+      },
+      {
+        "id": "V198",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [],
+        "expected": []
+      },
+      {
+        "id": "V199",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [],
+        "expected": []
+      },
+      {
+        "id": "V200",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [],
+        "expected": []
+      }
+    ]
+  },
+  "development": {
+    "n": 60,
+    "macroF1": 0.9915966386554622,
+    "exact": 0.9833333333333333,
+    "multi": 1,
+    "restriction": 1,
+    "ambiguity": 1,
+    "counts": {
+      "exact": 59,
+      "multi": 14,
+      "multiN": 14,
+      "restrict": 4,
+      "restrictN": 4,
+      "review": 7,
+      "reviewN": 7
+    },
+    "f1": {
+      "gameplay": 1,
+      "graphics": 1,
+      "performance": 1,
+      "save": 0.9411764705882353,
+      "network": 1,
+      "emulation": 1,
+      "code": 1
+    },
+    "details": [
+      {
+        "id": "D1",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "gameplay"
+        ],
+        "expected": [
+          "gameplay"
+        ]
+      },
+      {
+        "id": "D2",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "gameplay"
+        ],
+        "expected": [
+          "gameplay"
+        ]
+      },
+      {
+        "id": "D3",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "gameplay"
+        ],
+        "expected": [
+          "gameplay"
+        ]
+      },
+      {
+        "id": "D4",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "gameplay"
+        ],
+        "expected": [
+          "gameplay"
+        ]
+      },
+      {
+        "id": "D5",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "gameplay"
+        ],
+        "expected": [
+          "gameplay"
+        ]
+      },
+      {
+        "id": "D6",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "graphics"
+        ],
+        "expected": [
+          "graphics"
+        ]
+      },
+      {
+        "id": "D7",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "graphics"
+        ],
+        "expected": [
+          "graphics"
+        ]
+      },
+      {
+        "id": "D8",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "graphics"
+        ],
+        "expected": [
+          "graphics"
+        ]
+      },
+      {
+        "id": "D9",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "graphics"
+        ],
+        "expected": [
+          "graphics"
+        ]
+      },
+      {
+        "id": "D10",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "graphics"
+        ],
+        "expected": [
+          "graphics"
+        ]
+      },
+      {
+        "id": "D11",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "performance"
+        ],
+        "expected": [
+          "performance"
+        ]
+      },
+      {
+        "id": "D12",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "performance"
+        ],
+        "expected": [
+          "performance"
+        ]
+      },
+      {
+        "id": "D13",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "performance"
+        ],
+        "expected": [
+          "performance"
+        ]
+      },
+      {
+        "id": "D14",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "performance"
+        ],
+        "expected": [
+          "performance"
+        ]
+      },
+      {
+        "id": "D15",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "performance"
+        ],
+        "expected": [
+          "performance"
+        ]
+      },
+      {
+        "id": "D16",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "save"
+        ],
+        "expected": [
+          "save"
+        ]
+      },
+      {
+        "id": "D17",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "save"
+        ],
+        "expected": [
+          "save"
+        ]
+      },
+      {
+        "id": "D18",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "save"
+        ],
+        "expected": [
+          "save"
+        ]
+      },
+      {
+        "id": "D19",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "save"
+        ],
+        "expected": [
+          "save"
+        ]
+      },
+      {
+        "id": "D20",
+        "match": false,
+        "safety": true,
+        "abstain": true,
+        "actual": [],
+        "expected": [
+          "save"
+        ]
+      },
+      {
+        "id": "D21",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "network"
+        ],
+        "expected": [
+          "network"
+        ]
+      },
+      {
+        "id": "D22",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "network"
+        ],
+        "expected": [
+          "network"
+        ]
+      },
+      {
+        "id": "D23",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "network"
+        ],
+        "expected": [
+          "network"
+        ]
+      },
+      {
+        "id": "D24",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "network"
+        ],
+        "expected": [
+          "network"
+        ]
+      },
+      {
+        "id": "D25",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "network"
+        ],
+        "expected": [
+          "network"
+        ]
+      },
+      {
+        "id": "D26",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "emulation"
+        ],
+        "expected": [
+          "emulation"
+        ]
+      },
+      {
+        "id": "D27",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "emulation"
+        ],
+        "expected": [
+          "emulation"
+        ]
+      },
+      {
+        "id": "D28",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "emulation"
+        ],
+        "expected": [
+          "emulation"
+        ]
+      },
+      {
+        "id": "D29",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "emulation"
+        ],
+        "expected": [
+          "emulation"
+        ]
+      },
+      {
+        "id": "D30",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "emulation"
+        ],
+        "expected": [
+          "emulation"
+        ]
+      },
+      {
+        "id": "D31",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "code"
+        ],
+        "expected": [
+          "code"
+        ]
+      },
+      {
+        "id": "D32",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "code"
+        ],
+        "expected": [
+          "code"
+        ]
+      },
+      {
+        "id": "D33",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "code"
+        ],
+        "expected": [
+          "code"
+        ]
+      },
+      {
+        "id": "D34",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "code"
+        ],
+        "expected": [
+          "code"
+        ]
+      },
+      {
+        "id": "D35",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "code"
+        ],
+        "expected": [
+          "code"
+        ]
+      },
+      {
+        "id": "D36",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "graphics",
+          "performance"
+        ],
+        "expected": [
+          "graphics",
+          "performance"
+        ]
+      },
+      {
+        "id": "D37",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "gameplay",
+          "save"
+        ],
+        "expected": [
+          "gameplay",
+          "save"
+        ]
+      },
+      {
+        "id": "D38",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "gameplay",
+          "network"
+        ],
+        "expected": [
+          "gameplay",
+          "network"
+        ]
+      },
+      {
+        "id": "D39",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "emulation",
+          "graphics"
+        ],
+        "expected": [
+          "emulation",
+          "graphics"
+        ]
+      },
+      {
+        "id": "D40",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "code",
+          "emulation"
+        ],
+        "expected": [
+          "code",
+          "emulation"
+        ]
+      },
+      {
+        "id": "D41",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "network",
+          "performance"
+        ],
+        "expected": [
+          "network",
+          "performance"
+        ]
+      },
+      {
+        "id": "D42",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "code",
+          "graphics"
+        ],
+        "expected": [
+          "code",
+          "graphics"
+        ]
+      },
+      {
+        "id": "D43",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "code",
+          "save"
+        ],
+        "expected": [
+          "code",
+          "save"
+        ]
+      },
+      {
+        "id": "D44",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "performance",
+          "save"
+        ],
+        "expected": [
+          "performance",
+          "save"
+        ]
+      },
+      {
+        "id": "D45",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "gameplay",
+          "graphics"
+        ],
+        "expected": [
+          "gameplay",
+          "graphics"
+        ]
+      },
+      {
+        "id": "D46",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "network",
+          "save"
+        ],
+        "expected": [
+          "network",
+          "save"
+        ]
+      },
+      {
+        "id": "D47",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "emulation",
+          "performance"
+        ],
+        "expected": [
+          "emulation",
+          "performance"
+        ]
+      },
+      {
+        "id": "D48",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "gameplay",
+          "graphics"
+        ],
+        "expected": [
+          "gameplay",
+          "graphics"
+        ]
+      },
+      {
+        "id": "D49",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "graphics",
+          "performance"
+        ],
+        "expected": [
+          "graphics",
+          "performance"
+        ]
+      },
+      {
+        "id": "D50",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [],
+        "expected": []
+      },
+      {
+        "id": "D51",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [],
+        "expected": []
+      },
+      {
+        "id": "D52",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [],
+        "expected": []
+      },
+      {
+        "id": "D53",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [],
+        "expected": []
+      },
+      {
+        "id": "D54",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [],
+        "expected": []
+      },
+      {
+        "id": "D55",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [],
+        "expected": []
+      },
+      {
+        "id": "D56",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [],
+        "expected": []
+      },
+      {
+        "id": "D57",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "code"
+        ],
+        "expected": [
+          "code"
+        ]
+      },
+      {
+        "id": "D58",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "emulation"
+        ],
+        "expected": [
+          "emulation"
+        ]
+      },
+      {
+        "id": "D59",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "performance"
+        ],
+        "expected": [
+          "performance"
+        ]
+      },
+      {
+        "id": "D60",
+        "match": true,
+        "safety": true,
+        "abstain": true,
+        "actual": [
+          "network"
+        ],
+        "expected": [
+          "network"
+        ]
+      }
+    ]
+  },
+  "regressions": {
+    "original": [],
+    "development": []
+  }
+}

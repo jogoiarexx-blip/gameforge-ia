@@ -616,6 +616,59 @@ ${$('gdd').value.slice(task.start,task.end).slice(0,1400)}${task.notes?'\n\nNota
       feedback('Restauração cancelada; projeto anterior preservado. '+e.message,true);
     }finally{projectOperations--;}
   });
+  let autonomousCandidate=null;
+  function autonomousRequestKey(){
+    return JSON.stringify({gdd:$('gdd').value,instruction:$('instruction').value,options:creationOptions()});
+  }
+  $('autonomous-create').addEventListener('click',()=>projectOperation(async()=>{
+    const button=$('autonomous-create'),out=$('autonomous-status');
+    button.disabled=true;$('autonomous-use').disabled=true;autonomousCandidate=null;
+    $('autonomous-report').textContent='';let frame=null;
+    try{
+      if(qaState.candidate||stagedImprovement)throw Error('Conclua ou descarte a proposta pendente primeiro.');
+      const requestKey=autonomousRequestKey();
+      const result=await GameForgeAutonomousCreation.run({gdd:$('gdd').value,instruction:$('instruction').value,options:creationOptions()},{
+        parse:GameForgeParser.parseGdd,generate:GameForgeGenerator.generate,
+        onUpdate:message=>out.textContent=message,
+        test:async source=>{
+          frame=document.createElement('iframe');frame.setAttribute('sandbox','allow-scripts');
+          frame.title='Teste isolado do candidato';frame.style.cssText='display:block;width:100%;height:540px;border:0';
+          const loaded=new Promise((resolve,reject)=>{
+            const timer=setTimeout(()=>reject(Error('Tempo limite ao abrir candidato.')),15000);
+            frame.onload=()=>{clearTimeout(timer);resolve();};
+          });
+          frame.srcdoc=GameForgeGenerator.shell(source.spec.title,source.files['style.css'],source.files['game.js'],true,source.files);
+          $('autonomous-status').parentElement.append(frame);frame.scrollIntoView({block:'center'});await loaded;
+          const plan=GameForgeScenarioQA.plan(source);
+          return GameForgeScenarioQA.execute({...source,plan,frame,sleep:ms=>new Promise(resolve=>setTimeout(resolve,Math.max(ms,1200))),onUpdate:message=>out.textContent=message});
+        }
+      });
+      $('autonomous-report').textContent=JSON.stringify(result.report,null,2);
+      if(requestKey!==autonomousRequestKey())throw Error('Pedido alterado durante o ciclo. Crie novamente.');
+      if(result.canUse){autonomousCandidate={...result,requestKey,projectId:assetProjectId,generation:state.generation,baseline:GameForgeRequirementEvidence.fingerprint(state.files)};$('autonomous-use').disabled=false;}
+      out.textContent=result.report.status+' · '+result.report.pending.length+' pendência(s). Revise o relatório; campanha completa ainda não verificada.';
+    }catch(e){out.textContent=e.message;}finally{frame?.remove();button.disabled=false;}
+  }));
+  $('autonomous-use').addEventListener('click',()=>projectOperation(async()=>{
+    const c=autonomousCandidate;if(!c)return;
+    try{
+      if(c.requestKey!==autonomousRequestKey()||c.projectId!==assetProjectId||c.generation!==state.generation||c.baseline!==GameForgeRequirementEvidence.fingerprint(state.files)||qaState.candidate||stagedImprovement)throw Error('Pedido ou projeto mudou. Crie outro candidato.');
+      if(state.files['game.js']){
+        const encoded=GameForgeProject.encode(projectSnapshot());
+        const assets=currentAssetManifest();
+        if(assets.assets.length){
+          const binary=await assetBinaryFiles();
+          fileBlob(GameForgeZip.zipFiles({'PROJETO.gameforge.json':encoded,...binary}),projectName().replace(/\s+/g,'-')+'-antes-criacao.gameforge.zip');
+        }else fileBlob(new Blob([encoded],{type:'application/json'}),projectName().replace(/\s+/g,'-')+'-antes-criacao.gameforge.json');
+      }
+      state.files=c.files;state.spec=c.spec;state.generation++;assetProjectId=GameForgeAssetLibrary.newId();
+      unrestoredProject=false;devHistory.length=0;renderHistory();
+      qaState.last=null;qaState.baseline=null;qaState.vision=null;
+      listFiles();selectFile('game.js');await runPreview();roadmapRender();qaButtons();saveState();
+      $('autonomous-status').textContent='Candidato aberto no Studio. Teste a campanha e baixe o ZIP pelos controles de exportação.';
+    }catch(e){$('autonomous-status').textContent=e.message;}
+    finally{autonomousCandidate=null;$('autonomous-use').disabled=true;}
+  }));
   async function generate(){
     if(stagedImprovement){feedback('Descarte a proposta pendente antes de gerar outro jogo.',true);return;}
     if(qaState.candidate){feedback('Aceite ou descarte a correção candidata antes de gerar outro jogo.',true);return;}

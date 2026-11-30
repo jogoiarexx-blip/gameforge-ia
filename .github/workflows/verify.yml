@@ -65,6 +65,8 @@ jobs:
         run: python tests/browser-gf15-scenarios.py
       - name: GF-ARCH-14 — evidências e exportação de relatórios no Chromium
         run: python tests/browser-gf14-evidence.py
+      - name: GF-AI-15 — criação independente e ZIP no Chromium
+        run: python tests/browser-gf-ai-15.py
       - name: GF-AI-12 — revisar proposta local no Chromium (Ollama simulado)
         run: python tests/browser-gf-ai-12.py
       - name: GF-ARCH-13 — aprovar e descartar propostas no navegador

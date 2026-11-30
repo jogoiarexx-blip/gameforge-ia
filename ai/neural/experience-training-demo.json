@@ -1,0 +1,789 @@
+{
+  "warning": "Dados sintéticos; hashes fictícios, categorias manuais, checks artificiais.",
+  "rows": [
+    {
+      "reviewed": true,
+      "label": "gameplay",
+      "record": {
+        "version": 1,
+        "project": "Fixture-Futebol",
+        "architecture": "generic",
+        "scope": "gameplay",
+        "strategy": "config-value",
+        "symptom": "Atacante precisa receber passe direcionado ao companheiro",
+        "lesson": "Exemplo sintético de classificação; teste de configuração artificial, não evidencia correção do sintoma.",
+        "status": "verified-declarative",
+        "digests": {
+          "source": "0000000000000000000000000000000000000000000000000000000000000001",
+          "candidate": "0000000000000000000000000000000000000000000000000000000000000065",
+          "tests": "00000000000000000000000000000000000000000000000000000000000000c9"
+        },
+        "improved": [
+          "fixture"
+        ],
+        "regressions": [],
+        "failed": [],
+        "evidenceScope": "declarative-json-text-only",
+        "provenance": "local-checks-not-signed"
+      }
+    },
+    {
+      "reviewed": true,
+      "label": "graphics",
+      "record": {
+        "version": 1,
+        "project": "Fixture-Futebol",
+        "architecture": "generic",
+        "scope": "graphics",
+        "strategy": "config-value",
+        "symptom": "Placar precisa de contraste para leitura em partida",
+        "lesson": "Exemplo sintético de classificação; teste de configuração artificial, não evidencia correção do sintoma.",
+        "status": "verified-declarative",
+        "digests": {
+          "source": "0000000000000000000000000000000000000000000000000000000000000002",
+          "candidate": "0000000000000000000000000000000000000000000000000000000000000066",
+          "tests": "00000000000000000000000000000000000000000000000000000000000000ca"
+        },
+        "improved": [
+          "fixture"
+        ],
+        "regressions": [],
+        "failed": [],
+        "evidenceScope": "declarative-json-text-only",
+        "provenance": "local-checks-not-signed"
+      }
+    },
+    {
+      "reviewed": true,
+      "label": "performance",
+      "record": {
+        "version": 1,
+        "project": "Fixture-Futebol",
+        "architecture": "generic",
+        "scope": "performance",
+        "strategy": "config-value",
+        "symptom": "Reduzir custo do quadro com arquibancadas lotadas",
+        "lesson": "Exemplo sintético de classificação; teste de configuração artificial, não evidencia correção do sintoma.",
+        "status": "verified-declarative",
+        "digests": {
+          "source": "0000000000000000000000000000000000000000000000000000000000000003",
+          "candidate": "0000000000000000000000000000000000000000000000000000000000000067",
+          "tests": "00000000000000000000000000000000000000000000000000000000000000cb"
+        },
+        "improved": [
+          "fixture"
+        ],
+        "regressions": [],
+        "failed": [],
+        "evidenceScope": "declarative-json-text-only",
+        "provenance": "local-checks-not-signed"
+      }
+    },
+    {
+      "reviewed": true,
+      "label": "save",
+      "record": {
+        "version": 1,
+        "project": "Fixture-Futebol",
+        "architecture": "generic",
+        "scope": "save",
+        "strategy": "config-value",
+        "symptom": "Restaurar campeonato e tabela depois de fechar",
+        "lesson": "Exemplo sintético de classificação; teste de configuração artificial, não evidencia correção do sintoma.",
+        "status": "verified-declarative",
+        "digests": {
+          "source": "0000000000000000000000000000000000000000000000000000000000000004",
+          "candidate": "0000000000000000000000000000000000000000000000000000000000000068",
+          "tests": "00000000000000000000000000000000000000000000000000000000000000cc"
+        },
+        "improved": [
+          "fixture"
+        ],
+        "regressions": [],
+        "failed": [],
+        "evidenceScope": "declarative-json-text-only",
+        "provenance": "local-checks-not-signed"
+      }
+    },
+    {
+      "reviewed": true,
+      "label": "network",
+      "record": {
+        "version": 1,
+        "project": "Fixture-Futebol",
+        "architecture": "generic",
+        "scope": "network",
+        "strategy": "config-value",
+        "symptom": "Segundo participante perde conexão da partida local",
+        "lesson": "Exemplo sintético de classificação; teste de configuração artificial, não evidencia correção do sintoma.",
+        "status": "verified-declarative",
+        "digests": {
+          "source": "0000000000000000000000000000000000000000000000000000000000000005",
+          "candidate": "0000000000000000000000000000000000000000000000000000000000000069",
+          "tests": "00000000000000000000000000000000000000000000000000000000000000cd"
+        },
+        "improved": [
+          "fixture"
+        ],
+        "regressions": [],
+        "failed": [],
+        "evidenceScope": "declarative-json-text-only",
+        "provenance": "local-checks-not-signed"
+      }
+    },
+    {
+      "reviewed": true,
+      "label": "code",
+      "record": {
+        "version": 1,
+        "project": "Fixture-Futebol",
+        "architecture": "generic",
+        "scope": "code",
+        "strategy": "config-value",
+        "symptom": "Import relativo aponta para módulo inexistente",
+        "lesson": "Exemplo sintético de classificação; teste de configuração artificial, não evidencia correção do sintoma.",
+        "status": "verified-declarative",
+        "digests": {
+          "source": "0000000000000000000000000000000000000000000000000000000000000006",
+          "candidate": "000000000000000000000000000000000000000000000000000000000000006a",
+          "tests": "00000000000000000000000000000000000000000000000000000000000000ce"
+        },
+        "improved": [
+          "fixture"
+        ],
+        "regressions": [],
+        "failed": [],
+        "evidenceScope": "declarative-json-text-only",
+        "provenance": "local-checks-not-signed"
+      }
+    },
+    {
+      "reviewed": true,
+      "label": "gameplay",
+      "record": {
+        "version": 1,
+        "project": "Fixture-Mare",
+        "architecture": "generic",
+        "scope": "gameplay",
+        "strategy": "config-value",
+        "symptom": "Remo deve controlar deslocamento da jangada",
+        "lesson": "Exemplo sintético de classificação; teste de configuração artificial, não evidencia correção do sintoma.",
+        "status": "verified-declarative",
+        "digests": {
+          "source": "0000000000000000000000000000000000000000000000000000000000000007",
+          "candidate": "000000000000000000000000000000000000000000000000000000000000006b",
+          "tests": "00000000000000000000000000000000000000000000000000000000000000cf"
+        },
+        "improved": [
+          "fixture"
+        ],
+        "regressions": [],
+        "failed": [],
+        "evidenceScope": "declarative-json-text-only",
+        "provenance": "local-checks-not-signed"
+      }
+    },
+    {
+      "reviewed": true,
+      "label": "graphics",
+      "record": {
+        "version": 1,
+        "project": "Fixture-Mare",
+        "architecture": "generic",
+        "scope": "graphics",
+        "strategy": "config-value",
+        "symptom": "Oclusão e reflexo da água precisam de ajuste",
+        "lesson": "Exemplo sintético de classificação; teste de configuração artificial, não evidencia correção do sintoma.",
+        "status": "verified-declarative",
+        "digests": {
+          "source": "0000000000000000000000000000000000000000000000000000000000000008",
+          "candidate": "000000000000000000000000000000000000000000000000000000000000006c",
+          "tests": "00000000000000000000000000000000000000000000000000000000000000d0"
+        },
+        "improved": [
+          "fixture"
+        ],
+        "regressions": [],
+        "failed": [],
+        "evidenceScope": "declarative-json-text-only",
+        "provenance": "local-checks-not-signed"
+      }
+    },
+    {
+      "reviewed": true,
+      "label": "performance",
+      "record": {
+        "version": 1,
+        "project": "Fixture-Mare",
+        "architecture": "generic",
+        "scope": "performance",
+        "strategy": "config-value",
+        "symptom": "Muitos objetos flutuantes sobrecarregam processamento",
+        "lesson": "Exemplo sintético de classificação; teste de configuração artificial, não evidencia correção do sintoma.",
+        "status": "verified-declarative",
+        "digests": {
+          "source": "0000000000000000000000000000000000000000000000000000000000000009",
+          "candidate": "000000000000000000000000000000000000000000000000000000000000006d",
+          "tests": "00000000000000000000000000000000000000000000000000000000000000d1"
+        },
+        "improved": [
+          "fixture"
+        ],
+        "regressions": [],
+        "failed": [],
+        "evidenceScope": "declarative-json-text-only",
+        "provenance": "local-checks-not-signed"
+      }
+    },
+    {
+      "reviewed": true,
+      "label": "save",
+      "record": {
+        "version": 1,
+        "project": "Fixture-Mare",
+        "architecture": "generic",
+        "scope": "save",
+        "strategy": "config-value",
+        "symptom": "Reabrir inventário preservando quantidade de materiais",
+        "lesson": "Exemplo sintético de classificação; teste de configuração artificial, não evidencia correção do sintoma.",
+        "status": "verified-declarative",
+        "digests": {
+          "source": "000000000000000000000000000000000000000000000000000000000000000a",
+          "candidate": "000000000000000000000000000000000000000000000000000000000000006e",
+          "tests": "00000000000000000000000000000000000000000000000000000000000000d2"
+        },
+        "improved": [
+          "fixture"
+        ],
+        "regressions": [],
+        "failed": [],
+        "evidenceScope": "declarative-json-text-only",
+        "provenance": "local-checks-not-signed"
+      }
+    },
+    {
+      "reviewed": true,
+      "label": "network",
+      "record": {
+        "version": 1,
+        "project": "Fixture-Mare",
+        "architecture": "generic",
+        "scope": "network",
+        "strategy": "config-value",
+        "symptom": "Convidado entra na sala mas não recebe estado",
+        "lesson": "Exemplo sintético de classificação; teste de configuração artificial, não evidencia correção do sintoma.",
+        "status": "verified-declarative",
+        "digests": {
+          "source": "000000000000000000000000000000000000000000000000000000000000000b",
+          "candidate": "000000000000000000000000000000000000000000000000000000000000006f",
+          "tests": "00000000000000000000000000000000000000000000000000000000000000d3"
+        },
+        "improved": [
+          "fixture"
+        ],
+        "regressions": [],
+        "failed": [],
+        "evidenceScope": "declarative-json-text-only",
+        "provenance": "local-checks-not-signed"
+      }
+    },
+    {
+      "reviewed": true,
+      "label": "code",
+      "record": {
+        "version": 1,
+        "project": "Fixture-Mare",
+        "architecture": "generic",
+        "scope": "code",
+        "strategy": "config-value",
+        "symptom": "Configuração de receitas contém vírgula excedente",
+        "lesson": "Exemplo sintético de classificação; teste de configuração artificial, não evidencia correção do sintoma.",
+        "status": "verified-declarative",
+        "digests": {
+          "source": "000000000000000000000000000000000000000000000000000000000000000c",
+          "candidate": "0000000000000000000000000000000000000000000000000000000000000070",
+          "tests": "00000000000000000000000000000000000000000000000000000000000000d4"
+        },
+        "improved": [
+          "fixture"
+        ],
+        "regressions": [],
+        "failed": [],
+        "evidenceScope": "declarative-json-text-only",
+        "provenance": "local-checks-not-signed"
+      }
+    },
+    {
+      "reviewed": true,
+      "label": "emulation",
+      "record": {
+        "version": 1,
+        "project": "Fixture-Recomp",
+        "architecture": "generic",
+        "scope": "emulation",
+        "strategy": "config-value",
+        "symptom": "Mailbox do SPU não publica conclusão da tarefa",
+        "lesson": "Exemplo sintético de classificação; teste de configuração artificial, não evidencia correção do sintoma.",
+        "status": "verified-declarative",
+        "digests": {
+          "source": "000000000000000000000000000000000000000000000000000000000000000d",
+          "candidate": "0000000000000000000000000000000000000000000000000000000000000071",
+          "tests": "00000000000000000000000000000000000000000000000000000000000000d5"
+        },
+        "improved": [
+          "fixture"
+        ],
+        "regressions": [],
+        "failed": [],
+        "evidenceScope": "declarative-json-text-only",
+        "provenance": "local-checks-not-signed"
+      }
+    },
+    {
+      "reviewed": true,
+      "label": "graphics",
+      "record": {
+        "version": 1,
+        "project": "Fixture-Recomp",
+        "architecture": "generic",
+        "scope": "graphics",
+        "strategy": "config-value",
+        "symptom": "Passagem RSX apresenta canal verde saturado",
+        "lesson": "Exemplo sintético de classificação; teste de configuração artificial, não evidencia correção do sintoma.",
+        "status": "verified-declarative",
+        "digests": {
+          "source": "000000000000000000000000000000000000000000000000000000000000000e",
+          "candidate": "0000000000000000000000000000000000000000000000000000000000000072",
+          "tests": "00000000000000000000000000000000000000000000000000000000000000d6"
+        },
+        "improved": [
+          "fixture"
+        ],
+        "regressions": [],
+        "failed": [],
+        "evidenceScope": "declarative-json-text-only",
+        "provenance": "local-checks-not-signed"
+      }
+    },
+    {
+      "reviewed": true,
+      "label": "performance",
+      "record": {
+        "version": 1,
+        "project": "Fixture-Recomp",
+        "architecture": "generic",
+        "scope": "performance",
+        "strategy": "config-value",
+        "symptom": "Diminuir espera ativa no processador sem perder quadros",
+        "lesson": "Exemplo sintético de classificação; teste de configuração artificial, não evidencia correção do sintoma.",
+        "status": "verified-declarative",
+        "digests": {
+          "source": "000000000000000000000000000000000000000000000000000000000000000f",
+          "candidate": "0000000000000000000000000000000000000000000000000000000000000073",
+          "tests": "00000000000000000000000000000000000000000000000000000000000000d7"
+        },
+        "improved": [
+          "fixture"
+        ],
+        "regressions": [],
+        "failed": [],
+        "evidenceScope": "declarative-json-text-only",
+        "provenance": "local-checks-not-signed"
+      }
+    },
+    {
+      "reviewed": true,
+      "label": "code",
+      "record": {
+        "version": 1,
+        "project": "Fixture-Recomp",
+        "architecture": "generic",
+        "scope": "code",
+        "strategy": "config-value",
+        "symptom": "Símbolo não declarado impede compilação do runtime",
+        "lesson": "Exemplo sintético de classificação; teste de configuração artificial, não evidencia correção do sintoma.",
+        "status": "verified-declarative",
+        "digests": {
+          "source": "0000000000000000000000000000000000000000000000000000000000000010",
+          "candidate": "0000000000000000000000000000000000000000000000000000000000000074",
+          "tests": "00000000000000000000000000000000000000000000000000000000000000d8"
+        },
+        "improved": [
+          "fixture"
+        ],
+        "regressions": [],
+        "failed": [],
+        "evidenceScope": "declarative-json-text-only",
+        "provenance": "local-checks-not-signed"
+      }
+    },
+    {
+      "reviewed": true,
+      "label": "emulation",
+      "record": {
+        "version": 1,
+        "project": "Fixture-Recomp",
+        "architecture": "generic",
+        "scope": "emulation",
+        "strategy": "config-value",
+        "symptom": "Estado dos registradores diverge no retorno do opcode",
+        "lesson": "Exemplo sintético de classificação; teste de configuração artificial, não evidencia correção do sintoma.",
+        "status": "verified-declarative",
+        "digests": {
+          "source": "0000000000000000000000000000000000000000000000000000000000000011",
+          "candidate": "0000000000000000000000000000000000000000000000000000000000000075",
+          "tests": "00000000000000000000000000000000000000000000000000000000000000d9"
+        },
+        "improved": [
+          "fixture"
+        ],
+        "regressions": [],
+        "failed": [],
+        "evidenceScope": "declarative-json-text-only",
+        "provenance": "local-checks-not-signed"
+      }
+    },
+    {
+      "reviewed": true,
+      "label": "save",
+      "record": {
+        "version": 1,
+        "project": "Fixture-Recomp",
+        "architecture": "generic",
+        "scope": "save",
+        "strategy": "config-value",
+        "symptom": "Recuperar posição e missão após continuar",
+        "lesson": "Exemplo sintético de classificação; teste de configuração artificial, não evidencia correção do sintoma.",
+        "status": "verified-declarative",
+        "digests": {
+          "source": "0000000000000000000000000000000000000000000000000000000000000012",
+          "candidate": "0000000000000000000000000000000000000000000000000000000000000076",
+          "tests": "00000000000000000000000000000000000000000000000000000000000000da"
+        },
+        "improved": [
+          "fixture"
+        ],
+        "regressions": [],
+        "failed": [],
+        "evidenceScope": "declarative-json-text-only",
+        "provenance": "local-checks-not-signed"
+      }
+    },
+    {
+      "reviewed": true,
+      "label": "gameplay",
+      "record": {
+        "version": 1,
+        "project": "Fixture-Driver",
+        "architecture": "generic",
+        "scope": "gameplay",
+        "strategy": "config-value",
+        "symptom": "Motorista atravessa parede quando sai do automóvel",
+        "lesson": "Exemplo sintético de classificação; teste de configuração artificial, não evidencia correção do sintoma.",
+        "status": "verified-declarative",
+        "digests": {
+          "source": "0000000000000000000000000000000000000000000000000000000000000013",
+          "candidate": "0000000000000000000000000000000000000000000000000000000000000077",
+          "tests": "00000000000000000000000000000000000000000000000000000000000000db"
+        },
+        "improved": [
+          "fixture"
+        ],
+        "regressions": [],
+        "failed": [],
+        "evidenceScope": "declarative-json-text-only",
+        "provenance": "local-checks-not-signed"
+      }
+    },
+    {
+      "reviewed": true,
+      "label": "graphics",
+      "record": {
+        "version": 1,
+        "project": "Fixture-Driver",
+        "architecture": "generic",
+        "scope": "graphics",
+        "strategy": "config-value",
+        "symptom": "Faróis precisam iluminar a rua durante a noite",
+        "lesson": "Exemplo sintético de classificação; teste de configuração artificial, não evidencia correção do sintoma.",
+        "status": "verified-declarative",
+        "digests": {
+          "source": "0000000000000000000000000000000000000000000000000000000000000014",
+          "candidate": "0000000000000000000000000000000000000000000000000000000000000078",
+          "tests": "00000000000000000000000000000000000000000000000000000000000000dc"
+        },
+        "improved": [
+          "fixture"
+        ],
+        "regressions": [],
+        "failed": [],
+        "evidenceScope": "declarative-json-text-only",
+        "provenance": "local-checks-not-signed"
+      }
+    },
+    {
+      "reviewed": true,
+      "label": "performance",
+      "record": {
+        "version": 1,
+        "project": "Fixture-Driver",
+        "architecture": "generic",
+        "scope": "performance",
+        "strategy": "config-value",
+        "symptom": "Custo da renderização sobe em ruas com tráfego",
+        "lesson": "Exemplo sintético de classificação; teste de configuração artificial, não evidencia correção do sintoma.",
+        "status": "verified-declarative",
+        "digests": {
+          "source": "0000000000000000000000000000000000000000000000000000000000000015",
+          "candidate": "0000000000000000000000000000000000000000000000000000000000000079",
+          "tests": "00000000000000000000000000000000000000000000000000000000000000dd"
+        },
+        "improved": [
+          "fixture"
+        ],
+        "regressions": [],
+        "failed": [],
+        "evidenceScope": "declarative-json-text-only",
+        "provenance": "local-checks-not-signed"
+      }
+    },
+    {
+      "reviewed": true,
+      "label": "save",
+      "record": {
+        "version": 1,
+        "project": "Fixture-Driver",
+        "architecture": "generic",
+        "scope": "save",
+        "strategy": "config-value",
+        "symptom": "Retomar missão sem perder progresso do personagem",
+        "lesson": "Exemplo sintético de classificação; teste de configuração artificial, não evidencia correção do sintoma.",
+        "status": "verified-declarative",
+        "digests": {
+          "source": "0000000000000000000000000000000000000000000000000000000000000016",
+          "candidate": "000000000000000000000000000000000000000000000000000000000000007a",
+          "tests": "00000000000000000000000000000000000000000000000000000000000000de"
+        },
+        "improved": [
+          "fixture"
+        ],
+        "regressions": [],
+        "failed": [],
+        "evidenceScope": "declarative-json-text-only",
+        "provenance": "local-checks-not-signed"
+      }
+    },
+    {
+      "reviewed": true,
+      "label": "network",
+      "record": {
+        "version": 1,
+        "project": "Fixture-Driver",
+        "architecture": "generic",
+        "scope": "network",
+        "strategy": "config-value",
+        "symptom": "Cliente remoto recebe posição antiga do veículo",
+        "lesson": "Exemplo sintético de classificação; teste de configuração artificial, não evidencia correção do sintoma.",
+        "status": "verified-declarative",
+        "digests": {
+          "source": "0000000000000000000000000000000000000000000000000000000000000017",
+          "candidate": "000000000000000000000000000000000000000000000000000000000000007b",
+          "tests": "00000000000000000000000000000000000000000000000000000000000000df"
+        },
+        "improved": [
+          "fixture"
+        ],
+        "regressions": [],
+        "failed": [],
+        "evidenceScope": "declarative-json-text-only",
+        "provenance": "local-checks-not-signed"
+      }
+    },
+    {
+      "reviewed": true,
+      "label": "code",
+      "record": {
+        "version": 1,
+        "project": "Fixture-Driver",
+        "architecture": "generic",
+        "scope": "code",
+        "strategy": "config-value",
+        "symptom": "Módulo de trânsito não resolve caminho relativo",
+        "lesson": "Exemplo sintético de classificação; teste de configuração artificial, não evidencia correção do sintoma.",
+        "status": "verified-declarative",
+        "digests": {
+          "source": "0000000000000000000000000000000000000000000000000000000000000018",
+          "candidate": "000000000000000000000000000000000000000000000000000000000000007c",
+          "tests": "00000000000000000000000000000000000000000000000000000000000000e0"
+        },
+        "improved": [
+          "fixture"
+        ],
+        "regressions": [],
+        "failed": [],
+        "evidenceScope": "declarative-json-text-only",
+        "provenance": "local-checks-not-signed"
+      }
+    },
+    {
+      "reviewed": true,
+      "label": "emulation",
+      "record": {
+        "version": 1,
+        "project": "Fixture-Forja",
+        "architecture": "generic",
+        "scope": "emulation",
+        "strategy": "config-value",
+        "symptom": "Flags do registrador de estado divergem na instrução",
+        "lesson": "Exemplo sintético de classificação; teste de configuração artificial, não evidencia correção do sintoma.",
+        "status": "verified-declarative",
+        "digests": {
+          "source": "0000000000000000000000000000000000000000000000000000000000000019",
+          "candidate": "000000000000000000000000000000000000000000000000000000000000007d",
+          "tests": "00000000000000000000000000000000000000000000000000000000000000e1"
+        },
+        "improved": [
+          "fixture"
+        ],
+        "regressions": [],
+        "failed": [],
+        "evidenceScope": "declarative-json-text-only",
+        "provenance": "local-checks-not-signed"
+      }
+    },
+    {
+      "reviewed": true,
+      "label": "graphics",
+      "record": {
+        "version": 1,
+        "project": "Fixture-Forja",
+        "architecture": "generic",
+        "scope": "graphics",
+        "strategy": "config-value",
+        "symptom": "Paleta apresenta cores incorretas no cenário",
+        "lesson": "Exemplo sintético de classificação; teste de configuração artificial, não evidencia correção do sintoma.",
+        "status": "verified-declarative",
+        "digests": {
+          "source": "000000000000000000000000000000000000000000000000000000000000001a",
+          "candidate": "000000000000000000000000000000000000000000000000000000000000007e",
+          "tests": "00000000000000000000000000000000000000000000000000000000000000e2"
+        },
+        "improved": [
+          "fixture"
+        ],
+        "regressions": [],
+        "failed": [],
+        "evidenceScope": "declarative-json-text-only",
+        "provenance": "local-checks-not-signed"
+      }
+    },
+    {
+      "reviewed": true,
+      "label": "performance",
+      "record": {
+        "version": 1,
+        "project": "Fixture-Forja",
+        "architecture": "generic",
+        "scope": "performance",
+        "strategy": "config-value",
+        "symptom": "Medir tempo de quadro em máquina de baixo custo",
+        "lesson": "Exemplo sintético de classificação; teste de configuração artificial, não evidencia correção do sintoma.",
+        "status": "verified-declarative",
+        "digests": {
+          "source": "000000000000000000000000000000000000000000000000000000000000001b",
+          "candidate": "000000000000000000000000000000000000000000000000000000000000007f",
+          "tests": "00000000000000000000000000000000000000000000000000000000000000e3"
+        },
+        "improved": [
+          "fixture"
+        ],
+        "regressions": [],
+        "failed": [],
+        "evidenceScope": "declarative-json-text-only",
+        "provenance": "local-checks-not-signed"
+      }
+    },
+    {
+      "reviewed": true,
+      "label": "save",
+      "record": {
+        "version": 1,
+        "project": "Fixture-Forja",
+        "architecture": "generic",
+        "scope": "save",
+        "strategy": "config-value",
+        "symptom": "Carregar checkpoint preservando recursos coletados",
+        "lesson": "Exemplo sintético de classificação; teste de configuração artificial, não evidencia correção do sintoma.",
+        "status": "verified-declarative",
+        "digests": {
+          "source": "000000000000000000000000000000000000000000000000000000000000001c",
+          "candidate": "0000000000000000000000000000000000000000000000000000000000000080",
+          "tests": "00000000000000000000000000000000000000000000000000000000000000e4"
+        },
+        "improved": [
+          "fixture"
+        ],
+        "regressions": [],
+        "failed": [],
+        "evidenceScope": "declarative-json-text-only",
+        "provenance": "local-checks-not-signed"
+      }
+    },
+    {
+      "reviewed": true,
+      "label": "network",
+      "record": {
+        "version": 1,
+        "project": "Fixture-Forja",
+        "architecture": "generic",
+        "scope": "network",
+        "strategy": "config-value",
+        "symptom": "Desconexão impede sincronizar estado do convidado",
+        "lesson": "Exemplo sintético de classificação; teste de configuração artificial, não evidencia correção do sintoma.",
+        "status": "verified-declarative",
+        "digests": {
+          "source": "000000000000000000000000000000000000000000000000000000000000001d",
+          "candidate": "0000000000000000000000000000000000000000000000000000000000000081",
+          "tests": "00000000000000000000000000000000000000000000000000000000000000e5"
+        },
+        "improved": [
+          "fixture"
+        ],
+        "regressions": [],
+        "failed": [],
+        "evidenceScope": "declarative-json-text-only",
+        "provenance": "local-checks-not-signed"
+      }
+    },
+    {
+      "reviewed": true,
+      "label": "code",
+      "record": {
+        "version": 1,
+        "project": "Fixture-Forja",
+        "architecture": "generic",
+        "scope": "code",
+        "strategy": "config-value",
+        "symptom": "Erro de sintaxe impede carregar arquivo de configuração",
+        "lesson": "Exemplo sintético de classificação; teste de configuração artificial, não evidencia correção do sintoma.",
+        "status": "verified-declarative",
+        "digests": {
+          "source": "000000000000000000000000000000000000000000000000000000000000001e",
+          "candidate": "0000000000000000000000000000000000000000000000000000000000000082",
+          "tests": "00000000000000000000000000000000000000000000000000000000000000e6"
+        },
+        "improved": [
+          "fixture"
+        ],
+        "regressions": [],
+        "failed": [],
+        "evidenceScope": "declarative-json-text-only",
+        "provenance": "local-checks-not-signed"
+      }
+    }
+  ],
+  "validationProjects": [
+    "Fixture-Driver",
+    "Fixture-Forja"
+  ]
+}

@@ -143,3 +143,12 @@ test('GF15: tela de menu ou derrota não produz falso erro de movimento',()=>{
  assert.equal(Scenarios.decide('movement',menu,snap(0)).result,'INCONCLUSIVE');
  assert.equal(Scenarios.decide('fire',defeat,snap(),{during:snap(0,1,[],{playerBullets:0})}).result,'INCONCLUSIVE');
 });
+
+test('GF15: runtime error first observed during movement invalidates prior runtime PASS',async()=>{
+ const io=fakeTransport([snap(0,1),snap(0,1),snap(0,1),snap(0,10),snap(20,12,['late movement error'])]);
+ const result=await Scenarios.execute({...source,plan:Scenarios.plan(source),transport:io,sleep:async()=>{}});
+ assert.equal(result.results.find(r=>r.id==='movement').result,'PASS');
+ assert.equal(result.results.find(r=>r.id==='runtime').result,'FAIL');
+ assert.deepEqual(result.results.find(r=>r.id==='runtime').measures.errors,['late movement error']);
+ assert.equal(result.counts.fail,1);
+});

@@ -56,7 +56,7 @@ jobs:
           set -euo pipefail
           mkdir -p _site
           cp index.html _site/index.html
-          cp -a css js vendor examples tools _site/
+          cp -a css js ai vendor examples tools _site/
           touch _site/.nojekyll
           test -s _site/index.html
           test -s _site/js/app.js

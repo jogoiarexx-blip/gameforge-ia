@@ -55,6 +55,8 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: GF-EASY-01 — fluxo guiado do Studio no Chromium
         run: python tests/browser-gf-easy-01.py
+      - name: Criação autônoma — candidato, conflitos, ZIP e restauração
+        run: python tests/browser-autonomous-creation.py
       - name: Construir exemplos reais para o navegador
         run: node tools/build-browser-fixtures.cjs
       - name: GF-ARCH-17 — salvar, destruir e restaurar em clones isolados

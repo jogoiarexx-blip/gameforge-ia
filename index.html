@@ -162,6 +162,16 @@ Derrote o chefe.
           <p class="hint">As chaves dos provedores ficam no servidor, nunca no HTML. No GitHub Pages, a IA exige uma API HTTPS externa configurada.</p>
         </div>
         <section class="gf-quick" aria-label="Ações rápidas do projeto"><div class="gf-quick-head"><div><span class="eyebrow">SEU ASSISTENTE</span><h3>O que vamos fazer?</h3></div><span id="gf-quick-project" class="tag" role="status">Nenhum jogo criado</span></div><div class="gf-quick-actions"><button type="button" id="gf-quick-create" class="primary">Criar jogo</button><button type="button" id="gf-quick-improve" class="outline" disabled>Melhorar jogo</button><button type="button" id="gf-quick-fix" class="outline" disabled>Corrigir problema</button><button type="button" id="gf-quick-expand" class="outline" disabled>Ampliar jogo</button></div><p class="hint" id="gf-quick-help" role="status">Escreva a ideia no campo abaixo ou carregue um GDD. Depois clique em Criar jogo.</p><div class="gf-ai-context"><label for="gf-gamebot-mode">Tarefa do bot</label><select id="gf-gamebot-mode"><option value="auto">Seguir ações rápidas</option><option value="create">Criar jogo</option><option value="improve">Melhorar jogo</option><option value="expand">Ampliar jogo</option><option value="fix">Diagnosticar problema</option></select><button type="button" id="gf-gamebot-plan" class="small outline">Analisar tarefa com GameForge Bot</button> <button type="button" id="gf-gamebot-next" class="small outline" disabled>Continuar no Studio</button><p id="gf-gamebot-status" class="hint" role="status">O bot analisa o pedido e o projeto antes de preparar mudanças.</p><details id="gf-gamebot-details"><summary>Relatório dos agentes</summary><pre id="gf-gamebot-report" aria-live="polite"></pre></details></div><div id="gf-quick-presets" class="gf-quick-presets" hidden></div><div class="gf-quick-next" id="gf-quick-next" hidden><button type="button" id="gf-quick-prepare" class="primary">Preparar alteração</button><button type="button" id="gf-quick-test" class="outline">Testar jogo</button><button type="button" id="gf-quick-undo" class="outline" disabled>Desfazer</button><button type="button" id="gf-quick-save" class="outline">Backup</button></div><p class="hint">O modo local faz alterações suportadas pelo motor. Pedidos livres de código exigem backend de IA ou revisão manual. Nenhuma proposta é aplicada sem aprovação.</p></section>
+        <section class="project-backups" aria-label="Criação autônoma">
+          <strong>Criação autônoma de jogos</strong>
+          <p class="hint">Descreva o jogo abaixo. Um ciclo gera os arquivos e testa o candidato isolado, preservando seu projeto até você escolher Usar candidato. Funciona com os motores locais; requisitos livres podem ficar pendentes.</p>
+          <button id="autonomous-create" type="button" class="primary">Criar e testar automaticamente</button>
+          <button id="autonomous-use" type="button" class="outline" disabled>Usar candidato</button>
+          <button id="autonomous-restore" type="button" class="outline" disabled>Restaurar projeto anterior</button>
+          <p class="hint">A restauração anterior fica disponível nesta sessão. Baixe o backup para guardar uma cópia permanente.</p>
+          <p id="autonomous-status" class="hint" role="status" aria-live="polite">Pronto para criar a partir do pedido e GDD atuais.</p>
+          <details><summary>Resultado da criação</summary><pre id="autonomous-report" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></details>
+        </section>
         <label for="instruction">O que você quer no jogo? <span class="label-optional">(opcional)</span></label>
         <textarea id="instruction" rows="3" placeholder="Ex.: Crie um chefe na última fase, melhore a dificuldade e adicione inventário e ataques especiais."></textarea>
         <button id="idea-to-gdd" type="button" class="small outline">Usar esta ideia como novo GDD</button>
@@ -438,6 +448,7 @@ Modo: campeonato</textarea><button class="outline small" id="gf-football-generat
   </dialog>
   <script src="./js/project-backup.js"></script>
   <script src="./js/campaign-editor.js"></script>
+  <script src="./js/autonomous-creation.js"></script>
   <script src="./js/app.js"></script>
   <script src="./js/visual-composer.js"></script>
   <script src="./js/engineering-workbench.js"></script>

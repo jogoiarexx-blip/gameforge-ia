@@ -1,0 +1,15 @@
+{
+  "files": {
+    "lib.cjs": "module.exports=(a,b)=>a-b;",
+    "lib.test.cjs": "const {test}=require('node:test');const a=require('node:assert/strict');const add=require('./lib.cjs');test('addition',()=>a.equal(add(2,3),5));"
+  },
+  "candidates": [
+    {
+      "path": "lib.cjs",
+      "after": "module.exports=(a,b)=>a+b;"
+    }
+  ],
+  "tests": [
+    "lib.test.cjs"
+  ]
+}

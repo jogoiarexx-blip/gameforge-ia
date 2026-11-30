@@ -10,7 +10,8 @@ function prepare({kind,instruction='',gdd='',context},adapters){
  if(kind!=='create'&&!context?.active)throw Error('Crie ou abra um projeto primeiro.');
  const files=kind==='create'?{}:context.files;
  const report=adapters.cycle({command,files},adapters.agentAdapters,adapters.run);
- return {kind,command,action:actions[kind],report,omitted:kind==='create'?0:context.omitted,canContinue:report.status!=='partial',projectMutated:false,gameplayVerified:false};
+ const lessons=adapters.retrieve?adapters.retrieve(command,context?.name||""):null;
+ return {kind,command,action:actions[kind],report,lessons,omitted:kind==='create'?0:context.omitted,canContinue:report.status!=='partial',projectMutated:false,gameplayVerified:false};
 }
 function same(a,b){
  if(a.kind!==b.kind||a.instruction!==b.instruction||a.gdd!==b.gdd||a.projectKey!==b.projectKey)return false;
@@ -38,7 +39,7 @@ function setup(doc,win){
    if(!await win.GameForgeStudioAI.load())throw Error('Não foi possível carregar os módulos da IA.');
    let model=null;
    try{const r=await win.fetch('./ai/neural/model.json');if(r.ok)model=await r.json();}catch{}
-   const result=prepare(input,{cycle:win.GameForgeAgentCycle.cycle,run:win.GameForgeAgents.run,agentAdapters:{network:win.GameForgeNeural,model,graph:win.GameForgeStudioIntelligence.dependencyGraph,knowledge:win.GameForgeRepoKnowledge,codeLab:win.GameForgeCodeLab,emulation:win.GameForgeEmulationLab,memory:win.GameForgeEmulationMemory}});
+   const result=prepare(input,{cycle:win.GameForgeAgentCycle.cycle,run:win.GameForgeAgents.run,retrieve:(q,p)=>win.GameForgeEngineeringMemory.safeSearch(win.localStorage,q,p),agentAdapters:{network:win.GameForgeNeural,model,graph:win.GameForgeStudioIntelligence.dependencyGraph,knowledge:win.GameForgeRepoKnowledge,codeLab:win.GameForgeCodeLab,emulation:win.GameForgeEmulationLab,memory:win.GameForgeEmulationMemory}});
    $('gf-gamebot-report').textContent=JSON.stringify(result,null,2);$('gf-gamebot-details').open=true;
    if(!same(input,snapshot()))throw Error('O projeto ou pedido mudou durante a análise. Analise novamente.');
    if(result.canContinue){last={input,result};next.disabled=false;}

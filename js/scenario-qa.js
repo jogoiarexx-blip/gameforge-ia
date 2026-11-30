@@ -139,6 +139,9 @@ async function execute(input={}){
     results.push({...decide(s.id,before,after,extra),name:s.name,scope:s.scope,
      requirementIds:s.requirementIds,at:new Date().toISOString()});
     current=after;
+    // Errors can first appear during movement or fire, after the runtime row.
+    const runtime=results.find(r=>r.id==='runtime');
+    if(runtime&&after.errors.length)Object.assign(runtime,decide('runtime',before,after));
    }catch(err){
     results.push({...pass(s.id,'ERROR','Falha ao executar cenário: '+String(err?.message||err)),
      name:s.name,scope:s.scope,requirementIds:s.requirementIds,at:new Date().toISOString()});

@@ -1,0 +1,10 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),M=require('../ai/agents/engineering-memory');
+const store=()=>{const m=new Map();return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v)};};
+const rec=(id,outcome='success',project='Prismal')=>({id,project,area:'performance',problem:'FPS baixo com sombras',solution:'Reduzir sombras distantes',evidence:'Teste manual 30→45 FPS',outcome,date:'2026-11-29T00:00:00Z'});
+test('reported results require evidence and never become independently verified',()=>{assert.throws(()=>M.record({...rec('a'),evidence:''}));assert.equal(M.record(rec('a')).verification,'USER_REPORTED');assert.equal(M.record({...rec('a','hypothesis'),evidence:''}).verification,'UNTESTED');});
+test('retrieval separates success failure and hypotheses',()=>{const r=M.search([rec('a'),rec('b','failure'),rec('c','hypothesis')],'FPS e sombras','Prismal');assert.equal(r.solutions[0].record.id,'a');assert.equal(r.avoidRepeating[0].record.id,'b');assert.equal(r.hypotheses[0].record.id,'c');assert.equal(M.search([rec('a')],'inventário').solutions.length,0);});
+test('accent insensitive query and project bonus',()=>{const r=M.search([{...rec('a','success','Outro'),problem:'Iluminação'}, {...rec('b'),problem:'Iluminação'}],'iluminacao','Prismal');assert.equal(r.solutions[0].record.id,'b');});
+test('backup conflict is atomic and deletion explicit',()=>{const s=store();M.add(s,rec('a'));const before=s.getItem(M.KEY);assert.throws(()=>M.merge(s,JSON.stringify({version:1,records:[rec('b'),{...rec('a'),solution:'Outra'}]})));assert.equal(s.getItem(M.KEY),before);M.remove(s,'a');assert.equal(M.load(s).length,0);});
+test('duplicates and oversized backups rejected',()=>{const s=store();M.add(s,rec('a'));assert.throws(()=>M.add(s,rec('b')));assert.throws(()=>M.parse(' '.repeat(1500001)));});
+test('corrupt storage does not block bot and is not silently overwritten',()=>{const s=store();s.setItem(M.KEY,'broken');assert.ok(M.safeSearch(s,'FPS','Prismal').error);assert.equal(s.getItem(M.KEY),'broken');});

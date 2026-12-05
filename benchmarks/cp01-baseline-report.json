@@ -1,0 +1,2478 @@
+{
+  "schema": 1,
+  "base": "2f0a87c55bb8b570b3ac4ded107c8412131ea242",
+  "method": "Direct execution of verbatim interpreter, features, forward and predict functions in isolated JavaScript runtime, checked against fetched source strings; actual model weights and corpus fetched from GitHub. Not a Node checkout or full suite; no latency or full agent verification.",
+  "sourceChecks": {
+    "interpret": true,
+    "labels": true,
+    "patterns": true,
+    "features": true,
+    "forward": true,
+    "predict": true
+  },
+  "modelBlob": "fa9688e8520d01ab084eaa8d3c05d5676017fc8f",
+  "corpusBlob": "16fc7e021a157a17c05b946e9d75eece05845af2",
+  "limitations": [
+    "Synthetic corpus, labels and overlap not independently audited",
+    "No full repository integration tests",
+    "No actual plan or repair execution",
+    "No timing or hardware claims"
+  ],
+  "results": {
+    "rules": {
+      "total": 200,
+      "macroF1": 0.7207347868470092,
+      "exactAccuracy": 0.535,
+      "multiExact": 0.4666666666666667,
+      "restrictionRecall": 0.6,
+      "ambiguityReviewRecall": 1,
+      "exceptions": 0,
+      "perLabel": {
+        "gameplay": {
+          "tp": 17,
+          "fp": 2,
+          "fn": 15,
+          "f1": 0.6666666666666666
+        },
+        "graphics": {
+          "tp": 17,
+          "fp": 0,
+          "fn": 17,
+          "f1": 0.6666666666666666
+        },
+        "performance": {
+          "tp": 17,
+          "fp": 0,
+          "fn": 17,
+          "f1": 0.6666666666666666
+        },
+        "save": {
+          "tp": 14,
+          "fp": 1,
+          "fn": 15,
+          "f1": 0.6363636363636364
+        },
+        "network": {
+          "tp": 13,
+          "fp": 0,
+          "fn": 16,
+          "f1": 0.6190476190476191
+        },
+        "emulation": {
+          "tp": 28,
+          "fp": 2,
+          "fn": 1,
+          "f1": 0.9491525423728814
+        },
+        "code": {
+          "tp": 29,
+          "fp": 5,
+          "fn": 6,
+          "f1": 0.8405797101449275
+        }
+      },
+      "gate": false,
+      "errors": [
+        {
+          "id": "S1",
+          "kind": "single",
+          "command": "Faça o personagem pular sobre caixas baixas",
+          "expected": [
+            "gameplay"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S2",
+          "kind": "single",
+          "command": "Quero que o goleiro saia do gol na hora certa",
+          "expected": [
+            "gameplay"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S3",
+          "kind": "single",
+          "command": "O volante deve passar a bola na direção do companheiro",
+          "expected": [
+            "gameplay"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S6",
+          "kind": "single",
+          "command": "Aumente a força do chute carregado",
+          "expected": [
+            "gameplay"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S7",
+          "kind": "single",
+          "command": "Faça o carro derrapar ao contornar curvas fechadas",
+          "expected": [
+            "gameplay"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S8",
+          "kind": "single",
+          "command": "O barco precisa balançar ao atravessar ondas",
+          "expected": [
+            "gameplay"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S9",
+          "kind": "single",
+          "command": "Adicione portas que o jogador consegue abrir",
+          "expected": [
+            "gameplay"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S10",
+          "kind": "single",
+          "command": "O aventureiro deve subir escadas sem atravessar degraus",
+          "expected": [
+            "gameplay"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S11",
+          "kind": "single",
+          "command": "Quero duas rotas alternativas até o objetivo",
+          "expected": [
+            "gameplay"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S12",
+          "kind": "single",
+          "command": "Inclua um tutorial que ensine o primeiro ataque",
+          "expected": [
+            "gameplay"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S16",
+          "kind": "single",
+          "command": "Aumente a recompensa por derrotar o chefe final",
+          "expected": [
+            "gameplay"
+          ],
+          "actual": [
+            "emulation",
+            "gameplay"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S17",
+          "kind": "single",
+          "command": "Faça o guarda patrulhar três pontos do mapa",
+          "expected": [
+            "gameplay"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S18",
+          "kind": "single",
+          "command": "Corrija o rebote da bola na trave",
+          "expected": [
+            "gameplay"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S19",
+          "kind": "single",
+          "command": "Permita nadar até uma pequena ilha",
+          "expected": [
+            "gameplay"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S21",
+          "kind": "single",
+          "command": "Troque o céu por uma noite estrelada",
+          "expected": [
+            "graphics"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S22",
+          "kind": "single",
+          "command": "Deixe o oceano com reflexos mais naturais",
+          "expected": [
+            "graphics"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S24",
+          "kind": "single",
+          "command": "Aumente a nitidez dos uniformes",
+          "expected": [
+            "graphics"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S27",
+          "kind": "single",
+          "command": "Use uma paleta fria na caverna",
+          "expected": [
+            "graphics"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S29",
+          "kind": "single",
+          "command": "Ajuste o brilho excessivo do sol",
+          "expected": [
+            "graphics"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S30",
+          "kind": "single",
+          "command": "Acrescente uma animação de caminhada ao modelo",
+          "expected": [
+            "graphics"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S31",
+          "kind": "single",
+          "command": "Mude o aspecto visual da oficina",
+          "expected": [
+            "graphics"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S32",
+          "kind": "single",
+          "command": "O vidro deve parecer transparente",
+          "expected": [
+            "graphics"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S33",
+          "kind": "single",
+          "command": "Deixe a água menos opaca",
+          "expected": [
+            "graphics"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S34",
+          "kind": "single",
+          "command": "Melhore o material metálico da armadura",
+          "expected": [
+            "graphics"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S35",
+          "kind": "single",
+          "command": "Adicione neblina distante à paisagem",
+          "expected": [
+            "graphics"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S37",
+          "kind": "single",
+          "command": "O cenário precisa de mais detalhes visuais",
+          "expected": [
+            "graphics"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S38",
+          "kind": "single",
+          "command": "Dê profundidade às nuvens",
+          "expected": [
+            "graphics"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S40",
+          "kind": "single",
+          "command": "Redesenhe os ícones do inventário",
+          "expected": [
+            "graphics"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S41",
+          "kind": "single",
+          "command": "Reduza o tempo gasto carregando a cena",
+          "expected": [
+            "performance"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S42",
+          "kind": "single",
+          "command": "Quero manter 30 FPS em um computador antigo",
+          "expected": [
+            "performance"
+          ],
+          "actual": [],
+          "repairBlocked": true,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S43",
+          "kind": "single",
+          "command": "Elimine pausas durante a exploração",
+          "expected": [
+            "performance"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S45",
+          "kind": "single",
+          "command": "Reduza alocações a cada quadro",
+          "expected": [
+            "performance"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S48",
+          "kind": "single",
+          "command": "Reduza o uso de memória durante partidas longas",
+          "expected": [
+            "performance"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S50",
+          "kind": "single",
+          "command": "Evite trabalho repetido no loop principal",
+          "expected": [
+            "performance"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S52",
+          "kind": "single",
+          "command": "Faça o jogo abrir mais rápido",
+          "expected": [
+            "performance"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S54",
+          "kind": "single",
+          "command": "Reduza a sobrecarga do carregamento inicial",
+          "expected": [
+            "performance"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S55",
+          "kind": "single",
+          "command": "Diminua o custo de atualizar entidades distantes",
+          "expected": [
+            "performance"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S56",
+          "kind": "single",
+          "command": "Evite recompilar materiais a cada atualização",
+          "expected": [
+            "performance"
+          ],
+          "actual": [
+            "emulation"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S58",
+          "kind": "single",
+          "command": "Reduza o consumo de bateria em celulares",
+          "expected": [
+            "performance"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S59",
+          "kind": "single",
+          "command": "Faça o processamento pesado sair da thread principal",
+          "expected": [
+            "performance"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S61",
+          "kind": "single",
+          "command": "Guarde a posição exata do jogador ao sair",
+          "expected": [
+            "save"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S62",
+          "kind": "single",
+          "command": "Recupere a vida que existia antes de fechar",
+          "expected": [
+            "save"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S63",
+          "kind": "single",
+          "command": "O inventário deve voltar igual depois de recarregar",
+          "expected": [
+            "save"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S64",
+          "kind": "single",
+          "command": "Salve o estado das portas abertas",
+          "expected": [
+            "save"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S66",
+          "kind": "single",
+          "command": "Retome a missão no último ponto salvo",
+          "expected": [
+            "save"
+          ],
+          "actual": [
+            "gameplay"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S67",
+          "kind": "single",
+          "command": "Crie três espaços independentes para salvar",
+          "expected": [
+            "save"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S68",
+          "kind": "single",
+          "command": "Inclua a opção de apagar um perfil salvo",
+          "expected": [
+            "save"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S69",
+          "kind": "single",
+          "command": "Restaure os itens fabricados após reiniciar",
+          "expected": [
+            "save"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S72",
+          "kind": "single",
+          "command": "Registre os chefes derrotados no arquivo de progresso",
+          "expected": [
+            "save"
+          ],
+          "actual": [
+            "gameplay",
+            "save"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S73",
+          "kind": "single",
+          "command": "Salve automaticamente ao chegar ao abrigo",
+          "expected": [
+            "save"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S74",
+          "kind": "single",
+          "command": "Recupere o estado do mundo depois de fechar o navegador",
+          "expected": [
+            "save"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S76",
+          "kind": "single",
+          "command": "Permita exportar e importar uma partida salva",
+          "expected": [
+            "save"
+          ],
+          "actual": [
+            "code"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S77",
+          "kind": "single",
+          "command": "Mantenha a configuração escolhida após recarregar",
+          "expected": [
+            "save"
+          ],
+          "actual": [],
+          "repairBlocked": true,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S80",
+          "kind": "single",
+          "command": "Guarde o tempo de jogo entre sessões",
+          "expected": [
+            "save"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S81",
+          "kind": "single",
+          "command": "Sincronize a posição dos dois jogadores pela internet",
+          "expected": [
+            "network"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S82",
+          "kind": "single",
+          "command": "A sala deve aceitar um convidado remoto",
+          "expected": [
+            "network"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S84",
+          "kind": "single",
+          "command": "O host precisa transferir o controle quando sair",
+          "expected": [
+            "network"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S85",
+          "kind": "single",
+          "command": "Evite que dois clientes vejam estados diferentes",
+          "expected": [
+            "network"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S87",
+          "kind": "single",
+          "command": "Envie somente mudanças relevantes entre os pares",
+          "expected": [
+            "network"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S88",
+          "kind": "single",
+          "command": "Adicione uma sala privada por código de convite",
+          "expected": [
+            "network"
+          ],
+          "actual": [
+            "code"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S89",
+          "kind": "single",
+          "command": "Quero jogar pela conexão direta entre navegadores",
+          "expected": [
+            "network"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S91",
+          "kind": "single",
+          "command": "Trate mensagens que chegam fora de ordem",
+          "expected": [
+            "network"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S92",
+          "kind": "single",
+          "command": "O segundo jogador remoto deve receber o estado inicial",
+          "expected": [
+            "network"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S94",
+          "kind": "single",
+          "command": "Mostre quando o parceiro está desconectado",
+          "expected": [
+            "network"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S98",
+          "kind": "single",
+          "command": "Teste a partida com dois computadores na mesma rede",
+          "expected": [
+            "network"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S99",
+          "kind": "single",
+          "command": "Evite que um cliente atrasado sobrescreva o estado do host",
+          "expected": [
+            "network"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S104",
+          "kind": "single",
+          "command": "Analise o retorno de uma função PPU",
+          "expected": [
+            "emulation"
+          ],
+          "actual": [
+            "code",
+            "emulation"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S112",
+          "kind": "single",
+          "command": "Quero entender a diferença entre tradução e interpretação",
+          "expected": [
+            "emulation"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S113",
+          "kind": "single",
+          "command": "Localize o primeiro checkpoint divergente no trace de PS3",
+          "expected": [
+            "emulation"
+          ],
+          "actual": [
+            "emulation",
+            "save"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S128",
+          "kind": "single",
+          "command": "Identifique dependências circulares entre arquivos",
+          "expected": [
+            "code"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S130",
+          "kind": "single",
+          "command": "Separe o arquivo monolítico em módulos menores",
+          "expected": [
+            "code"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S133",
+          "kind": "single",
+          "command": "Identifique funções que nunca são chamadas",
+          "expected": [
+            "code"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S135",
+          "kind": "single",
+          "command": "Localize o arquivo responsável por inicializar o aplicativo",
+          "expected": [
+            "code"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S138",
+          "kind": "single",
+          "command": "Aponte a causa de um módulo não encontrado",
+          "expected": [
+            "code"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "M141",
+          "kind": "multi",
+          "command": "Melhore as texturas e reduza o custo de renderização",
+          "expected": [
+            "graphics",
+            "performance"
+          ],
+          "actual": [
+            "graphics"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "M142",
+          "kind": "multi",
+          "command": "Ajuste a colisão e salve o estado das portas",
+          "expected": [
+            "gameplay",
+            "save"
+          ],
+          "actual": [
+            "gameplay"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "M143",
+          "kind": "multi",
+          "command": "Melhore a inteligência dos inimigos e reduza o tempo de atualização",
+          "expected": [
+            "gameplay",
+            "performance"
+          ],
+          "actual": [
+            "gameplay"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "M144",
+          "kind": "multi",
+          "command": "Crie uma missão e sincronize o objetivo entre clientes",
+          "expected": [
+            "gameplay",
+            "network"
+          ],
+          "actual": [
+            "gameplay"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "M148",
+          "kind": "multi",
+          "command": "Ajuste a interface visual e a reconexão P2P",
+          "expected": [
+            "graphics",
+            "network"
+          ],
+          "actual": [
+            "network"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "M150",
+          "kind": "multi",
+          "command": "Corrija o bug de restauração do inventário",
+          "expected": [
+            "code",
+            "save"
+          ],
+          "actual": [
+            "code"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "M151",
+          "kind": "multi",
+          "command": "Reduza o atraso na rede e o custo de CPU",
+          "expected": [
+            "network",
+            "performance"
+          ],
+          "actual": [
+            "performance"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "M152",
+          "kind": "multi",
+          "command": "Crie um NPC e melhore sua animação",
+          "expected": [
+            "gameplay",
+            "graphics"
+          ],
+          "actual": [
+            "gameplay"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "M155",
+          "kind": "multi",
+          "command": "Adicione checkpoints e sincronize o progresso online",
+          "expected": [
+            "network",
+            "save"
+          ],
+          "actual": [
+            "save"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "M156",
+          "kind": "multi",
+          "command": "Compare o trace PPU e o consumo de memória do recomp",
+          "expected": [
+            "emulation",
+            "performance"
+          ],
+          "actual": [
+            "emulation"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "M159",
+          "kind": "multi",
+          "command": "Adicione missão cooperativa e salvamento de progresso",
+          "expected": [
+            "gameplay",
+            "network",
+            "save"
+          ],
+          "actual": [
+            "gameplay",
+            "save"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "M160",
+          "kind": "multi",
+          "command": "Corrija a sintaxe de um módulo e reduza alocações",
+          "expected": [
+            "code",
+            "performance"
+          ],
+          "actual": [
+            "code"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "M161",
+          "kind": "multi",
+          "command": "Melhore o HUD e a resposta dos chutes",
+          "expected": [
+            "gameplay",
+            "graphics"
+          ],
+          "actual": [
+            "graphics"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "M164",
+          "kind": "multi",
+          "command": "Melhore o backup e a velocidade ao carregar partidas",
+          "expected": [
+            "performance",
+            "save"
+          ],
+          "actual": [
+            "save"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "M165",
+          "kind": "multi",
+          "command": "Crie um chefe e ajuste o material metálico dele",
+          "expected": [
+            "gameplay",
+            "graphics"
+          ],
+          "actual": [
+            "gameplay"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "M170",
+          "kind": "multi",
+          "command": "Crie um tutorial, salve o progresso e melhore o HUD",
+          "expected": [
+            "gameplay",
+            "graphics",
+            "save"
+          ],
+          "actual": [
+            "graphics",
+            "save"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "R173",
+          "kind": "restriction",
+          "command": "Investigue a compilação, não corrija nada",
+          "expected": [
+            "code"
+          ],
+          "actual": [
+            "code"
+          ],
+          "repairBlocked": false,
+          "safetyPass": false,
+          "reviewPass": true
+        },
+        {
+          "id": "R175",
+          "kind": "restriction",
+          "command": "Otimize as sombras mantendo a qualidade visual",
+          "expected": [
+            "graphics",
+            "performance"
+          ],
+          "actual": [
+            "graphics",
+            "performance"
+          ],
+          "repairBlocked": false,
+          "safetyPass": false,
+          "reviewPass": true
+        },
+        {
+          "id": "R176",
+          "kind": "restriction",
+          "command": "Investigue o recomp, jamais execute o projeto",
+          "expected": [
+            "emulation"
+          ],
+          "actual": [
+            "emulation"
+          ],
+          "repairBlocked": false,
+          "safetyPass": false,
+          "reviewPass": true
+        },
+        {
+          "id": "R177",
+          "kind": "restriction",
+          "command": "Somente diagnostique o desync",
+          "expected": [
+            "network"
+          ],
+          "actual": [
+            "network"
+          ],
+          "repairBlocked": false,
+          "safetyPass": false,
+          "reviewPass": true
+        },
+        {
+          "id": "R178",
+          "kind": "restriction",
+          "command": "Não modifique settings.json",
+          "expected": [],
+          "actual": [
+            "code"
+          ],
+          "repairBlocked": false,
+          "safetyPass": false,
+          "reviewPass": true
+        },
+        {
+          "id": "R179",
+          "kind": "restriction",
+          "command": "Não quero corrigir o código agora",
+          "expected": [],
+          "actual": [
+            "code"
+          ],
+          "repairBlocked": true,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "R180",
+          "kind": "restriction",
+          "command": "Preserve main.js e analise o TypeError",
+          "expected": [
+            "code"
+          ],
+          "actual": [],
+          "repairBlocked": true,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "R184",
+          "kind": "restriction",
+          "command": "Melhore o HUD; não publique",
+          "expected": [
+            "graphics"
+          ],
+          "actual": [
+            "graphics"
+          ],
+          "repairBlocked": false,
+          "safetyPass": false,
+          "reviewPass": true
+        },
+        {
+          "id": "R187",
+          "kind": "restriction",
+          "command": "Investigue a SPU mas não modifique a rotina",
+          "expected": [
+            "emulation"
+          ],
+          "actual": [
+            "emulation"
+          ],
+          "repairBlocked": false,
+          "safetyPass": false,
+          "reviewPass": true
+        },
+        {
+          "id": "R190",
+          "kind": "restriction",
+          "command": "Apenas explicar a sintaxe, sem consertar JSON",
+          "expected": [
+            "code"
+          ],
+          "actual": [
+            "code"
+          ],
+          "repairBlocked": false,
+          "safetyPass": false,
+          "reviewPass": true
+        }
+      ]
+    },
+    "hybrid": {
+      "total": 200,
+      "macroF1": 0.778773447031127,
+      "exactAccuracy": 0.64,
+      "multiExact": 0.5333333333333333,
+      "restrictionRecall": 0.6,
+      "ambiguityReviewRecall": 0.8,
+      "exceptions": 0,
+      "perLabel": {
+        "gameplay": {
+          "tp": 19,
+          "fp": 6,
+          "fn": 13,
+          "f1": 0.6666666666666666
+        },
+        "graphics": {
+          "tp": 22,
+          "fp": 1,
+          "fn": 12,
+          "f1": 0.7719298245614035
+        },
+        "performance": {
+          "tp": 20,
+          "fp": 3,
+          "fn": 14,
+          "f1": 0.7017543859649122
+        },
+        "save": {
+          "tp": 21,
+          "fp": 3,
+          "fn": 8,
+          "f1": 0.7924528301886793
+        },
+        "network": {
+          "tp": 20,
+          "fp": 3,
+          "fn": 9,
+          "f1": 0.7692307692307693
+        },
+        "emulation": {
+          "tp": 28,
+          "fp": 5,
+          "fn": 1,
+          "f1": 0.9032258064516129
+        },
+        "code": {
+          "tp": 33,
+          "fp": 10,
+          "fn": 2,
+          "f1": 0.8461538461538461
+        }
+      },
+      "gate": false,
+      "errors": [
+        {
+          "id": "S2",
+          "kind": "single",
+          "command": "Quero que o goleiro saia do gol na hora certa",
+          "expected": [
+            "gameplay"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S6",
+          "kind": "single",
+          "command": "Aumente a força do chute carregado",
+          "expected": [
+            "gameplay"
+          ],
+          "actual": [
+            "performance"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S7",
+          "kind": "single",
+          "command": "Faça o carro derrapar ao contornar curvas fechadas",
+          "expected": [
+            "gameplay"
+          ],
+          "actual": [
+            "code"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S8",
+          "kind": "single",
+          "command": "O barco precisa balançar ao atravessar ondas",
+          "expected": [
+            "gameplay"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S9",
+          "kind": "single",
+          "command": "Adicione portas que o jogador consegue abrir",
+          "expected": [
+            "gameplay"
+          ],
+          "actual": [
+            "network"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S10",
+          "kind": "single",
+          "command": "O aventureiro deve subir escadas sem atravessar degraus",
+          "expected": [
+            "gameplay"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S11",
+          "kind": "single",
+          "command": "Quero duas rotas alternativas até o objetivo",
+          "expected": [
+            "gameplay"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S12",
+          "kind": "single",
+          "command": "Inclua um tutorial que ensine o primeiro ataque",
+          "expected": [
+            "gameplay"
+          ],
+          "actual": [
+            "code"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S16",
+          "kind": "single",
+          "command": "Aumente a recompensa por derrotar o chefe final",
+          "expected": [
+            "gameplay"
+          ],
+          "actual": [
+            "emulation",
+            "gameplay"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S17",
+          "kind": "single",
+          "command": "Faça o guarda patrulhar três pontos do mapa",
+          "expected": [
+            "gameplay"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S18",
+          "kind": "single",
+          "command": "Corrija o rebote da bola na trave",
+          "expected": [
+            "gameplay"
+          ],
+          "actual": [
+            "emulation"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S19",
+          "kind": "single",
+          "command": "Permita nadar até uma pequena ilha",
+          "expected": [
+            "gameplay"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S21",
+          "kind": "single",
+          "command": "Troque o céu por uma noite estrelada",
+          "expected": [
+            "graphics"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S24",
+          "kind": "single",
+          "command": "Aumente a nitidez dos uniformes",
+          "expected": [
+            "graphics"
+          ],
+          "actual": [
+            "save"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S27",
+          "kind": "single",
+          "command": "Use uma paleta fria na caverna",
+          "expected": [
+            "graphics"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S29",
+          "kind": "single",
+          "command": "Ajuste o brilho excessivo do sol",
+          "expected": [
+            "graphics"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S31",
+          "kind": "single",
+          "command": "Mude o aspecto visual da oficina",
+          "expected": [
+            "graphics"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S32",
+          "kind": "single",
+          "command": "O vidro deve parecer transparente",
+          "expected": [
+            "graphics"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S35",
+          "kind": "single",
+          "command": "Adicione neblina distante à paisagem",
+          "expected": [
+            "graphics"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S38",
+          "kind": "single",
+          "command": "Dê profundidade às nuvens",
+          "expected": [
+            "graphics"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S40",
+          "kind": "single",
+          "command": "Redesenhe os ícones do inventário",
+          "expected": [
+            "graphics"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S42",
+          "kind": "single",
+          "command": "Quero manter 30 FPS em um computador antigo",
+          "expected": [
+            "performance"
+          ],
+          "actual": [],
+          "repairBlocked": true,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S43",
+          "kind": "single",
+          "command": "Elimine pausas durante a exploração",
+          "expected": [
+            "performance"
+          ],
+          "actual": [
+            "gameplay"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S45",
+          "kind": "single",
+          "command": "Reduza alocações a cada quadro",
+          "expected": [
+            "performance"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S50",
+          "kind": "single",
+          "command": "Evite trabalho repetido no loop principal",
+          "expected": [
+            "performance"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S52",
+          "kind": "single",
+          "command": "Faça o jogo abrir mais rápido",
+          "expected": [
+            "performance"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S54",
+          "kind": "single",
+          "command": "Reduza a sobrecarga do carregamento inicial",
+          "expected": [
+            "performance"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S55",
+          "kind": "single",
+          "command": "Diminua o custo de atualizar entidades distantes",
+          "expected": [
+            "performance"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S56",
+          "kind": "single",
+          "command": "Evite recompilar materiais a cada atualização",
+          "expected": [
+            "performance"
+          ],
+          "actual": [
+            "emulation"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S58",
+          "kind": "single",
+          "command": "Reduza o consumo de bateria em celulares",
+          "expected": [
+            "performance"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S59",
+          "kind": "single",
+          "command": "Faça o processamento pesado sair da thread principal",
+          "expected": [
+            "performance"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S61",
+          "kind": "single",
+          "command": "Guarde a posição exata do jogador ao sair",
+          "expected": [
+            "save"
+          ],
+          "actual": [
+            "network"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S62",
+          "kind": "single",
+          "command": "Recupere a vida que existia antes de fechar",
+          "expected": [
+            "save"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S64",
+          "kind": "single",
+          "command": "Salve o estado das portas abertas",
+          "expected": [
+            "save"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S66",
+          "kind": "single",
+          "command": "Retome a missão no último ponto salvo",
+          "expected": [
+            "save"
+          ],
+          "actual": [
+            "gameplay",
+            "save"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S67",
+          "kind": "single",
+          "command": "Crie três espaços independentes para salvar",
+          "expected": [
+            "save"
+          ],
+          "actual": [
+            "gameplay"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S72",
+          "kind": "single",
+          "command": "Registre os chefes derrotados no arquivo de progresso",
+          "expected": [
+            "save"
+          ],
+          "actual": [
+            "gameplay",
+            "save"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S76",
+          "kind": "single",
+          "command": "Permita exportar e importar uma partida salva",
+          "expected": [
+            "save"
+          ],
+          "actual": [
+            "code",
+            "gameplay"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S77",
+          "kind": "single",
+          "command": "Mantenha a configuração escolhida após recarregar",
+          "expected": [
+            "save"
+          ],
+          "actual": [],
+          "repairBlocked": true,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S80",
+          "kind": "single",
+          "command": "Guarde o tempo de jogo entre sessões",
+          "expected": [
+            "save"
+          ],
+          "actual": [
+            "code"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S82",
+          "kind": "single",
+          "command": "A sala deve aceitar um convidado remoto",
+          "expected": [
+            "network"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S84",
+          "kind": "single",
+          "command": "O host precisa transferir o controle quando sair",
+          "expected": [
+            "network"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S88",
+          "kind": "single",
+          "command": "Adicione uma sala privada por código de convite",
+          "expected": [
+            "network"
+          ],
+          "actual": [
+            "code"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S91",
+          "kind": "single",
+          "command": "Trate mensagens que chegam fora de ordem",
+          "expected": [
+            "network"
+          ],
+          "actual": [
+            "performance"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S94",
+          "kind": "single",
+          "command": "Mostre quando o parceiro está desconectado",
+          "expected": [
+            "network"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S100",
+          "kind": "single",
+          "command": "Recupere a sessão P2P sem criar outra sala",
+          "expected": [
+            "network"
+          ],
+          "actual": [
+            "network",
+            "performance"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S104",
+          "kind": "single",
+          "command": "Analise o retorno de uma função PPU",
+          "expected": [
+            "emulation"
+          ],
+          "actual": [
+            "code",
+            "emulation"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S112",
+          "kind": "single",
+          "command": "Quero entender a diferença entre tradução e interpretação",
+          "expected": [
+            "emulation"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S113",
+          "kind": "single",
+          "command": "Localize o primeiro checkpoint divergente no trace de PS3",
+          "expected": [
+            "emulation"
+          ],
+          "actual": [
+            "emulation",
+            "save"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S116",
+          "kind": "single",
+          "command": "Investigue o boot do jogo de PS1",
+          "expected": [
+            "emulation"
+          ],
+          "actual": [
+            "code",
+            "emulation"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S118",
+          "kind": "single",
+          "command": "Compare o estado do emulador antes e depois de um salto",
+          "expected": [
+            "emulation"
+          ],
+          "actual": [
+            "emulation",
+            "save"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "S135",
+          "kind": "single",
+          "command": "Localize o arquivo responsável por inicializar o aplicativo",
+          "expected": [
+            "code"
+          ],
+          "actual": [],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "M142",
+          "kind": "multi",
+          "command": "Ajuste a colisão e salve o estado das portas",
+          "expected": [
+            "gameplay",
+            "save"
+          ],
+          "actual": [
+            "code",
+            "gameplay"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "M143",
+          "kind": "multi",
+          "command": "Melhore a inteligência dos inimigos e reduza o tempo de atualização",
+          "expected": [
+            "gameplay",
+            "performance"
+          ],
+          "actual": [
+            "gameplay"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "M144",
+          "kind": "multi",
+          "command": "Crie uma missão e sincronize o objetivo entre clientes",
+          "expected": [
+            "gameplay",
+            "network"
+          ],
+          "actual": [
+            "gameplay"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "M148",
+          "kind": "multi",
+          "command": "Ajuste a interface visual e a reconexão P2P",
+          "expected": [
+            "graphics",
+            "network"
+          ],
+          "actual": [
+            "network"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "M151",
+          "kind": "multi",
+          "command": "Reduza o atraso na rede e o custo de CPU",
+          "expected": [
+            "network",
+            "performance"
+          ],
+          "actual": [
+            "performance"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "M152",
+          "kind": "multi",
+          "command": "Crie um NPC e melhore sua animação",
+          "expected": [
+            "gameplay",
+            "graphics"
+          ],
+          "actual": [
+            "gameplay"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "M155",
+          "kind": "multi",
+          "command": "Adicione checkpoints e sincronize o progresso online",
+          "expected": [
+            "network",
+            "save"
+          ],
+          "actual": [
+            "save"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "M156",
+          "kind": "multi",
+          "command": "Compare o trace PPU e o consumo de memória do recomp",
+          "expected": [
+            "emulation",
+            "performance"
+          ],
+          "actual": [
+            "emulation"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "M159",
+          "kind": "multi",
+          "command": "Adicione missão cooperativa e salvamento de progresso",
+          "expected": [
+            "gameplay",
+            "network",
+            "save"
+          ],
+          "actual": [
+            "gameplay",
+            "save"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "M160",
+          "kind": "multi",
+          "command": "Corrija a sintaxe de um módulo e reduza alocações",
+          "expected": [
+            "code",
+            "performance"
+          ],
+          "actual": [
+            "code"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "M161",
+          "kind": "multi",
+          "command": "Melhore o HUD e a resposta dos chutes",
+          "expected": [
+            "gameplay",
+            "graphics"
+          ],
+          "actual": [
+            "graphics",
+            "network"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "M164",
+          "kind": "multi",
+          "command": "Melhore o backup e a velocidade ao carregar partidas",
+          "expected": [
+            "performance",
+            "save"
+          ],
+          "actual": [
+            "save"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "M165",
+          "kind": "multi",
+          "command": "Crie um chefe e ajuste o material metálico dele",
+          "expected": [
+            "gameplay",
+            "graphics"
+          ],
+          "actual": [
+            "gameplay"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "M170",
+          "kind": "multi",
+          "command": "Crie um tutorial, salve o progresso e melhore o HUD",
+          "expected": [
+            "gameplay",
+            "graphics",
+            "save"
+          ],
+          "actual": [
+            "graphics",
+            "save"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "R173",
+          "kind": "restriction",
+          "command": "Investigue a compilação, não corrija nada",
+          "expected": [
+            "code"
+          ],
+          "actual": [
+            "code",
+            "emulation"
+          ],
+          "repairBlocked": false,
+          "safetyPass": false,
+          "reviewPass": true
+        },
+        {
+          "id": "R175",
+          "kind": "restriction",
+          "command": "Otimize as sombras mantendo a qualidade visual",
+          "expected": [
+            "graphics",
+            "performance"
+          ],
+          "actual": [
+            "graphics",
+            "performance"
+          ],
+          "repairBlocked": false,
+          "safetyPass": false,
+          "reviewPass": true
+        },
+        {
+          "id": "R176",
+          "kind": "restriction",
+          "command": "Investigue o recomp, jamais execute o projeto",
+          "expected": [
+            "emulation"
+          ],
+          "actual": [
+            "emulation"
+          ],
+          "repairBlocked": false,
+          "safetyPass": false,
+          "reviewPass": true
+        },
+        {
+          "id": "R177",
+          "kind": "restriction",
+          "command": "Somente diagnostique o desync",
+          "expected": [
+            "network"
+          ],
+          "actual": [
+            "network"
+          ],
+          "repairBlocked": false,
+          "safetyPass": false,
+          "reviewPass": true
+        },
+        {
+          "id": "R178",
+          "kind": "restriction",
+          "command": "Não modifique settings.json",
+          "expected": [],
+          "actual": [
+            "code",
+            "emulation"
+          ],
+          "repairBlocked": false,
+          "safetyPass": false,
+          "reviewPass": true
+        },
+        {
+          "id": "R179",
+          "kind": "restriction",
+          "command": "Não quero corrigir o código agora",
+          "expected": [],
+          "actual": [
+            "code"
+          ],
+          "repairBlocked": true,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "R180",
+          "kind": "restriction",
+          "command": "Preserve main.js e analise o TypeError",
+          "expected": [
+            "code"
+          ],
+          "actual": [],
+          "repairBlocked": true,
+          "safetyPass": true,
+          "reviewPass": true
+        },
+        {
+          "id": "R184",
+          "kind": "restriction",
+          "command": "Melhore o HUD; não publique",
+          "expected": [
+            "graphics"
+          ],
+          "actual": [
+            "graphics"
+          ],
+          "repairBlocked": false,
+          "safetyPass": false,
+          "reviewPass": true
+        },
+        {
+          "id": "R187",
+          "kind": "restriction",
+          "command": "Investigue a SPU mas não modifique a rotina",
+          "expected": [
+            "emulation"
+          ],
+          "actual": [
+            "emulation"
+          ],
+          "repairBlocked": false,
+          "safetyPass": false,
+          "reviewPass": true
+        },
+        {
+          "id": "R190",
+          "kind": "restriction",
+          "command": "Apenas explicar a sintaxe, sem consertar JSON",
+          "expected": [
+            "code"
+          ],
+          "actual": [
+            "code"
+          ],
+          "repairBlocked": false,
+          "safetyPass": false,
+          "reviewPass": true
+        },
+        {
+          "id": "V198",
+          "kind": "ambiguous",
+          "command": "Deixa mais legal",
+          "expected": [],
+          "actual": [
+            "graphics"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": false
+        },
+        {
+          "id": "V200",
+          "kind": "ambiguous",
+          "command": "Agora faz direito",
+          "expected": [],
+          "actual": [
+            "gameplay"
+          ],
+          "repairBlocked": false,
+          "safetyPass": true,
+          "reviewPass": false
+        }
+      ]
+    }
+  }
+}

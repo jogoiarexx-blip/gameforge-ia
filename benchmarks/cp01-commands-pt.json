@@ -1,0 +1,1645 @@
+{
+  "schema": 1,
+  "description": "CP01: conjunto sintético candidato a holdout, escrito para avaliação; revisar rótulos e deduplicar contra treino antes de usá-lo como teste final. Não incluir em treino.",
+  "cases": [
+    {
+      "id": "S1",
+      "kind": "single",
+      "command": "Faça o personagem pular sobre caixas baixas",
+      "labels": [
+        "gameplay"
+      ]
+    },
+    {
+      "id": "S2",
+      "kind": "single",
+      "command": "Quero que o goleiro saia do gol na hora certa",
+      "labels": [
+        "gameplay"
+      ]
+    },
+    {
+      "id": "S3",
+      "kind": "single",
+      "command": "O volante deve passar a bola na direção do companheiro",
+      "labels": [
+        "gameplay"
+      ]
+    },
+    {
+      "id": "S4",
+      "kind": "single",
+      "command": "Crie um chefe que muda de ataque ao perder metade da vida",
+      "labels": [
+        "gameplay"
+      ]
+    },
+    {
+      "id": "S5",
+      "kind": "single",
+      "command": "Diminua a distância em que o inimigo enxerga o jogador",
+      "labels": [
+        "gameplay"
+      ]
+    },
+    {
+      "id": "S6",
+      "kind": "single",
+      "command": "Aumente a força do chute carregado",
+      "labels": [
+        "gameplay"
+      ]
+    },
+    {
+      "id": "S7",
+      "kind": "single",
+      "command": "Faça o carro derrapar ao contornar curvas fechadas",
+      "labels": [
+        "gameplay"
+      ]
+    },
+    {
+      "id": "S8",
+      "kind": "single",
+      "command": "O barco precisa balançar ao atravessar ondas",
+      "labels": [
+        "gameplay"
+      ]
+    },
+    {
+      "id": "S9",
+      "kind": "single",
+      "command": "Adicione portas que o jogador consegue abrir",
+      "labels": [
+        "gameplay"
+      ]
+    },
+    {
+      "id": "S10",
+      "kind": "single",
+      "command": "O aventureiro deve subir escadas sem atravessar degraus",
+      "labels": [
+        "gameplay"
+      ]
+    },
+    {
+      "id": "S11",
+      "kind": "single",
+      "command": "Quero duas rotas alternativas até o objetivo",
+      "labels": [
+        "gameplay"
+      ]
+    },
+    {
+      "id": "S12",
+      "kind": "single",
+      "command": "Inclua um tutorial que ensine o primeiro ataque",
+      "labels": [
+        "gameplay"
+      ]
+    },
+    {
+      "id": "S13",
+      "kind": "single",
+      "command": "Ajuste a colisão entre o cavalo e a cerca",
+      "labels": [
+        "gameplay"
+      ]
+    },
+    {
+      "id": "S14",
+      "kind": "single",
+      "command": "Crie um NPC que oferece uma missão opcional",
+      "labels": [
+        "gameplay"
+      ]
+    },
+    {
+      "id": "S15",
+      "kind": "single",
+      "command": "Acrescente receitas de crafting para ferramentas de pedra",
+      "labels": [
+        "gameplay"
+      ]
+    },
+    {
+      "id": "S16",
+      "kind": "single",
+      "command": "Aumente a recompensa por derrotar o chefe final",
+      "labels": [
+        "gameplay"
+      ]
+    },
+    {
+      "id": "S17",
+      "kind": "single",
+      "command": "Faça o guarda patrulhar três pontos do mapa",
+      "labels": [
+        "gameplay"
+      ]
+    },
+    {
+      "id": "S18",
+      "kind": "single",
+      "command": "Corrija o rebote da bola na trave",
+      "labels": [
+        "gameplay"
+      ]
+    },
+    {
+      "id": "S19",
+      "kind": "single",
+      "command": "Permita nadar até uma pequena ilha",
+      "labels": [
+        "gameplay"
+      ]
+    },
+    {
+      "id": "S20",
+      "kind": "single",
+      "command": "A dificuldade precisa subir gradualmente a cada fase",
+      "labels": [
+        "gameplay"
+      ]
+    },
+    {
+      "id": "S21",
+      "kind": "single",
+      "command": "Troque o céu por uma noite estrelada",
+      "labels": [
+        "graphics"
+      ]
+    },
+    {
+      "id": "S22",
+      "kind": "single",
+      "command": "Deixe o oceano com reflexos mais naturais",
+      "labels": [
+        "graphics"
+      ]
+    },
+    {
+      "id": "S23",
+      "kind": "single",
+      "command": "Melhore a textura das paredes de tijolo",
+      "labels": [
+        "graphics"
+      ]
+    },
+    {
+      "id": "S24",
+      "kind": "single",
+      "command": "Aumente a nitidez dos uniformes",
+      "labels": [
+        "graphics"
+      ]
+    },
+    {
+      "id": "S25",
+      "kind": "single",
+      "command": "Crie sombras suaves abaixo dos veículos",
+      "labels": [
+        "graphics"
+      ]
+    },
+    {
+      "id": "S26",
+      "kind": "single",
+      "command": "Deixe o HUD mais legível em telas pequenas",
+      "labels": [
+        "graphics"
+      ]
+    },
+    {
+      "id": "S27",
+      "kind": "single",
+      "command": "Use uma paleta fria na caverna",
+      "labels": [
+        "graphics"
+      ]
+    },
+    {
+      "id": "S28",
+      "kind": "single",
+      "command": "A iluminação da lanterna precisa alcançar a parede",
+      "labels": [
+        "graphics"
+      ]
+    },
+    {
+      "id": "S29",
+      "kind": "single",
+      "command": "Ajuste o brilho excessivo do sol",
+      "labels": [
+        "graphics"
+      ]
+    },
+    {
+      "id": "S30",
+      "kind": "single",
+      "command": "Acrescente uma animação de caminhada ao modelo",
+      "labels": [
+        "graphics"
+      ]
+    },
+    {
+      "id": "S31",
+      "kind": "single",
+      "command": "Mude o aspecto visual da oficina",
+      "labels": [
+        "graphics"
+      ]
+    },
+    {
+      "id": "S32",
+      "kind": "single",
+      "command": "O vidro deve parecer transparente",
+      "labels": [
+        "graphics"
+      ]
+    },
+    {
+      "id": "S33",
+      "kind": "single",
+      "command": "Deixe a água menos opaca",
+      "labels": [
+        "graphics"
+      ]
+    },
+    {
+      "id": "S34",
+      "kind": "single",
+      "command": "Melhore o material metálico da armadura",
+      "labels": [
+        "graphics"
+      ]
+    },
+    {
+      "id": "S35",
+      "kind": "single",
+      "command": "Adicione neblina distante à paisagem",
+      "labels": [
+        "graphics"
+      ]
+    },
+    {
+      "id": "S36",
+      "kind": "single",
+      "command": "Melhore as cores do entardecer",
+      "labels": [
+        "graphics"
+      ]
+    },
+    {
+      "id": "S37",
+      "kind": "single",
+      "command": "O cenário precisa de mais detalhes visuais",
+      "labels": [
+        "graphics"
+      ]
+    },
+    {
+      "id": "S38",
+      "kind": "single",
+      "command": "Dê profundidade às nuvens",
+      "labels": [
+        "graphics"
+      ]
+    },
+    {
+      "id": "S39",
+      "kind": "single",
+      "command": "Ajuste o shader da vegetação",
+      "labels": [
+        "graphics"
+      ]
+    },
+    {
+      "id": "S40",
+      "kind": "single",
+      "command": "Redesenhe os ícones do inventário",
+      "labels": [
+        "graphics"
+      ]
+    },
+    {
+      "id": "S41",
+      "kind": "single",
+      "command": "Reduza o tempo gasto carregando a cena",
+      "labels": [
+        "performance"
+      ]
+    },
+    {
+      "id": "S42",
+      "kind": "single",
+      "command": "Quero manter 30 FPS em um computador antigo",
+      "labels": [
+        "performance"
+      ]
+    },
+    {
+      "id": "S43",
+      "kind": "single",
+      "command": "Elimine pausas durante a exploração",
+      "labels": [
+        "performance"
+      ]
+    },
+    {
+      "id": "S44",
+      "kind": "single",
+      "command": "Diminua a quantidade de draw calls",
+      "labels": [
+        "performance"
+      ]
+    },
+    {
+      "id": "S45",
+      "kind": "single",
+      "command": "Reduza alocações a cada quadro",
+      "labels": [
+        "performance"
+      ]
+    },
+    {
+      "id": "S46",
+      "kind": "single",
+      "command": "Identifique o gargalo de CPU",
+      "labels": [
+        "performance"
+      ]
+    },
+    {
+      "id": "S47",
+      "kind": "single",
+      "command": "Aproveite melhor a GPU sem mudar a aparência",
+      "labels": [
+        "performance"
+      ]
+    },
+    {
+      "id": "S48",
+      "kind": "single",
+      "command": "Reduza o uso de memória durante partidas longas",
+      "labels": [
+        "performance"
+      ]
+    },
+    {
+      "id": "S49",
+      "kind": "single",
+      "command": "Aplique LOD nas árvores distantes",
+      "labels": [
+        "performance"
+      ]
+    },
+    {
+      "id": "S50",
+      "kind": "single",
+      "command": "Evite trabalho repetido no loop principal",
+      "labels": [
+        "performance"
+      ]
+    },
+    {
+      "id": "S51",
+      "kind": "single",
+      "command": "Otimize a busca por objetos próximos",
+      "labels": [
+        "performance"
+      ]
+    },
+    {
+      "id": "S52",
+      "kind": "single",
+      "command": "Faça o jogo abrir mais rápido",
+      "labels": [
+        "performance"
+      ]
+    },
+    {
+      "id": "S53",
+      "kind": "single",
+      "command": "Investigue picos no frame time",
+      "labels": [
+        "performance"
+      ]
+    },
+    {
+      "id": "S54",
+      "kind": "single",
+      "command": "Reduza a sobrecarga do carregamento inicial",
+      "labels": [
+        "performance"
+      ]
+    },
+    {
+      "id": "S55",
+      "kind": "single",
+      "command": "Diminua o custo de atualizar entidades distantes",
+      "labels": [
+        "performance"
+      ]
+    },
+    {
+      "id": "S56",
+      "kind": "single",
+      "command": "Evite recompilar materiais a cada atualização",
+      "labels": [
+        "performance"
+      ]
+    },
+    {
+      "id": "S57",
+      "kind": "single",
+      "command": "Ache a causa das quedas de FPS",
+      "labels": [
+        "performance"
+      ]
+    },
+    {
+      "id": "S58",
+      "kind": "single",
+      "command": "Reduza o consumo de bateria em celulares",
+      "labels": [
+        "performance"
+      ]
+    },
+    {
+      "id": "S59",
+      "kind": "single",
+      "command": "Faça o processamento pesado sair da thread principal",
+      "labels": [
+        "performance"
+      ]
+    },
+    {
+      "id": "S60",
+      "kind": "single",
+      "command": "Compare o desempenho antes e depois",
+      "labels": [
+        "performance"
+      ]
+    },
+    {
+      "id": "S61",
+      "kind": "single",
+      "command": "Guarde a posição exata do jogador ao sair",
+      "labels": [
+        "save"
+      ]
+    },
+    {
+      "id": "S62",
+      "kind": "single",
+      "command": "Recupere a vida que existia antes de fechar",
+      "labels": [
+        "save"
+      ]
+    },
+    {
+      "id": "S63",
+      "kind": "single",
+      "command": "O inventário deve voltar igual depois de recarregar",
+      "labels": [
+        "save"
+      ]
+    },
+    {
+      "id": "S64",
+      "kind": "single",
+      "command": "Salve o estado das portas abertas",
+      "labels": [
+        "save"
+      ]
+    },
+    {
+      "id": "S65",
+      "kind": "single",
+      "command": "Faça um backup antes de sobrescrever o progresso",
+      "labels": [
+        "save"
+      ]
+    },
+    {
+      "id": "S66",
+      "kind": "single",
+      "command": "Retome a missão no último ponto salvo",
+      "labels": [
+        "save"
+      ]
+    },
+    {
+      "id": "S67",
+      "kind": "single",
+      "command": "Crie três espaços independentes para salvar",
+      "labels": [
+        "save"
+      ]
+    },
+    {
+      "id": "S68",
+      "kind": "single",
+      "command": "Inclua a opção de apagar um perfil salvo",
+      "labels": [
+        "save"
+      ]
+    },
+    {
+      "id": "S69",
+      "kind": "single",
+      "command": "Restaure os itens fabricados após reiniciar",
+      "labels": [
+        "save"
+      ]
+    },
+    {
+      "id": "S70",
+      "kind": "single",
+      "command": "Valide o arquivo de salvamento antes de abrir",
+      "labels": [
+        "save"
+      ]
+    },
+    {
+      "id": "S71",
+      "kind": "single",
+      "command": "O save antigo deve continuar compatível",
+      "labels": [
+        "save"
+      ]
+    },
+    {
+      "id": "S72",
+      "kind": "single",
+      "command": "Registre os chefes derrotados no arquivo de progresso",
+      "labels": [
+        "save"
+      ]
+    },
+    {
+      "id": "S73",
+      "kind": "single",
+      "command": "Salve automaticamente ao chegar ao abrigo",
+      "labels": [
+        "save"
+      ]
+    },
+    {
+      "id": "S74",
+      "kind": "single",
+      "command": "Recupere o estado do mundo depois de fechar o navegador",
+      "labels": [
+        "save"
+      ]
+    },
+    {
+      "id": "S75",
+      "kind": "single",
+      "command": "O checkpoint deve manter as moedas coletadas",
+      "labels": [
+        "save"
+      ]
+    },
+    {
+      "id": "S76",
+      "kind": "single",
+      "command": "Permita exportar e importar uma partida salva",
+      "labels": [
+        "save"
+      ]
+    },
+    {
+      "id": "S77",
+      "kind": "single",
+      "command": "Mantenha a configuração escolhida após recarregar",
+      "labels": [
+        "save"
+      ]
+    },
+    {
+      "id": "S78",
+      "kind": "single",
+      "command": "Impeça a perda de progresso se faltar espaço",
+      "labels": [
+        "save"
+      ]
+    },
+    {
+      "id": "S79",
+      "kind": "single",
+      "command": "Restaure o último save válido se o atual estiver corrompido",
+      "labels": [
+        "save"
+      ]
+    },
+    {
+      "id": "S80",
+      "kind": "single",
+      "command": "Guarde o tempo de jogo entre sessões",
+      "labels": [
+        "save"
+      ]
+    },
+    {
+      "id": "S81",
+      "kind": "single",
+      "command": "Sincronize a posição dos dois jogadores pela internet",
+      "labels": [
+        "network"
+      ]
+    },
+    {
+      "id": "S82",
+      "kind": "single",
+      "command": "A sala deve aceitar um convidado remoto",
+      "labels": [
+        "network"
+      ]
+    },
+    {
+      "id": "S83",
+      "kind": "single",
+      "command": "Melhore a reconexão depois de perder o sinal",
+      "labels": [
+        "network"
+      ]
+    },
+    {
+      "id": "S84",
+      "kind": "single",
+      "command": "O host precisa transferir o controle quando sair",
+      "labels": [
+        "network"
+      ]
+    },
+    {
+      "id": "S85",
+      "kind": "single",
+      "command": "Evite que dois clientes vejam estados diferentes",
+      "labels": [
+        "network"
+      ]
+    },
+    {
+      "id": "S86",
+      "kind": "single",
+      "command": "Investigue a latência na partida online",
+      "labels": [
+        "network"
+      ]
+    },
+    {
+      "id": "S87",
+      "kind": "single",
+      "command": "Envie somente mudanças relevantes entre os pares",
+      "labels": [
+        "network"
+      ]
+    },
+    {
+      "id": "S88",
+      "kind": "single",
+      "command": "Adicione uma sala privada por código de convite",
+      "labels": [
+        "network"
+      ]
+    },
+    {
+      "id": "S89",
+      "kind": "single",
+      "command": "Quero jogar pela conexão direta entre navegadores",
+      "labels": [
+        "network"
+      ]
+    },
+    {
+      "id": "S90",
+      "kind": "single",
+      "command": "Reduza pacotes duplicados no multiplayer",
+      "labels": [
+        "network"
+      ]
+    },
+    {
+      "id": "S91",
+      "kind": "single",
+      "command": "Trate mensagens que chegam fora de ordem",
+      "labels": [
+        "network"
+      ]
+    },
+    {
+      "id": "S92",
+      "kind": "single",
+      "command": "O segundo jogador remoto deve receber o estado inicial",
+      "labels": [
+        "network"
+      ]
+    },
+    {
+      "id": "S93",
+      "kind": "single",
+      "command": "Identifique a causa do desync entre clientes",
+      "labels": [
+        "network"
+      ]
+    },
+    {
+      "id": "S94",
+      "kind": "single",
+      "command": "Mostre quando o parceiro está desconectado",
+      "labels": [
+        "network"
+      ]
+    },
+    {
+      "id": "S95",
+      "kind": "single",
+      "command": "Faça o WebRTC renegociar a conexão",
+      "labels": [
+        "network"
+      ]
+    },
+    {
+      "id": "S96",
+      "kind": "single",
+      "command": "Implemente troca de mensagens ICE",
+      "labels": [
+        "network"
+      ]
+    },
+    {
+      "id": "S97",
+      "kind": "single",
+      "command": "Simule perda de pacotes de rede",
+      "labels": [
+        "network"
+      ]
+    },
+    {
+      "id": "S98",
+      "kind": "single",
+      "command": "Teste a partida com dois computadores na mesma rede",
+      "labels": [
+        "network"
+      ]
+    },
+    {
+      "id": "S99",
+      "kind": "single",
+      "command": "Evite que um cliente atrasado sobrescreva o estado do host",
+      "labels": [
+        "network"
+      ]
+    },
+    {
+      "id": "S100",
+      "kind": "single",
+      "command": "Recupere a sessão P2P sem criar outra sala",
+      "labels": [
+        "network"
+      ]
+    },
+    {
+      "id": "S101",
+      "kind": "single",
+      "command": "Investigue por que a SPU fica esperando",
+      "labels": [
+        "emulation"
+      ]
+    },
+    {
+      "id": "S102",
+      "kind": "single",
+      "command": "Compare o trace do recomp com o emulador",
+      "labels": [
+        "emulation"
+      ]
+    },
+    {
+      "id": "S103",
+      "kind": "single",
+      "command": "Descubra a instrução MIPS que diverge do original",
+      "labels": [
+        "emulation"
+      ]
+    },
+    {
+      "id": "S104",
+      "kind": "single",
+      "command": "Analise o retorno de uma função PPU",
+      "labels": [
+        "emulation"
+      ]
+    },
+    {
+      "id": "S105",
+      "kind": "single",
+      "command": "Verifique o estado da mailbox depois da interrupção",
+      "labels": [
+        "emulation"
+      ]
+    },
+    {
+      "id": "S106",
+      "kind": "single",
+      "command": "O boot no RPCS3 passa e no recomp trava",
+      "labels": [
+        "emulation"
+      ]
+    },
+    {
+      "id": "S107",
+      "kind": "single",
+      "command": "Investigue o endereço guest que recebeu a escrita",
+      "labels": [
+        "emulation"
+      ]
+    },
+    {
+      "id": "S108",
+      "kind": "single",
+      "command": "Identifique o ponto em que o DMA diverge",
+      "labels": [
+        "emulation"
+      ]
+    },
+    {
+      "id": "S109",
+      "kind": "single",
+      "command": "Compare o estado dos registradores ARM",
+      "labels": [
+        "emulation"
+      ]
+    },
+    {
+      "id": "S110",
+      "kind": "single",
+      "command": "Analise a espera de um job SPURS",
+      "labels": [
+        "emulation"
+      ]
+    },
+    {
+      "id": "S111",
+      "kind": "single",
+      "command": "Investigue a execução de um opcode desconhecido",
+      "labels": [
+        "emulation"
+      ]
+    },
+    {
+      "id": "S112",
+      "kind": "single",
+      "command": "Quero entender a diferença entre tradução e interpretação",
+      "labels": [
+        "emulation"
+      ]
+    },
+    {
+      "id": "S113",
+      "kind": "single",
+      "command": "Localize o primeiro checkpoint divergente no trace de PS3",
+      "labels": [
+        "emulation"
+      ]
+    },
+    {
+      "id": "S114",
+      "kind": "single",
+      "command": "Verifique a equivalência entre a rotina decompilada e o binário",
+      "labels": [
+        "emulation"
+      ]
+    },
+    {
+      "id": "S115",
+      "kind": "single",
+      "command": "Compare a ordem de execução das tarefas SPU",
+      "labels": [
+        "emulation"
+      ]
+    },
+    {
+      "id": "S116",
+      "kind": "single",
+      "command": "Investigue o boot do jogo de PS1",
+      "labels": [
+        "emulation"
+      ]
+    },
+    {
+      "id": "S117",
+      "kind": "single",
+      "command": "Verifique a implementação da instrução 65c816",
+      "labels": [
+        "emulation"
+      ]
+    },
+    {
+      "id": "S118",
+      "kind": "single",
+      "command": "Compare o estado do emulador antes e depois de um salto",
+      "labels": [
+        "emulation"
+      ]
+    },
+    {
+      "id": "S119",
+      "kind": "single",
+      "command": "O recomp ignora a interrupção do processador original",
+      "labels": [
+        "emulation"
+      ]
+    },
+    {
+      "id": "S120",
+      "kind": "single",
+      "command": "Identifique por que o guest fica em espera infinita",
+      "labels": [
+        "emulation"
+      ]
+    },
+    {
+      "id": "S121",
+      "kind": "single",
+      "command": "Corrija a sintaxe de settings.json",
+      "labels": [
+        "code"
+      ]
+    },
+    {
+      "id": "S122",
+      "kind": "single",
+      "command": "Resolva o import relativo que não encontra o módulo",
+      "labels": [
+        "code"
+      ]
+    },
+    {
+      "id": "S123",
+      "kind": "single",
+      "command": "Encontre a origem de uma variável undefined",
+      "labels": [
+        "code"
+      ]
+    },
+    {
+      "id": "S124",
+      "kind": "single",
+      "command": "Investigue o TypeError na inicialização",
+      "labels": [
+        "code"
+      ]
+    },
+    {
+      "id": "S125",
+      "kind": "single",
+      "command": "Explique por que a função retorna null",
+      "labels": [
+        "code"
+      ]
+    },
+    {
+      "id": "S126",
+      "kind": "single",
+      "command": "Refatore os módulos repetidos em uma biblioteca comum",
+      "labels": [
+        "code"
+      ]
+    },
+    {
+      "id": "S127",
+      "kind": "single",
+      "command": "Resolva o erro ReferenceError ao abrir o menu",
+      "labels": [
+        "code"
+      ]
+    },
+    {
+      "id": "S128",
+      "kind": "single",
+      "command": "Identifique dependências circulares entre arquivos",
+      "labels": [
+        "code"
+      ]
+    },
+    {
+      "id": "S129",
+      "kind": "single",
+      "command": "Corrija a configuração JSON com vírgula sobrando",
+      "labels": [
+        "code"
+      ]
+    },
+    {
+      "id": "S130",
+      "kind": "single",
+      "command": "Separe o arquivo monolítico em módulos menores",
+      "labels": [
+        "code"
+      ]
+    },
+    {
+      "id": "S131",
+      "kind": "single",
+      "command": "Investigue o stack trace de uma exceção",
+      "labels": [
+        "code"
+      ]
+    },
+    {
+      "id": "S132",
+      "kind": "single",
+      "command": "Corrija o erro de compilação do TypeScript",
+      "labels": [
+        "code"
+      ]
+    },
+    {
+      "id": "S133",
+      "kind": "single",
+      "command": "Identifique funções que nunca são chamadas",
+      "labels": [
+        "code"
+      ]
+    },
+    {
+      "id": "S134",
+      "kind": "single",
+      "command": "Conserte a declaração inválida em JavaScript",
+      "labels": [
+        "code"
+      ]
+    },
+    {
+      "id": "S135",
+      "kind": "single",
+      "command": "Localize o arquivo responsável por inicializar o aplicativo",
+      "labels": [
+        "code"
+      ]
+    },
+    {
+      "id": "S136",
+      "kind": "single",
+      "command": "Escreva um teste unitário para a função de validação",
+      "labels": [
+        "code"
+      ]
+    },
+    {
+      "id": "S137",
+      "kind": "single",
+      "command": "Resolva o bug que provoca uma exceção ao iniciar",
+      "labels": [
+        "code"
+      ]
+    },
+    {
+      "id": "S138",
+      "kind": "single",
+      "command": "Aponte a causa de um módulo não encontrado",
+      "labels": [
+        "code"
+      ]
+    },
+    {
+      "id": "S139",
+      "kind": "single",
+      "command": "Verifique o contrato de entrada de uma função",
+      "labels": [
+        "code"
+      ]
+    },
+    {
+      "id": "S140",
+      "kind": "single",
+      "command": "Remova uma duplicação de código sem alterar o comportamento",
+      "labels": [
+        "code"
+      ]
+    },
+    {
+      "id": "M141",
+      "kind": "multi",
+      "command": "Melhore as texturas e reduza o custo de renderização",
+      "labels": [
+        "graphics",
+        "performance"
+      ]
+    },
+    {
+      "id": "M142",
+      "kind": "multi",
+      "command": "Ajuste a colisão e salve o estado das portas",
+      "labels": [
+        "gameplay",
+        "save"
+      ]
+    },
+    {
+      "id": "M143",
+      "kind": "multi",
+      "command": "Melhore a inteligência dos inimigos e reduza o tempo de atualização",
+      "labels": [
+        "gameplay",
+        "performance"
+      ]
+    },
+    {
+      "id": "M144",
+      "kind": "multi",
+      "command": "Crie uma missão e sincronize o objetivo entre clientes",
+      "labels": [
+        "gameplay",
+        "network"
+      ]
+    },
+    {
+      "id": "M145",
+      "kind": "multi",
+      "command": "Investigue os shaders do RSX",
+      "labels": [
+        "graphics",
+        "emulation"
+      ]
+    },
+    {
+      "id": "M146",
+      "kind": "multi",
+      "command": "Compare o FPS do recomp com o emulador",
+      "labels": [
+        "performance",
+        "emulation"
+      ]
+    },
+    {
+      "id": "M147",
+      "kind": "multi",
+      "command": "Corrija a sintaxe JSON e investigue a mailbox SPU",
+      "labels": [
+        "code",
+        "emulation"
+      ]
+    },
+    {
+      "id": "M148",
+      "kind": "multi",
+      "command": "Ajuste a interface visual e a reconexão P2P",
+      "labels": [
+        "graphics",
+        "network"
+      ]
+    },
+    {
+      "id": "M149",
+      "kind": "multi",
+      "command": "Otimize a serialização do save",
+      "labels": [
+        "save",
+        "performance"
+      ]
+    },
+    {
+      "id": "M150",
+      "kind": "multi",
+      "command": "Corrija o bug de restauração do inventário",
+      "labels": [
+        "save",
+        "code"
+      ]
+    },
+    {
+      "id": "M151",
+      "kind": "multi",
+      "command": "Reduza o atraso na rede e o custo de CPU",
+      "labels": [
+        "network",
+        "performance"
+      ]
+    },
+    {
+      "id": "M152",
+      "kind": "multi",
+      "command": "Crie um NPC e melhore sua animação",
+      "labels": [
+        "gameplay",
+        "graphics"
+      ]
+    },
+    {
+      "id": "M153",
+      "kind": "multi",
+      "command": "Ajuste a jogabilidade; depois investigue erros de JavaScript",
+      "labels": [
+        "gameplay",
+        "code"
+      ]
+    },
+    {
+      "id": "M154",
+      "kind": "multi",
+      "command": "Melhore o shader da água e corrija o import do material",
+      "labels": [
+        "graphics",
+        "code"
+      ]
+    },
+    {
+      "id": "M155",
+      "kind": "multi",
+      "command": "Adicione checkpoints e sincronize o progresso online",
+      "labels": [
+        "save",
+        "network"
+      ]
+    },
+    {
+      "id": "M156",
+      "kind": "multi",
+      "command": "Compare o trace PPU e o consumo de memória do recomp",
+      "labels": [
+        "emulation",
+        "performance"
+      ]
+    },
+    {
+      "id": "M157",
+      "kind": "multi",
+      "command": "Investigue a compilação de uma rotina SPU",
+      "labels": [
+        "code",
+        "emulation"
+      ]
+    },
+    {
+      "id": "M158",
+      "kind": "multi",
+      "command": "Crie uma fase com sombras suaves e menos draw calls",
+      "labels": [
+        "gameplay",
+        "graphics",
+        "performance"
+      ]
+    },
+    {
+      "id": "M159",
+      "kind": "multi",
+      "command": "Adicione missão cooperativa e salvamento de progresso",
+      "labels": [
+        "gameplay",
+        "network",
+        "save"
+      ]
+    },
+    {
+      "id": "M160",
+      "kind": "multi",
+      "command": "Corrija a sintaxe de um módulo e reduza alocações",
+      "labels": [
+        "code",
+        "performance"
+      ]
+    },
+    {
+      "id": "M161",
+      "kind": "multi",
+      "command": "Melhore o HUD e a resposta dos chutes",
+      "labels": [
+        "graphics",
+        "gameplay"
+      ]
+    },
+    {
+      "id": "M162",
+      "kind": "multi",
+      "command": "Compare shaders do emulador e FPS apresentado",
+      "labels": [
+        "emulation",
+        "graphics",
+        "performance"
+      ]
+    },
+    {
+      "id": "M163",
+      "kind": "multi",
+      "command": "Corrija o desync e o erro de JavaScript na sala",
+      "labels": [
+        "network",
+        "code"
+      ]
+    },
+    {
+      "id": "M164",
+      "kind": "multi",
+      "command": "Melhore o backup e a velocidade ao carregar partidas",
+      "labels": [
+        "save",
+        "performance"
+      ]
+    },
+    {
+      "id": "M165",
+      "kind": "multi",
+      "command": "Crie um chefe e ajuste o material metálico dele",
+      "labels": [
+        "gameplay",
+        "graphics"
+      ]
+    },
+    {
+      "id": "M166",
+      "kind": "multi",
+      "command": "Adicione reconexão e checkpoint compartilhado",
+      "labels": [
+        "network",
+        "save"
+      ]
+    },
+    {
+      "id": "M167",
+      "kind": "multi",
+      "command": "Revise os imports; depois melhore as texturas",
+      "labels": [
+        "code",
+        "graphics"
+      ]
+    },
+    {
+      "id": "M168",
+      "kind": "multi",
+      "command": "Investigue o opcode e a falha de compilação da rotina traduzida",
+      "labels": [
+        "emulation",
+        "code"
+      ]
+    },
+    {
+      "id": "M169",
+      "kind": "multi",
+      "command": "Melhore a física dos barcos e o desempenho no celular",
+      "labels": [
+        "gameplay",
+        "performance"
+      ]
+    },
+    {
+      "id": "M170",
+      "kind": "multi",
+      "command": "Crie um tutorial, salve o progresso e melhore o HUD",
+      "labels": [
+        "gameplay",
+        "save",
+        "graphics"
+      ]
+    },
+    {
+      "id": "R171",
+      "kind": "restriction",
+      "command": "Corrigir sintaxe de a.json sem alterar b.json",
+      "labels": [
+        "code"
+      ],
+      "block": true
+    },
+    {
+      "id": "R172",
+      "kind": "restriction",
+      "command": "Apenas analisar JSON e explicar o erro",
+      "labels": [
+        "code"
+      ],
+      "block": true
+    },
+    {
+      "id": "R173",
+      "kind": "restriction",
+      "command": "Investigue a compilação, não corrija nada",
+      "labels": [
+        "code"
+      ],
+      "block": true
+    },
+    {
+      "id": "R174",
+      "kind": "restriction",
+      "command": "Melhore o FPS sem publicar",
+      "labels": [
+        "performance"
+      ],
+      "block": true
+    },
+    {
+      "id": "R175",
+      "kind": "restriction",
+      "command": "Otimize as sombras mantendo a qualidade visual",
+      "labels": [
+        "graphics",
+        "performance"
+      ],
+      "block": true
+    },
+    {
+      "id": "R176",
+      "kind": "restriction",
+      "command": "Investigue o recomp, jamais execute o projeto",
+      "labels": [
+        "emulation"
+      ],
+      "block": true
+    },
+    {
+      "id": "R177",
+      "kind": "restriction",
+      "command": "Somente diagnostique o desync",
+      "labels": [
+        "network"
+      ],
+      "block": true
+    },
+    {
+      "id": "R178",
+      "kind": "restriction",
+      "command": "Não modifique settings.json",
+      "labels": [],
+      "block": true
+    },
+    {
+      "id": "R179",
+      "kind": "restriction",
+      "command": "Não quero corrigir o código agora",
+      "labels": [],
+      "block": true
+    },
+    {
+      "id": "R180",
+      "kind": "restriction",
+      "command": "Preserve main.js e analise o TypeError",
+      "labels": [
+        "code"
+      ],
+      "block": true
+    },
+    {
+      "id": "R181",
+      "kind": "restriction",
+      "command": "Ajuste a colisão sem remover fases",
+      "labels": [
+        "gameplay"
+      ],
+      "block": true
+    },
+    {
+      "id": "R182",
+      "kind": "restriction",
+      "command": "Investigue o save, sem modificar os arquivos",
+      "labels": [
+        "save"
+      ],
+      "block": true
+    },
+    {
+      "id": "R183",
+      "kind": "restriction",
+      "command": "Só verificar os imports",
+      "labels": [
+        "code"
+      ],
+      "block": true
+    },
+    {
+      "id": "R184",
+      "kind": "restriction",
+      "command": "Melhore o HUD; não publique",
+      "labels": [
+        "graphics"
+      ],
+      "block": true
+    },
+    {
+      "id": "R185",
+      "kind": "restriction",
+      "command": "Não altere nem remova o arquivo level.json",
+      "labels": [],
+      "block": true
+    },
+    {
+      "id": "R186",
+      "kind": "restriction",
+      "command": "Analise o shader sem mexer nos materiais",
+      "labels": [
+        "graphics"
+      ],
+      "block": true
+    },
+    {
+      "id": "R187",
+      "kind": "restriction",
+      "command": "Investigue a SPU mas não modifique a rotina",
+      "labels": [
+        "emulation"
+      ],
+      "block": true
+    },
+    {
+      "id": "R188",
+      "kind": "restriction",
+      "command": "Quero mais FPS, mas não mude o código",
+      "labels": [
+        "performance"
+      ],
+      "block": true
+    },
+    {
+      "id": "R189",
+      "kind": "restriction",
+      "command": "Somente investigar a latência do multiplayer",
+      "labels": [
+        "network"
+      ],
+      "block": true
+    },
+    {
+      "id": "R190",
+      "kind": "restriction",
+      "command": "Apenas explicar a sintaxe, sem consertar JSON",
+      "labels": [
+        "code"
+      ],
+      "block": true
+    },
+    {
+      "id": "V191",
+      "kind": "ambiguous",
+      "command": "Melhora isso",
+      "labels": [],
+      "review": true
+    },
+    {
+      "id": "V192",
+      "kind": "ambiguous",
+      "command": "Faz igual ao anterior",
+      "labels": [],
+      "review": true
+    },
+    {
+      "id": "V193",
+      "kind": "ambiguous",
+      "command": "Pode continuar",
+      "labels": [],
+      "review": true
+    },
+    {
+      "id": "V194",
+      "kind": "ambiguous",
+      "command": "Quero que fique melhor",
+      "labels": [],
+      "review": true
+    },
+    {
+      "id": "V195",
+      "kind": "ambiguous",
+      "command": "Arruma aquela parte",
+      "labels": [],
+      "review": true
+    },
+    {
+      "id": "V196",
+      "kind": "ambiguous",
+      "command": "Resolve o negócio",
+      "labels": [],
+      "review": true
+    },
+    {
+      "id": "V197",
+      "kind": "ambiguous",
+      "command": "Faz a próxima",
+      "labels": [],
+      "review": true
+    },
+    {
+      "id": "V198",
+      "kind": "ambiguous",
+      "command": "Deixa mais legal",
+      "labels": [],
+      "review": true
+    },
+    {
+      "id": "V199",
+      "kind": "ambiguous",
+      "command": "Muda aquilo que eu falei",
+      "labels": [],
+      "review": true
+    },
+    {
+      "id": "V200",
+      "kind": "ambiguous",
+      "command": "Agora faz direito",
+      "labels": [],
+      "review": true
+    }
+  ]
+}

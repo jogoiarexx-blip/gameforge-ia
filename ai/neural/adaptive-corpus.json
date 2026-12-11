@@ -1,0 +1,126 @@
+{
+  "extra": {
+    "gameplay": [
+      "personagem precisa conseguir saltar e aterrissar",
+      "incluir comportamento de perseguição dos guardas",
+      "ajustar resposta do botão de ataque",
+      "criar percurso com plataformas móveis",
+      "passes devem seguir a direção escolhida pelo atleta",
+      "carro deve colidir com pedestres e obstáculos",
+      "adicionar receitas de fabricação de ferramentas",
+      "alternar entre armas durante combate"
+    ],
+    "graphics": [
+      "malha fica branca quando perde o material",
+      "refazer o painel de pontuação visual",
+      "corrigir rig e animação esquelética",
+      "aplicar cores corretas no pós processamento",
+      "adicionar iluminação volumétrica no ambiente",
+      "melhorar silhueta do veículo e a geometria",
+      "textura da fachada precisa de definição",
+      "renderizar neblina e céu em camadas"
+    ],
+    "performance": [
+      "tempo para desenhar cada quadro está elevado",
+      "diminuir custo de processamento por objeto",
+      "reduzir alocações dentro do loop principal",
+      "otimizar taxa de quadros com muitos personagens",
+      "usar cache para evitar chamadas redundantes",
+      "reduzir espera ativa que ocupa processador",
+      "medir custo de atualização e desenho separadamente",
+      "limitar carga gráfica em hardware antigo"
+    ],
+    "save": [
+      "carregar estado persistido depois de reiniciar",
+      "restaurar missões e inventário do arquivo salvo",
+      "guardar progresso da campanha localmente",
+      "gravar versão do estado e migrar saves antigos",
+      "recuperar localização do personagem ao continuar",
+      "evitar perda dos itens quando fecha o navegador",
+      "preservar dados do checkpoint após morte",
+      "salvar configurações de dificuldade entre sessões"
+    ],
+    "network": [
+      "a conexão do convidado à sala falha",
+      "sincronizar estado remoto após reconectar",
+      "host recebe comandos atrasados do cliente",
+      "partida online diverge entre jogadores",
+      "implementar reconexão com troca de mensagens",
+      "resolver falhas de negociação WebRTC",
+      "reduzir atraso na replicação de posições",
+      "evitar perder pacotes durante transmissão"
+    ],
+    "emulation": [
+      "comparar estado da CPU convidada com referência",
+      "tradução do opcode modifica flag de carry",
+      "job da SPU não entrega conclusão à PPU",
+      "corrigir instrução do interpretador Thumb",
+      "recompilador erra retorno de chamada indireta",
+      "verificar semântica de DMA no console",
+      "comparar instruções MIPS com emulador",
+      "rastrear divergência na mailbox SPURS"
+    ],
+    "code": [
+      "resolver referência de variável fora do escopo",
+      "corrigir módulo que não exporta função",
+      "compilação C++ falha por símbolo indefinido",
+      "verificar sintaxe do arquivo de configuração",
+      "diagnosticar exceção durante importação",
+      "resolver dependência circular entre arquivos",
+      "corrigir erro de tipo na assinatura da função",
+      "localizar declaração ausente no script"
+    ],
+    "other": [
+      "quero saber uma receita de pão",
+      "qual o significado de uma palavra",
+      "revisar mensagem de aniversário",
+      "me indique um livro de romance",
+      "quanto custa uma passagem de ônibus",
+      "resumir a história de um país",
+      "explicar como funciona uma geladeira",
+      "escrever um convite para jantar"
+    ]
+  },
+  "reserved": {
+    "gameplay": [
+      "o atleta chuta para o lado errado quando aperto o botão",
+      "fazer o herói escalar uma plataforma e cair no chão",
+      "deixar os monstros atacarem quando o jogador se aproxima"
+    ],
+    "graphics": [
+      "o quadro exibe uma superfície toda rosa sem textura",
+      "melhorar a aparência do letreiro de abertura",
+      "as juntas do modelo dobram de maneira estranha"
+    ],
+    "performance": [
+      "quando a cidade fica cheia o jogo começa a engasgar",
+      "o tempo de atualização ultrapassa o orçamento de milissegundos",
+      "reduzir trabalho repetido do renderizador em cada desenho"
+    ],
+    "save": [
+      "ao voltar do menu não recupera o equipamento coletado",
+      "armazenar o ponto de retorno mesmo após fechar a página",
+      "a campanha abre zerada depois de reiniciar"
+    ],
+    "network": [
+      "quem entra como visitante não recebe a lista de jogadores",
+      "dois navegadores mostram a partida em estados diferentes",
+      "a conexão cai e não volta para a sessão"
+    ],
+    "emulation": [
+      "a arquitetura 65c816 calcula o registrador de status errado",
+      "o código recompilado diverge da execução do console",
+      "o consumidor espera a publicação do sinal de uma tarefa SPU"
+    ],
+    "code": [
+      "um identificador não existe no escopo da rotina",
+      "a ligação do programa falha por definição ausente",
+      "o carregador não encontra um arquivo importado"
+    ],
+    "other": [
+      "escrever um recado para o vizinho",
+      "o que significa uma expressão em francês",
+      "como preparar uma salada de frutas"
+    ]
+  }
+}

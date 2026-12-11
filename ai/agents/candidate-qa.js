@@ -50,5 +50,9 @@ async function compare(input,overrides={}){
  const candidate=await trial(input.candidateHtml,input.genre,adapters,m=>update('Proposta: '+m));
  return {version:'GF-AI-13',...decide(baseline,candidate),baseline,candidate,isolated:true,projectMutated:false,gameplayVerified:false,limitations:['Roteiro curto de inicialização, movimento, renderização e disparo quando aplicável.','Quadros observados não são benchmark FPS. Telemetria pode ser incompleta ou manipulada pelo código.','Iframe de origem opaca com CSP restritiva; não é isolamento de processos nem proteção contra travamento por loop infinito.','Não comprova campanha, save, multiplayer, segurança ou ausência de regressões.']};
 }
-const api={sameFiles,summarize,decide,guardHtml,compare};if(typeof module!=='undefined')module.exports=api;else root.GameForgeCandidateQA=api;
+async function single(html,genre,onUpdate=()=>{},overrides={}){
+ const adapters={frameFactory:()=>frameFor(root.document),transport:f=>root.GameForgeVisualQA.transport(f),run:(f,g,u)=>root.GameForgeVisualQA.run(f,g,u),sleep,...overrides};
+ return trial(html,genre,adapters,onUpdate);
+}
+const api={sameFiles,summarize,decide,guardHtml,compare,single};if(typeof module!=='undefined')module.exports=api;else root.GameForgeCandidateQA=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

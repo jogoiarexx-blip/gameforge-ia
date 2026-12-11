@@ -76,7 +76,7 @@ Derrote o chefe.
         <details class="studio-disclosure backup-disclosure"><summary><span>Abrir ou salvar projeto</span><span class="disclosure-marker" aria-hidden="true">+</span></summary><section class="project-backups" aria-label="Continuar projeto">
           <strong>Continuar seu projeto</strong>
           <p class="hint">Preserve código, GDD, tarefas e histórico para continuar em outro computador.</p>
-          <div class="project-backup-actions"><button type="button" id="project-backup" class="small outline">Baixar backup</button><button type="button" id="project-open" class="small outline">Abrir backup</button></div>
+          <div class="project-backup-actions"><button type="button" id="project-backup" class="small outline">Baixar backup</button><button type="button" id="project-open" class="small outline">Abrir backup</button></div><div><label for="jarvis-review-file">Revisão do Jarvis IA (CP81)</label><input type="file" id="jarvis-review-file" accept=".json"><button type="button" id="jarvis-review-read" class="small outline">Verificar revisão do Jarvis</button><p id="jarvis-review-status" role="status">Selecione o pacote de revisão para o projeto aberto.</p><pre id="jarvis-review-output" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></div>
           <input type="file" id="project-file" accept=".json,.zip,application/json,application/zip" hidden>
           <p id="project-storage-status" class="hint" role="status" aria-live="polite">Projetos com GLBs usam backup ZIP completo. Projetos sem assets usam JSON.</p>
         </section></details>
@@ -447,6 +447,7 @@ Modo: campeonato</textarea><button class="outline small" id="gf-football-generat
     <div class="project-backup-actions"><button type="button" id="project-restore-cancel" class="outline">Cancelar</button><button type="button" id="project-restore-confirm" class="primary">Abrir e continuar</button></div>
   </dialog>
   <script src="./js/project-backup.js"></script>
+  <script src="./js/jarvis-review.js"></script>
   <script src="./js/campaign-editor.js"></script>
   <script src="./js/autonomous-creation.js"></script>
   <script src="./js/app.js"></script>

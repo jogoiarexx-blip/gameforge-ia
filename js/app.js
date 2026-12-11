@@ -557,6 +557,17 @@ ${$('gdd').value.slice(task.start,task.end).slice(0,1400)}${task.notes?'\n\nNota
     finally{projectOperations--;}
   }
   $('project-backup').addEventListener('click',downloadProject);
+  const jarvisSnapshot=()=>({assetProjectId,name:$('project-name').value,gdd:$('gdd').value,instruction:$('instruction').value,files:{...state.files}});
+  const jarvisCurrent=()=>{if(projectOperations||stagedImprovement||qaState.candidate||unrestoredProject)throw Error('Conclua a operação atual antes de revisar.');if(state.selected&&$('file-editor').value!==state.files[state.selected])throw Error('Salve a edição de código antes de revisar.');return jarvisSnapshot();};
+  $('jarvis-review-file').addEventListener('change',()=>{$('jarvis-review-output').textContent='';$('jarvis-review-status').textContent='Arquivo selecionado; verifique a revisão.';});
+  $('jarvis-review-read').addEventListener('click',async()=>{
+    const button=$('jarvis-review-read'),out=$('jarvis-review-output'),status=$('jarvis-review-status');if(button.disabled)return;button.disabled=true;$('jarvis-review-file').disabled=true;out.textContent='';
+    try{const f=$('jarvis-review-file').files[0];if(!f||f.size>250000)throw Error('Selecione revisão JSON de até 250 KB.');const before=jarvisCurrent(),raw=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());const review=await GameForgeJarvisReview.checkReview(raw,before);
+      if(JSON.stringify(before)!==JSON.stringify(jarvisCurrent()))throw Error('Projeto alterado durante a verificação; verifique novamente.');
+      out.textContent=review.tasks.map(t=>t.priority+' | '+t.task+'\nFonte: '+t.source+'\nAceite: '+t.acceptance+'\nEstado: planejado').join('\n\n')||'Nenhuma tarefa proposta.';
+      status.textContent='Vínculo conferido no momento da importação: '+review.tasks.length+' tarefas somente para revisão. Verifique novamente após alterações. Nenhum código ou plano foi modificado.';
+    }catch(e){status.textContent=e.message;}finally{button.disabled=false;$('jarvis-review-file').disabled=false;}
+  });
   $('project-open').addEventListener('click',()=>{if(projectAvailable())$('project-file').click();});
   $('project-file').addEventListener('change',async event=>{
     const file=event.target.files?.[0];if(!file)return;
